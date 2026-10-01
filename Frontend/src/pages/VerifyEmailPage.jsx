@@ -41,39 +41,50 @@ export const VerifyEmailPage = () => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '20px',
-        background: 'radial-gradient(circle at top center, rgba(6, 182, 212, 0.12) 0%, var(--bg-app) 70%)',
+        padding: '30px 20px',
+        backgroundColor: 'var(--bg-app)',
+        backgroundImage: 'radial-gradient(rgba(0, 0, 0, 0.1) 1.5px, transparent 1.5px)',
+        backgroundSize: '24px 24px',
       }}
     >
       <div
-        className="glass-card animate-fade-in"
+        className="sketch-card animate-bubble-pop"
         style={{
           width: '100%',
           maxWidth: '440px',
-          padding: '36px 32px',
+          padding: '40px 32px 36px',
           backgroundColor: 'var(--bg-surface)',
+          border: '2.5px solid var(--border-color)',
+          boxShadow: 'var(--shadow-xl)',
           textAlign: 'center',
+          position: 'relative',
         }}
       >
+        <div className="sketch-tape"></div>
+
         <div
           style={{
             width: '56px',
             height: '56px',
-            borderRadius: '18px',
-            background: 'var(--primary-light)',
-            color: 'var(--primary)',
+            borderRadius: 'var(--radius-wobbly-sm)',
+            background: 'var(--sketch-yellow)',
+            color: '#232323',
+            border: '2px solid var(--border-color)',
+            boxShadow: '3px 3px 0 var(--border-color)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
             marginBottom: '16px',
           }}
         >
-          <MailCheck size={28} />
+          <MailCheck size={30} strokeWidth={2.5} />
         </div>
 
-        <h1 style={{ fontSize: '1.75rem', fontWeight: 800, marginBottom: '8px' }}>Xác Thực Email</h1>
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '24px', lineHeight: 1.6 }}>
-          Nhập mã OTP 6 số đã được gửi tới hòm thư của bạn để kích hoạt tài khoản
+        <h1 style={{ fontSize: '1.9rem', fontWeight: 900, marginBottom: '8px', fontFamily: 'var(--font-heading)' }}>
+          Xác Thực <span className="sketch-highlight">Email</span>
+        </h1>
+        <p style={{ color: 'var(--text-muted)', fontSize: '1rem', marginBottom: '24px', lineHeight: 1.5, fontFamily: 'var(--font-sketch)' }}>
+          Nhập mã OTP 6 số đã được gửi tới hòm thư của bạn để kích hoạt trang sổ cá nhân
         </p>
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -84,6 +95,7 @@ export const VerifyEmailPage = () => {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
+            style={{ height: '46px' }}
           />
 
           <input
@@ -91,10 +103,11 @@ export const VerifyEmailPage = () => {
             className="form-input"
             style={{
               textAlign: 'center',
-              letterSpacing: '6px',
-              fontSize: '1.4rem',
+              letterSpacing: '8px',
+              fontSize: '1.6rem',
               fontWeight: 800,
               height: '52px',
+              fontFamily: 'var(--font-mono)',
             }}
             maxLength={6}
             placeholder="● ● ● ● ● ●"
@@ -107,17 +120,17 @@ export const VerifyEmailPage = () => {
           <button
             type="submit"
             className="btn btn-primary"
-            style={{ width: '100%', height: '46px', marginTop: '8px' }}
+            style={{ width: '100%', height: '48px', marginTop: '10px', fontSize: '1.1rem' }}
             disabled={loading}
           >
-            {loading ? <Loader2 size={18} className="animate-pulse" /> : <CheckCircle2 size={18} />}
+            {loading ? <Loader2 size={20} className="animate-spin" /> : <CheckCircle2 size={20} strokeWidth={2.5} />}
             <span>Kích Hoạt Tài Khoản</span>
           </button>
         </form>
 
-        <div style={{ marginTop: '24px', fontSize: '0.88rem' }}>
+        <div style={{ marginTop: '24px', fontSize: '1rem', fontFamily: 'var(--font-sketch)' }}>
           <Link to="/login" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
-            Quay lại đăng nhập <ArrowRight size={14} style={{ verticalAlign: 'middle' }} />
+            Quay lại đăng nhập <ArrowRight size={16} style={{ verticalAlign: 'middle' }} />
           </Link>
         </div>
       </div>

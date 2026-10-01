@@ -23,7 +23,8 @@ import {
   Moon,
   Sun,
   Volume2,
-  VolumeX
+  VolumeX,
+  PenTool
 } from 'lucide-react';
 
 export const SettingsPage = () => {
@@ -107,7 +108,7 @@ export const SettingsPage = () => {
   };
 
   const handleLogout = () => {
-    if (window.confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+    if (window.confirm('Bạn có chắc chắn muốn đăng xuất khỏi sổ tay?')) {
       logout();
       addToast('Đã đăng xuất tài khoản', 'info');
       navigate('/login');
@@ -116,7 +117,7 @@ export const SettingsPage = () => {
 
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
 
-  // Avatar upload handler directly to Cloudinary (Lưu trữ ảnh đám mây)
+  // Avatar upload handler directly to Cloudinary
   const handleAvatarFileSelect = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -146,111 +147,127 @@ export const SettingsPage = () => {
       <Navbar />
 
       <div style={{ maxWidth: '1000px', margin: '40px auto', padding: '0 24px', flex: 1, width: '100%' }}>
-        <h1 style={{ fontSize: '2rem', fontWeight: 900, marginBottom: '24px' }}>Cài Đặt Tài Khoản</h1>
+        <h1 style={{ fontSize: '2.4rem', fontWeight: 900, marginBottom: '24px', fontFamily: 'var(--font-heading)' }}>
+          Cài Đặt <span className="sketch-highlight">Sổ Tay Tài Khoản</span>
+        </h1>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '240px 1fr', gap: '30px' }} className="settings-layout">
-          {/* Sidebar Tabs */}
-          <div className="glass-card" style={{ padding: '16px', height: 'fit-content', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '250px 1fr', gap: '30px' }} className="settings-layout">
+          {/* Sidebar Tabs: Tactile Sketch Buttons */}
+          <div
+            className="sketch-card"
+            style={{
+              padding: '16px',
+              height: 'fit-content',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '10px',
+              backgroundColor: 'var(--bg-surface)',
+              position: 'relative',
+            }}
+          >
             <button
               onClick={() => setActiveTab('profile')}
+              className={activeTab === 'profile' ? 'btn btn-primary' : 'btn btn-secondary'}
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px',
+                width: '100%',
+                justifyContent: 'flex-start',
                 padding: '12px 16px',
-                borderRadius: 'var(--radius-md)',
-                border: 'none',
-                backgroundColor: activeTab === 'profile' ? 'var(--primary-light)' : 'transparent',
-                color: activeTab === 'profile' ? 'var(--primary)' : 'var(--text-muted)',
-                fontWeight: activeTab === 'profile' ? 700 : 500,
-                fontSize: '0.92rem',
-                cursor: 'pointer',
-                textAlign: 'left',
+                fontSize: '1rem',
+                backgroundColor: activeTab === 'profile' ? 'var(--sketch-yellow)' : 'var(--bg-surface)',
+                color: activeTab === 'profile' ? '#232323' : 'var(--text-main)',
+                transform: activeTab === 'profile' ? 'rotate(-1deg)' : 'none',
               }}
             >
-              <User size={18} />
+              <User size={18} strokeWidth={2.5} />
               <span>Hồ Sơ Cá Nhân</span>
             </button>
 
             <button
               onClick={() => setActiveTab('security')}
+              className={activeTab === 'security' ? 'btn btn-primary' : 'btn btn-secondary'}
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px',
+                width: '100%',
+                justifyContent: 'flex-start',
                 padding: '12px 16px',
-                borderRadius: 'var(--radius-md)',
-                border: 'none',
-                backgroundColor: activeTab === 'security' ? 'var(--primary-light)' : 'transparent',
-                color: activeTab === 'security' ? 'var(--primary)' : 'var(--text-muted)',
-                fontWeight: activeTab === 'security' ? 700 : 500,
-                fontSize: '0.92rem',
-                cursor: 'pointer',
-                textAlign: 'left',
+                fontSize: '1rem',
+                backgroundColor: activeTab === 'security' ? 'var(--sketch-yellow)' : 'var(--bg-surface)',
+                color: activeTab === 'security' ? '#232323' : 'var(--text-main)',
+                transform: activeTab === 'security' ? 'rotate(1deg)' : 'none',
               }}
             >
-              <Lock size={18} />
+              <Lock size={18} strokeWidth={2.5} />
               <span>Bảo Mật & Mật Khẩu</span>
             </button>
 
             <button
               onClick={() => setActiveTab('preferences')}
+              className={activeTab === 'preferences' ? 'btn btn-primary' : 'btn btn-secondary'}
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px',
+                width: '100%',
+                justifyContent: 'flex-start',
                 padding: '12px 16px',
-                borderRadius: 'var(--radius-md)',
-                border: 'none',
-                backgroundColor: activeTab === 'preferences' ? 'var(--primary-light)' : 'transparent',
-                color: activeTab === 'preferences' ? 'var(--primary)' : 'var(--text-muted)',
-                fontWeight: activeTab === 'preferences' ? 700 : 500,
-                fontSize: '0.92rem',
-                cursor: 'pointer',
-                textAlign: 'left',
+                fontSize: '1rem',
+                backgroundColor: activeTab === 'preferences' ? 'var(--sketch-yellow)' : 'var(--bg-surface)',
+                color: activeTab === 'preferences' ? '#232323' : 'var(--text-main)',
+                transform: activeTab === 'preferences' ? 'rotate(-1deg)' : 'none',
               }}
             >
-              <Palette size={18} />
+              <Palette size={18} strokeWidth={2.5} />
               <span>Giao Diện & Âm Thanh</span>
             </button>
 
-            <hr style={{ border: 'none', borderTop: '1px solid var(--border)', margin: '10px 0' }} />
+            <hr style={{ border: 'none', borderTop: '2px dashed var(--border-color)', margin: '8px 0' }} />
 
             <button
               onClick={handleLogout}
+              className="btn btn-ghost"
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px',
+                width: '100%',
+                justifyContent: 'flex-start',
                 padding: '12px 16px',
-                borderRadius: 'var(--radius-md)',
-                border: 'none',
-                backgroundColor: 'transparent',
                 color: 'var(--danger)',
-                fontWeight: 600,
-                fontSize: '0.92rem',
-                cursor: 'pointer',
-                textAlign: 'left',
+                fontSize: '1rem',
               }}
             >
-              <LogOut size={18} />
+              <LogOut size={18} strokeWidth={2.5} />
               <span>Đăng Xuất</span>
             </button>
           </div>
 
           {/* Main Tab Content */}
-          <div className="glass-card" style={{ padding: '32px' }}>
+          <div
+            className="sketch-card"
+            style={{
+              padding: '36px 32px',
+              backgroundColor: 'var(--bg-surface)',
+              border: '2.5px solid var(--border-color)',
+              boxShadow: 'var(--shadow-xl)',
+              position: 'relative',
+            }}
+          >
+            <div className="sketch-tape"></div>
+
             {activeTab === 'profile' && (
               <form onSubmit={handleUpdateProfile}>
-                <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '20px' }}>Hồ Sơ Cá Nhân</h3>
+                <h3 style={{ fontSize: '1.5rem', fontWeight: 900, marginBottom: '22px', fontFamily: 'var(--font-heading)' }}>
+                  Hồ Sơ Cá Nhân
+                </h3>
 
                 {/* Avatar Preview & Upload Area */}
-                <div style={{ marginBottom: '24px', padding: '20px', backgroundColor: 'var(--bg-subtle)', borderRadius: '16px', border: '1px solid var(--border)' }}>
-                  <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 700, marginBottom: '14px' }}>
+                <div
+                  className="sketch-card"
+                  style={{
+                    marginBottom: '28px',
+                    padding: '22px',
+                    backgroundColor: 'var(--bg-subtle)',
+                    border: '2px dashed var(--border-color)',
+                  }}
+                >
+                  <label style={{ display: 'block', fontSize: '1rem', fontWeight: 800, marginBottom: '14px', fontFamily: 'var(--font-sketch)' }}>
                     Ảnh đại diện
                   </label>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '22px', flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '24px', flexWrap: 'wrap' }}>
                     {/* Clickable Avatar with Camera Overlay & Fullscreen Preview */}
                     <div style={{ position: 'relative' }}>
                       <input
@@ -274,12 +291,12 @@ export const SettingsPage = () => {
                           src={getAvatarUrl({ ...profileData, username: user?.username })}
                           alt="Avatar"
                           style={{
-                            width: '84px',
-                            height: '84px',
-                            borderRadius: '24px',
+                            width: '88px',
+                            height: '88px',
+                            borderRadius: 'var(--radius-wobbly-md)',
                             objectFit: 'cover',
-                            border: '2px solid var(--primary)',
-                            boxShadow: '0 4px 14px rgba(6, 182, 212, 0.3)',
+                            border: '2.5px solid var(--border-color)',
+                            boxShadow: 'var(--shadow-sm)',
                             display: 'block',
                             opacity: uploadingAvatar ? 0.5 : 1,
                             transition: 'opacity 0.2s ease',
@@ -293,30 +310,30 @@ export const SettingsPage = () => {
                           position: 'absolute',
                           bottom: '-4px',
                           right: '-4px',
-                          width: '28px',
-                          height: '28px',
+                          width: '32px',
+                          height: '32px',
                           borderRadius: '50%',
                           backgroundColor: 'var(--primary)',
                           color: '#fff',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          border: '2px solid var(--bg-surface)',
+                          border: '2px solid var(--border-color)',
                           boxShadow: 'var(--shadow-sm)',
                           cursor: uploadingAvatar ? 'wait' : 'pointer',
                         }}
                         title="Tải ảnh mới từ máy tính"
                       >
-                        {uploadingAvatar ? <Loader2 size={14} className="animate-pulse" /> : '📷'}
+                        {uploadingAvatar ? <Loader2 size={16} className="animate-spin" /> : '📷'}
                       </label>
                     </div>
 
                     <div style={{ flex: 1, minWidth: '200px' }}>
-                      <div style={{ display: 'flex', gap: '8px', marginBottom: '10px' }}>
+                      <div style={{ display: 'flex', gap: '10px', marginBottom: '12px' }}>
                         <label
                           htmlFor="avatar-file-input"
                           className="btn btn-primary"
-                          style={{ height: '36px', padding: '0 14px', fontSize: '0.82rem', cursor: uploadingAvatar ? 'wait' : 'pointer' }}
+                          style={{ height: '38px', padding: '0 16px', fontSize: '0.92rem', cursor: uploadingAvatar ? 'wait' : 'pointer' }}
                         >
                           {uploadingAvatar ? 'Đang tải lên...' : 'Tải ảnh từ máy'}
                         </label>
@@ -325,8 +342,8 @@ export const SettingsPage = () => {
                           <button
                             type="button"
                             onClick={() => setProfileData((prev) => ({ ...prev, avatar: '' }))}
-                            className="btn btn-ghost"
-                            style={{ height: '36px', padding: '0 12px', fontSize: '0.82rem', color: 'var(--danger)' }}
+                            className="btn btn-secondary"
+                            style={{ height: '38px', padding: '0 14px', fontSize: '0.92rem', color: 'var(--danger)' }}
                             disabled={uploadingAvatar}
                           >
                             Xóa ảnh
@@ -334,12 +351,12 @@ export const SettingsPage = () => {
                         )}
                       </div>
 
-                      <p style={{ fontSize: '0.78rem', color: 'var(--text-subtle)' }}>
-                        Chọn ảnh từ thiết bị hoặc chọn nhanh các avatar mẫu:
+                      <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', fontFamily: 'var(--font-sketch)', margin: 0 }}>
+                        Chọn ảnh từ thiết bị hoặc chọn nhanh các con dấu avatar mẫu:
                       </p>
 
-                      {/* Presets List */}
-                      <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
+                      {/* Presets List: Hand-drawn stamps */}
+                      <div style={{ display: 'flex', gap: '8px', marginTop: '10px', flexWrap: 'wrap' }}>
                         {AVATAR_PRESETS.map((presetUrl, idx) => (
                           <img
                             key={idx}
@@ -347,13 +364,15 @@ export const SettingsPage = () => {
                             alt={`Preset ${idx + 1}`}
                             onClick={() => setProfileData((prev) => ({ ...prev, avatar: presetUrl }))}
                             style={{
-                              width: '32px',
-                              height: '32px',
-                              borderRadius: '8px',
+                              width: '36px',
+                              height: '36px',
+                              borderRadius: 'var(--radius-wobbly-sm)',
                               objectFit: 'cover',
                               cursor: 'pointer',
-                              border: profileData.avatar === presetUrl ? '2px solid var(--primary)' : '1px solid var(--border)',
-                              opacity: profileData.avatar === presetUrl ? 1 : 0.7,
+                              border: profileData.avatar === presetUrl ? '2.5px solid var(--primary)' : '1.5px solid var(--border-color)',
+                              boxShadow: profileData.avatar === presetUrl ? '2px 2px 0 var(--border-color)' : 'none',
+                              opacity: profileData.avatar === presetUrl ? 1 : 0.75,
+                              transform: profileData.avatar === presetUrl ? 'scale(1.1) rotate(-2deg)' : 'none',
                               transition: 'all 0.15s ease',
                             }}
                           />
@@ -363,9 +382,9 @@ export const SettingsPage = () => {
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: 800, marginBottom: '6px', fontFamily: 'var(--font-sketch)' }}>
                       Họ và tên
                     </label>
                     <input
@@ -378,22 +397,22 @@ export const SettingsPage = () => {
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: 800, marginBottom: '6px', fontFamily: 'var(--font-sketch)' }}>
                       Lời giới thiệu (Bio)
                     </label>
                     <textarea
                       className="form-input"
                       rows={3}
                       style={{ height: 'auto', padding: '10px 14px' }}
-                      placeholder="Chia sẻ đôi lời về bản thân hoặc công nghệ yêu thích..."
+                      placeholder="Chia sẻ đôi nét bút về bản thân hoặc công nghệ yêu thích..."
                       value={profileData.bio}
                       onChange={(e) => setProfileData({ ...profileData, bio: e.target.value })}
                     />
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '18px' }}>
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
+                      <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: 800, marginBottom: '6px', fontFamily: 'var(--font-sketch)' }}>
                         Số điện thoại
                       </label>
                       <input
@@ -406,7 +425,7 @@ export const SettingsPage = () => {
                     </div>
 
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
+                      <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: 800, marginBottom: '6px', fontFamily: 'var(--font-sketch)' }}>
                         Giới tính
                       </label>
                       <select
@@ -424,10 +443,10 @@ export const SettingsPage = () => {
                   <button
                     type="submit"
                     className="btn btn-primary"
-                    style={{ marginTop: '16px', height: '46px', alignSelf: 'flex-start', padding: '0 24px' }}
+                    style={{ marginTop: '16px', height: '48px', alignSelf: 'flex-start', padding: '0 28px', fontSize: '1.05rem' }}
                     disabled={loading}
                   >
-                    {loading ? <Loader2 size={18} className="animate-pulse" /> : <Save size={18} />}
+                    {loading ? <Loader2 size={20} className="animate-spin" /> : <Save size={20} strokeWidth={2.5} />}
                     <span>Lưu Thay Đổi</span>
                   </button>
                 </div>
@@ -436,11 +455,13 @@ export const SettingsPage = () => {
 
             {activeTab === 'security' && (
               <form onSubmit={handleChangePassword}>
-                <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '20px' }}>Bảo Mật & Đổi Mật Khẩu</h3>
+                <h3 style={{ fontSize: '1.5rem', fontWeight: 900, marginBottom: '22px', fontFamily: 'var(--font-heading)' }}>
+                  Bảo Mật & Đổi Mật Khẩu
+                </h3>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '440px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', maxWidth: '460px' }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: 800, marginBottom: '6px', fontFamily: 'var(--font-sketch)' }}>
                       Mật khẩu mới
                     </label>
                     <input
@@ -454,7 +475,7 @@ export const SettingsPage = () => {
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: 800, marginBottom: '6px', fontFamily: 'var(--font-sketch)' }}>
                       Xác nhận mật khẩu mới
                     </label>
                     <input
@@ -470,10 +491,10 @@ export const SettingsPage = () => {
                   <button
                     type="submit"
                     className="btn btn-primary"
-                    style={{ marginTop: '16px', height: '46px', alignSelf: 'flex-start', padding: '0 24px' }}
+                    style={{ marginTop: '16px', height: '48px', alignSelf: 'flex-start', padding: '0 28px', fontSize: '1.05rem' }}
                     disabled={loading}
                   >
-                    {loading ? <Loader2 size={18} className="animate-pulse" /> : <ShieldCheck size={18} />}
+                    {loading ? <Loader2 size={20} className="animate-spin" /> : <ShieldCheck size={20} strokeWidth={2.5} />}
                     <span>Cập Nhật Mật Khẩu</span>
                   </button>
                 </div>
@@ -482,35 +503,61 @@ export const SettingsPage = () => {
 
             {activeTab === 'preferences' && (
               <div>
-                <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '20px' }}>Tùy Chọn Giao Diện & Âm Thanh</h3>
+                <h3 style={{ fontSize: '1.5rem', fontWeight: 900, marginBottom: '22px', fontFamily: 'var(--font-heading)' }}>
+                  Tùy Chọn Giao Diện & Âm Thanh
+                </h3>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                   {/* Theme setting */}
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px', backgroundColor: 'var(--bg-subtle)', borderRadius: '14px', border: '1px solid var(--border)' }}>
+                  <div
+                    className="sketch-card"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '20px',
+                      backgroundColor: 'var(--bg-subtle)',
+                      border: '2px solid var(--border-color)',
+                    }}
+                  >
                     <div>
-                      <h4 style={{ fontSize: '1rem', fontWeight: 700 }}>Chế Độ Giao Diện</h4>
-                      <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-                        Hiện tại đang sử dụng theme <strong>{theme === 'dark' ? 'Cyber Dark' : 'Clean Light'}</strong>
+                      <h4 style={{ fontSize: '1.15rem', fontWeight: 800, fontFamily: 'var(--font-heading)', margin: 0 }}>
+                        Chế Độ Màu Sắc
+                      </h4>
+                      <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)', fontFamily: 'var(--font-sketch)', margin: '4px 0 0' }}>
+                        Hiện tại đang sử dụng chủ đề <strong>{theme === 'dark' ? 'Bảng Phấn Tối' : 'Giấy Sổ Tay Sáng'}</strong>
                       </p>
                     </div>
 
-                    <button onClick={toggleTheme} className="btn btn-ghost" style={{ border: '1px solid var(--border)' }}>
-                      {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+                    <button onClick={toggleTheme} className="btn btn-secondary">
+                      {theme === 'dark' ? <Sun size={18} strokeWidth={2.5} /> : <Moon size={18} strokeWidth={2.5} />}
                       <span>{theme === 'dark' ? 'Đổi sang Sáng' : 'Đổi sang Tối'}</span>
                     </button>
                   </div>
 
                   {/* Sound setting */}
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px', backgroundColor: 'var(--bg-subtle)', borderRadius: '14px', border: '1px solid var(--border)' }}>
+                  <div
+                    className="sketch-card"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '20px',
+                      backgroundColor: 'var(--bg-subtle)',
+                      border: '2px solid var(--border-color)',
+                    }}
+                  >
                     <div>
-                      <h4 style={{ fontSize: '1rem', fontWeight: 700 }}>Âm Thanh Web Audio</h4>
-                      <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                      <h4 style={{ fontSize: '1.15rem', fontWeight: 800, fontFamily: 'var(--font-heading)', margin: 0 }}>
+                        Âm Thanh Web Audio
+                      </h4>
+                      <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)', fontFamily: 'var(--font-sketch)', margin: '4px 0 0' }}>
                         Phát âm thanh chuông khi có tin nhắn mới hoặc thông báo kết bạn
                       </p>
                     </div>
 
-                    <button onClick={handleToggleSound} className="btn btn-ghost" style={{ border: '1px solid var(--border)' }}>
-                      {soundEnabled ? <Volume2 size={16} color="var(--primary)" /> : <VolumeX size={16} color="var(--text-subtle)" />}
+                    <button onClick={handleToggleSound} className="btn btn-secondary">
+                      {soundEnabled ? <Volume2 size={18} color="var(--primary)" strokeWidth={2.5} /> : <VolumeX size={18} color="var(--text-subtle)" strokeWidth={2.5} />}
                       <span>{soundEnabled ? 'Đang Bật' : 'Đã Tắt'}</span>
                     </button>
                   </div>

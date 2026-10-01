@@ -55,57 +55,68 @@ export const RegisterPage = () => {
         alignItems: 'center',
         justifyContent: 'center',
         padding: '30px 20px',
-        background: 'radial-gradient(circle at top center, rgba(6, 182, 212, 0.12) 0%, var(--bg-app) 70%)',
+        backgroundColor: 'var(--bg-app)',
+        backgroundImage: 'radial-gradient(rgba(0, 0, 0, 0.1) 1.5px, transparent 1.5px)',
+        backgroundSize: '24px 24px',
       }}
     >
       <div
-        className="glass-card animate-fade-in"
+        className="sketch-card animate-bubble-pop"
         style={{
           width: '100%',
           maxWidth: '480px',
-          padding: '36px 32px',
+          padding: '40px 32px 36px',
           backgroundColor: 'var(--bg-surface)',
+          border: '2.5px solid var(--border-color)',
+          boxShadow: 'var(--shadow-xl)',
+          position: 'relative',
         }}
       >
+        <div className="sketch-tape"></div>
+
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '28px' }}>
           <div
             style={{
-              width: '52px',
-              height: '52px',
-              borderRadius: '16px',
-              background: 'var(--primary-gradient)',
+              width: '54px',
+              height: '54px',
+              borderRadius: 'var(--radius-wobbly-sm)',
+              background: 'var(--primary)',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
               marginBottom: '14px',
-              boxShadow: '0 8px 20px rgba(6, 182, 212, 0.4)',
+              border: '2px solid var(--border-color)',
+              boxShadow: '3px 3px 0 var(--border-color)',
             }}
           >
-            <Link2 size={26} color="#fff" />
+            <Link2 size={28} color="#fff" strokeWidth={2.5} />
           </div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 800 }}>Tạo Tài Khoản</h1>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '4px' }}>
-            Tham gia cộng đồng mạng xã hội & chat Bondly
+          <h1 style={{ fontSize: '2rem', fontWeight: 900, fontFamily: 'var(--font-heading)', margin: '0 0 6px' }}>
+            Tạo Trang Sổ <span className="sketch-highlight">Mới</span>
+          </h1>
+          <p style={{ color: 'var(--text-muted)', fontSize: '1rem', fontFamily: 'var(--font-sketch)', margin: 0 }}>
+            Tham gia cộng đồng mạng xã hội & chat Bondly Sketchbook
           </p>
         </div>
 
         {/* Form */}
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
+            <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: 800, marginBottom: '6px', fontFamily: 'var(--font-sketch)' }}>
               Họ và tên
             </label>
             <div style={{ position: 'relative' }}>
               <User
                 size={18}
-                style={{ position: 'absolute', left: '14px', top: '13px', color: 'var(--text-subtle)' }}
+                strokeWidth={2.2}
+                style={{ position: 'absolute', left: '14px', top: '14px', color: 'var(--text-subtle)' }}
               />
               <input
                 type="text"
                 name="fullName"
                 className="form-input"
-                style={{ paddingLeft: '42px' }}
+                style={{ paddingLeft: '42px', height: '46px' }}
                 placeholder="Nguyễn Văn A"
                 value={formData.fullName}
                 onChange={handleChange}
@@ -115,19 +126,20 @@ export const RegisterPage = () => {
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
+            <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: 800, marginBottom: '6px', fontFamily: 'var(--font-sketch)' }}>
               Tên đăng nhập (Username)
             </label>
             <div style={{ position: 'relative' }}>
               <User
                 size={18}
-                style={{ position: 'absolute', left: '14px', top: '13px', color: 'var(--text-subtle)' }}
+                strokeWidth={2.2}
+                style={{ position: 'absolute', left: '14px', top: '14px', color: 'var(--text-subtle)' }}
               />
               <input
                 type="text"
                 name="username"
                 className="form-input"
-                style={{ paddingLeft: '42px' }}
+                style={{ paddingLeft: '42px', height: '46px' }}
                 placeholder="nguyendev"
                 value={formData.username}
                 onChange={handleChange}
@@ -137,19 +149,20 @@ export const RegisterPage = () => {
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
-              Email
+            <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: 800, marginBottom: '6px', fontFamily: 'var(--font-sketch)' }}>
+              Địa chỉ Email
             </label>
             <div style={{ position: 'relative' }}>
               <Mail
                 size={18}
-                style={{ position: 'absolute', left: '14px', top: '13px', color: 'var(--text-subtle)' }}
+                strokeWidth={2.2}
+                style={{ position: 'absolute', left: '14px', top: '14px', color: 'var(--text-subtle)' }}
               />
               <input
                 type="email"
                 name="email"
                 className="form-input"
-                style={{ paddingLeft: '42px' }}
+                style={{ paddingLeft: '42px', height: '46px' }}
                 placeholder="user@example.com"
                 value={formData.email}
                 onChange={handleChange}
@@ -158,68 +171,69 @@ export const RegisterPage = () => {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-            <div>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
-                Mật khẩu
-              </label>
-              <div style={{ position: 'relative' }}>
-                <Lock
-                  size={16}
-                  style={{ position: 'absolute', left: '12px', top: '14px', color: 'var(--text-subtle)' }}
-                />
-                <input
-                  type="password"
-                  name="password"
-                  className="form-input"
-                  style={{ paddingLeft: '36px' }}
-                  placeholder="******"
-                  value={formData.password}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
+          <div>
+            <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: 800, marginBottom: '6px', fontFamily: 'var(--font-sketch)' }}>
+              Mật khẩu
+            </label>
+            <div style={{ position: 'relative' }}>
+              <Lock
+                size={18}
+                strokeWidth={2.2}
+                style={{ position: 'absolute', left: '14px', top: '14px', color: 'var(--text-subtle)' }}
+              />
+              <input
+                type="password"
+                name="password"
+                className="form-input"
+                style={{ paddingLeft: '42px', height: '46px' }}
+                placeholder="Tối thiểu 6 ký tự"
+                value={formData.password}
+                onChange={handleChange}
+                required
+                minLength={6}
+              />
             </div>
+          </div>
 
-            <div>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
-                Xác nhận
-              </label>
-              <div style={{ position: 'relative' }}>
-                <Lock
-                  size={16}
-                  style={{ position: 'absolute', left: '12px', top: '14px', color: 'var(--text-subtle)' }}
-                />
-                <input
-                  type="password"
-                  name="confirmPassword"
-                  className="form-input"
-                  style={{ paddingLeft: '36px' }}
-                  placeholder="******"
-                  value={formData.confirmPassword}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
+          <div>
+            <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: 800, marginBottom: '6px', fontFamily: 'var(--font-sketch)' }}>
+              Xác nhận mật khẩu
+            </label>
+            <div style={{ position: 'relative' }}>
+              <Lock
+                size={18}
+                strokeWidth={2.2}
+                style={{ position: 'absolute', left: '14px', top: '14px', color: 'var(--text-subtle)' }}
+              />
+              <input
+                type="password"
+                name="confirmPassword"
+                className="form-input"
+                style={{ paddingLeft: '42px', height: '46px' }}
+                placeholder="Nhập lại mật khẩu"
+                value={formData.confirmPassword}
+                onChange={handleChange}
+                required
+              />
             </div>
           </div>
 
           <button
             type="submit"
             className="btn btn-primary"
-            style={{ width: '100%', height: '46px', marginTop: '10px' }}
+            style={{ width: '100%', height: '48px', marginTop: '10px', fontSize: '1.1rem' }}
             disabled={loading}
           >
-            {loading ? <Loader2 size={18} className="animate-pulse" /> : <UserPlus size={18} />}
+            {loading ? <Loader2 size={20} className="animate-spin" /> : <UserPlus size={20} strokeWidth={2.5} />}
             <span>Đăng Ký Tài Khoản</span>
           </button>
         </form>
 
         {/* Footer Link */}
-        <div style={{ textAlign: 'center', marginTop: '24px', fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+        <div style={{ textAlign: 'center', marginTop: '24px', fontSize: '1rem', color: 'var(--text-muted)', fontFamily: 'var(--font-sketch)' }}>
           Đã có tài khoản?{' '}
-          <Link to="/login" style={{ color: 'var(--primary)', fontWeight: 700, textDecoration: 'none' }}>
-            Đăng nhập ngay <ArrowRight size={14} style={{ verticalAlign: 'middle' }} />
+          <Link to="/login" style={{ color: 'var(--primary)', fontWeight: 800, textDecoration: 'underline wavy' }}>
+            Đăng nhập ngay <ArrowRight size={16} style={{ verticalAlign: 'middle' }} />
           </Link>
         </div>
       </div>

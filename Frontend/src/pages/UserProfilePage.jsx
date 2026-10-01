@@ -83,10 +83,10 @@ export const UserProfilePage = () => {
 
   if (loading) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--bg-app)' }}>
         <Navbar />
         <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <LoadingSpinner message="Đang tải thông tin..." />
+          <LoadingSpinner message="Đang phác thảo thông tin hồ sơ..." />
         </div>
         <Footer />
       </div>
@@ -102,72 +102,99 @@ export const UserProfilePage = () => {
           flex: 1,
           display: 'flex',
           justifyContent: 'center',
-          padding: isMobile ? '24px 16px' : '40px 24px',
+          padding: isMobile ? '24px 16px' : '44px 24px',
         }}
       >
         <div
+          className="sketch-card animate-bubble-pop"
           style={{
             width: '100%',
             maxWidth: '560px',
             backgroundColor: 'var(--bg-surface)',
-            border: '1px solid var(--border)',
-            borderRadius: 'var(--radius-lg)',
-            padding: '28px 24px',
+            border: '2.5px solid var(--border-color)',
+            boxShadow: 'var(--shadow-xl)',
+            padding: '36px 28px',
             alignSelf: 'flex-start',
+            position: 'relative',
           }}
         >
+          <div className="sketch-tape"></div>
+
           {/* Back button */}
           <button
             onClick={() => navigate(-1)}
             className="btn-icon"
-            style={{ width: '36px', height: '36px', marginBottom: '16px' }}
+            style={{ width: '36px', height: '36px', marginBottom: '18px' }}
             title="Quay lại"
             aria-label="Quay lại"
           >
-            <ArrowLeft size={18} />
+            <ArrowLeft size={18} strokeWidth={2.5} />
           </button>
 
           {!profile ? (
-            <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--text-muted)' }}>
-              <p>Không tìm thấy người dùng này.</p>
-              <Link to="/chat" style={{ color: 'var(--primary)', fontWeight: 600, marginTop: '12px', display: 'inline-block' }}>
-                Quay lại Chat
+            <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--text-muted)', fontFamily: 'var(--font-sketch)' }}>
+              <p style={{ fontSize: '1.1rem' }}>Không tìm thấy người dùng này trong sổ tay.</p>
+              <Link to="/chat" className="btn btn-primary" style={{ marginTop: '14px', textDecoration: 'none' }}>
+                Quay lại Bàn Chat
               </Link>
             </div>
           ) : (
             <>
               {/* Avatar & Name + Action */}
-              <div style={{ textAlign: 'center', marginBottom: '24px' }}>
+              <div style={{ textAlign: 'center', marginBottom: '28px' }}>
                 <Avatar
                   user={profile}
                   src={getAvatarUrl(profile)}
-                  size={96}
+                  size={100}
                   isOnline={isOnline && !isOwnProfile}
                   onClick={() => setViewerImage(true)}
                   title="Bấm để xem ảnh đại diện phóng to"
-                  style={{ marginBottom: '14px' }}
-                  imageStyle={{ border: '2px solid var(--primary)', boxShadow: 'var(--shadow-md)', transition: 'opacity 0.2s' }}
+                  style={{ marginBottom: '16px' }}
                 />
 
-                <h2 style={{ fontSize: '1.4rem', fontWeight: 800 }}>
+                <h2 style={{ fontSize: '1.75rem', fontWeight: 900, fontFamily: 'var(--font-heading)', margin: '0 0 4px' }}>
                   {profile.fullName || profile.username}
                 </h2>
-                <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                <p style={{ fontSize: '1rem', color: 'var(--text-muted)', margin: 0, fontFamily: 'var(--font-sketch)', fontWeight: 700 }}>
                   @{profile.username}
                 </p>
 
                 <div style={{ display: 'inline-flex', marginTop: '10px' }}>
                   {isOwnProfile ? (
-                    <span className="badge badge-secondary">Đây là bạn</span>
+                    <span
+                      style={{
+                        padding: '4px 14px',
+                        borderRadius: 'var(--radius-wobbly-pill)',
+                        backgroundColor: 'var(--sketch-yellow)',
+                        border: '1.5px solid var(--border-color)',
+                        color: '#232323',
+                        fontWeight: 800,
+                        fontFamily: 'var(--font-sketch)',
+                        fontSize: '0.88rem',
+                      }}
+                    >
+                      ✏️ Đây là trang sổ của bạn
+                    </span>
                   ) : (
-                    <span className={`badge ${isOnline ? 'badge-primary' : 'badge-secondary'}`}>
+                    <span
+                      style={{
+                        padding: '4px 14px',
+                        borderRadius: 'var(--radius-wobbly-pill)',
+                        backgroundColor: isOnline ? 'var(--sketch-green-light)' : 'var(--bg-subtle)',
+                        border: '1.5px solid var(--border-color)',
+                        color: isOnline ? 'var(--text-main)' : 'var(--text-subtle)',
+                        fontWeight: 800,
+                        fontFamily: 'var(--font-sketch)',
+                        fontSize: '0.88rem',
+                      }}
+                    >
                       {isOnline ? '🟢 Đang trực tuyến' : '⚪ Đang ngoại tuyến'}
                     </span>
                   )}
                 </div>
 
                 {/* Action: Kết bạn / Xác nhận / Hủy lời mời / Hủy kết bạn */}
-                <div style={{ marginTop: '18px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                <div style={{ marginTop: '20px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   {!isOwnProfile && isFriend && (
                     <button
                       onClick={async () => {
@@ -175,9 +202,9 @@ export const UserProfilePage = () => {
                         if (ok) loadProfile();
                       }}
                       className="btn btn-secondary"
-                      style={{ width: '100%', color: 'var(--danger)', borderColor: 'var(--danger-bg)' }}
+                      style={{ width: '100%', color: 'var(--danger)' }}
                     >
-                      <UserX size={16} /> Hủy kết bạn
+                      <UserX size={18} strokeWidth={2.5} /> Hủy kết bạn
                     </button>
                   )}
 
@@ -191,7 +218,7 @@ export const UserProfilePage = () => {
                           loadProfile();
                         }}
                       >
-                        <UserPlus size={16} /> Xác nhận kết bạn
+                        <UserPlus size={18} strokeWidth={2.5} /> Xác nhận kết bạn
                       </button>
                       <button
                         className="btn btn-secondary"
@@ -201,7 +228,7 @@ export const UserProfilePage = () => {
                           loadProfile();
                         }}
                       >
-                        <Ban size={16} /> Từ chối
+                        <Ban size={18} strokeWidth={2.5} /> Từ chối
                       </button>
                     </>
                   )}
@@ -209,7 +236,7 @@ export const UserProfilePage = () => {
                   {!isOwnProfile && !isFriend && !incomingRequest && sentRequest && (
                     <>
                       <button className="btn btn-secondary" style={{ width: '100%' }} disabled>
-                        <Check size={16} /> Đã gửi lời mời
+                        <Check size={18} strokeWidth={2.5} /> Đã gửi lời mời
                       </button>
                       <button
                         className="btn btn-secondary"
@@ -219,7 +246,7 @@ export const UserProfilePage = () => {
                           loadProfile();
                         }}
                       >
-                        <Ban size={16} /> Hủy lời mời
+                        <Ban size={18} strokeWidth={2.5} /> Hủy lời mời
                       </button>
                     </>
                   )}
@@ -233,7 +260,7 @@ export const UserProfilePage = () => {
                         if (ok) loadProfile();
                       }}
                     >
-                      <UserPlus size={16} /> Kết bạn
+                      <UserPlus size={18} strokeWidth={2.5} /> Kết bạn
                     </button>
                   )}
 
@@ -243,13 +270,13 @@ export const UserProfilePage = () => {
                       style={{ width: '100%' }}
                       onClick={() => navigate(`/chat?partnerId=${profile._id}`)}
                     >
-                      <MessageSquare size={16} /> Nhắn tin
+                      <MessageSquare size={18} strokeWidth={2.5} /> Nhắn tin
                     </button>
                   )}
 
                   {isOwnProfile && (
                     <button className="btn btn-secondary" style={{ width: '100%' }} onClick={() => navigate('/settings')}>
-                      <Users size={16} /> Chỉnh sửa trang cá nhân
+                      <Users size={18} strokeWidth={2.5} /> Chỉnh sửa trang cá nhân
                     </button>
                   )}
                 </div>
@@ -258,64 +285,67 @@ export const UserProfilePage = () => {
               {/* Bio */}
               {profile.bio && (
                 <div
+                  className="sketch-card"
                   style={{
-                    padding: '14px',
-                    borderRadius: 'var(--radius-md)',
+                    padding: '16px',
+                    borderRadius: 'var(--radius-wobbly-sm)',
                     backgroundColor: 'var(--bg-subtle)',
-                    marginBottom: '20px',
-                    fontSize: '0.9rem',
-                    lineHeight: 1.6,
+                    border: '2px dashed var(--border-color)',
+                    marginBottom: '24px',
+                    fontSize: '1rem',
+                    lineHeight: 1.5,
+                    fontFamily: 'var(--font-sketch)',
                   }}
                 >
-                  <p>{profile.bio}</p>
+                  <p style={{ margin: 0 }}>{profile.bio}</p>
                 </div>
               )}
 
               {/* Details */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontFamily: 'var(--font-sketch)' }}>
                 {profile.email && (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.9rem' }}>
-                    <div style={{ padding: '8px', borderRadius: '10px', backgroundColor: 'var(--bg-subtle)', color: 'var(--primary)' }}>
-                      <Mail size={16} />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '1rem' }}>
+                    <div style={{ padding: '8px', borderRadius: 'var(--radius-wobbly-sm)', backgroundColor: 'var(--bg-subtle)', border: '1.5px solid var(--border-color)', color: 'var(--primary)' }}>
+                      <Mail size={16} strokeWidth={2.5} />
                     </div>
-                    <p style={{ fontWeight: 500 }}>{profile.email}</p>
+                    <p style={{ fontWeight: 700, margin: 0 }}>{profile.email}</p>
                   </div>
                 )}
 
                 {profile.phone && (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.9rem' }}>
-                    <div style={{ padding: '8px', borderRadius: '10px', backgroundColor: 'var(--bg-subtle)', color: 'var(--primary)' }}>
-                      <Phone size={16} />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '1rem' }}>
+                    <div style={{ padding: '8px', borderRadius: 'var(--radius-wobbly-sm)', backgroundColor: 'var(--bg-subtle)', border: '1.5px solid var(--border-color)', color: 'var(--primary)' }}>
+                      <Phone size={16} strokeWidth={2.5} />
                     </div>
-                    <p style={{ fontWeight: 500 }}>{profile.phone}</p>
+                    <p style={{ fontWeight: 700, margin: 0 }}>{profile.phone}</p>
                   </div>
                 )}
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.9rem' }}>
-                  <div style={{ padding: '8px', borderRadius: '10px', backgroundColor: 'var(--bg-subtle)', color: 'var(--primary)' }}>
-                    <Users size={16} />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '1rem' }}>
+                  <div style={{ padding: '8px', borderRadius: 'var(--radius-wobbly-sm)', backgroundColor: 'var(--bg-subtle)', border: '1.5px solid var(--border-color)', color: 'var(--primary)' }}>
+                    <Users size={16} strokeWidth={2.5} />
                   </div>
-                  <p style={{ fontWeight: 500 }}>
-                    {profile.friendsCount || 0} bạn bè
+                  <p style={{ fontWeight: 700, margin: 0 }}>
+                    {profile.friendsCount || 0} bạn bè kết nối
                   </p>
                 </div>
 
                 {profile.createdAt && (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.9rem' }}>
-                    <div style={{ padding: '8px', borderRadius: '10px', backgroundColor: 'var(--bg-subtle)', color: 'var(--primary)' }}>
-                      <Calendar size={16} />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '1rem' }}>
+                    <div style={{ padding: '8px', borderRadius: 'var(--radius-wobbly-sm)', backgroundColor: 'var(--bg-subtle)', border: '1.5px solid var(--border-color)', color: 'var(--primary)' }}>
+                      <Calendar size={16} strokeWidth={2.5} />
                     </div>
-                    <p style={{ fontWeight: 500 }}>
-                      Tham gia {new Date(profile.createdAt).toLocaleDateString('vi-VN', { year: 'numeric', month: 'long' })}
+                    <p style={{ fontWeight: 700, margin: 0 }}>
+                      Tham gia từ {new Date(profile.createdAt).toLocaleDateString('vi-VN', { year: 'numeric', month: 'long' })}
                     </p>
                   </div>
                 )}
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.9rem' }}>
-                  <div style={{ padding: '8px', borderRadius: '10px', backgroundColor: 'var(--bg-subtle)', color: 'var(--primary)' }}>
-                    <ShieldCheck size={16} />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '1rem' }}>
+                  <div style={{ padding: '8px', borderRadius: 'var(--radius-wobbly-sm)', backgroundColor: 'var(--bg-subtle)', border: '1.5px solid var(--border-color)', color: 'var(--primary)' }}>
+                    <ShieldCheck size={16} strokeWidth={2.5} />
                   </div>
-                  <p style={{ fontWeight: 500 }}>JWT End-to-End Handshake</p>
+                  <p style={{ fontWeight: 700, margin: 0 }}>JWT Token & Socket.IO Handshake</p>
                 </div>
               </div>
             </>
