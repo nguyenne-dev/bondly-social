@@ -21,7 +21,9 @@ import {
   Layers,
   Activity,
   Heart,
-  CheckCheck
+  CheckCheck,
+  PenTool,
+  Bookmark
 } from 'lucide-react';
 
 export const HomePage = () => {
@@ -33,7 +35,7 @@ export const HomePage = () => {
       id: 1,
       sender: 'Hoàng Minh',
       isMe: false,
-      text: 'Chào bạn! Bondly kết nối bạn bè thời gian thực với độ trễ phản hồi cực thấp 🔥',
+      text: 'Chào bạn! Bondly kết nối bạn bè thời gian thực với độ trễ phản hồi cực thấp 🚀',
       time: '10:42',
       reactions: ['🔥', '🚀'],
     },
@@ -41,7 +43,7 @@ export const HomePage = () => {
       id: 2,
       sender: 'Bạn',
       isMe: true,
-      text: 'Giao diện Cyber Dark nhìn rất mượt, có cả âm thanh Web Audio và thả cảm xúc nữa 👍',
+      text: 'Giao diện Sketchbook vẽ tay nhìn siêu ấn tượng, có cả âm thanh Web Audio và thả cảm xúc nữa! ✏️',
       time: '10:43',
       reactions: ['❤️'],
     },
@@ -57,7 +59,6 @@ export const HomePage = () => {
 
   const [demoInput, setDemoInput] = useState('');
 
-  // Send message directly without stiff robot
   const handleSendDemoMessage = (e) => {
     e?.preventDefault();
     if (!demoInput.trim()) return;
@@ -75,7 +76,6 @@ export const HomePage = () => {
     setDemoInput('');
   };
 
-  // React to message directly
   const handleDemoReact = (msgId, emoji) => {
     setDemoMessages((prev) =>
       prev.map((m) => {
@@ -99,57 +99,63 @@ export const HomePage = () => {
       <section
         style={{
           position: 'relative',
-          padding: '80px 24px 60px',
+          padding: '70px 24px 50px',
           overflow: 'hidden',
-          background: 'radial-gradient(ellipse at 50% 10%, rgba(6, 182, 212, 0.2) 0%, transparent 65%)',
         }}
       >
-        <div style={{ maxWidth: '1200px', margin: '0 auto', textAlign: 'center', position: 'relative', zIndex: 1 }}>
-          {/* Badge */}
+        <div style={{ maxWidth: '1160px', margin: '0 auto', textAlign: 'center', position: 'relative', zIndex: 1 }}>
+          {/* Sketch Pill Badge */}
           <div
             className="animate-fade-in"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',
-              padding: '6px 16px',
-              borderRadius: 'var(--radius-full)',
-              backgroundColor: 'var(--primary-light)',
-              border: '1px solid rgba(6, 182, 212, 0.35)',
-              color: 'var(--primary)',
-              fontSize: '0.85rem',
-              fontWeight: 700,
+              padding: '6px 18px',
+              borderRadius: 'var(--radius-wobbly-pill)',
+              backgroundColor: 'var(--sketch-yellow)',
+              border: '2px solid var(--border-color)',
+              boxShadow: '2px 2px 0px var(--border-color)',
+              color: '#232323',
+              fontSize: '0.95rem',
+              fontWeight: 800,
+              fontFamily: 'var(--font-sketch)',
               marginBottom: '24px',
+              transform: 'rotate(-1.5deg)',
             }}
           >
-            <Zap size={15} />
-            <span>Bondly Social v2.0 • Realtime Engine</span>
+            <PenTool size={16} strokeWidth={2.5} />
+            <span>Bondly Social • Sketch Edition v2.0</span>
           </div>
 
           {/* Heading */}
           <h1
             style={{
-              fontSize: 'clamp(2.4rem, 5.5vw, 4.2rem)',
+              fontSize: 'clamp(2.5rem, 5.5vw, 4.2rem)',
               fontWeight: 900,
               lineHeight: 1.15,
-              letterSpacing: '-1.5px',
-              marginBottom: '22px',
+              letterSpacing: '-0.5px',
+              marginBottom: '20px',
+              fontFamily: 'var(--font-heading)',
             }}
           >
             Trò Chuyện Thời Gian Thực <br />
-            <span className="gradient-text">Tốc Độ Tức Thì, Không Độ Trễ</span>
+            <span className="sketch-highlight" style={{ display: 'inline-block', transform: 'rotate(-0.5deg)', marginTop: '6px' }}>
+              Nét Vẽ Tức Thì, Không Độ Trễ
+            </span>
           </h1>
 
           <p
             style={{
-              fontSize: 'clamp(1rem, 2vw, 1.25rem)',
+              fontSize: 'clamp(1.1rem, 2vw, 1.35rem)',
               color: 'var(--text-muted)',
-              maxWidth: '760px',
+              maxWidth: '780px',
               margin: '0 auto 36px',
               lineHeight: 1.6,
+              fontFamily: 'var(--font-sketch)',
             }}
           >
-            Kết nối bạn bè và cộng đồng công nghệ qua nền tảng WebSockets hai chiều. Hỗ trợ gửi ảnh, thả cảm xúc đa dạng, thu hồi tin nhắn an toàn và âm thanh Web Audio cao cấp.
+            Kết nối bạn bè và ghi chú ý tưởng qua nền tảng WebSockets hai chiều phong cách sổ tay vẽ tay thủ công. Gửi ảnh, thả cảm xúc sticker, thu hồi tin nhắn và hòa âm Web Audio sống động.
           </p>
 
           {/* CTA Buttons */}
@@ -159,8 +165,8 @@ export const HomePage = () => {
               flexWrap: 'wrap',
               alignItems: 'center',
               justifyContent: 'center',
-              gap: '16px',
-              marginBottom: '50px',
+              gap: '18px',
+              marginBottom: '48px',
             }}
           >
             <Link
@@ -169,130 +175,211 @@ export const HomePage = () => {
               style={{
                 height: '52px',
                 padding: '0 32px',
-                fontSize: '1.05rem',
+                fontSize: '1.15rem',
                 textDecoration: 'none',
-                boxShadow: '0 6px 20px rgba(6, 182, 212, 0.35)',
               }}
             >
-              <MessageSquare size={20} />
-              <span>{isAuthenticated ? 'Vào Ứng Dụng Chat' : 'Trải Nghiệm Miễn Phí'}</span>
-              <ArrowRight size={18} />
+              <MessageSquare size={20} strokeWidth={2.5} />
+              <span>{isAuthenticated ? 'Vào Bàn Trò Chuyện' : 'Tạo Trang Sổ Miễn Phí'}</span>
+              <ArrowRight size={20} strokeWidth={2.5} />
             </Link>
 
             <Link
               to="/explore"
-              className="btn btn-ghost"
-              style={{ height: '52px', padding: '0 28px', fontSize: '1.05rem', textDecoration: 'none', border: '1px solid var(--border)' }}
+              className="btn btn-secondary"
+              style={{
+                height: '52px',
+                padding: '0 28px',
+                fontSize: '1.15rem',
+                textDecoration: 'none',
+              }}
             >
-              <Users size={18} />
-              <span>Khám Phá Cộng Đồng</span>
+              <Users size={20} strokeWidth={2.5} />
+              <span>Khám Phá Kênh Bạn Bè</span>
             </Link>
           </div>
 
-          {/* Metrics Bar */}
+          {/* Metrics Bar: Tilted Paper Sticky Notes */}
           <div
-            className="glass-card cyber-card"
             style={{
-              maxWidth: '900px',
+              maxWidth: '960px',
               margin: '0 auto',
-              padding: '24px 32px',
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-              gap: '24px',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+              gap: '20px',
               textAlign: 'center',
             }}
           >
-            <div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 900, color: 'var(--primary)' }}>&lt; 15ms</div>
-              <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '4px' }}>Độ Trễ WebSocket</div>
+            <div
+              className="sketch-card"
+              style={{
+                padding: '18px 20px',
+                backgroundColor: 'var(--bg-surface)',
+                transform: 'rotate(-1.5deg)',
+                position: 'relative',
+              }}
+            >
+              <div className="sketch-tape"></div>
+              <div style={{ fontSize: '2.1rem', fontWeight: 900, color: 'var(--primary)', fontFamily: 'var(--font-heading)' }}>&lt; 15ms</div>
+              <div style={{ fontSize: '0.95rem', color: 'var(--text-muted)', fontFamily: 'var(--font-sketch)', fontWeight: 700, marginTop: '2px' }}>Độ Trễ WebSocket</div>
             </div>
-            <div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#10b981' }}>100%</div>
-              <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '4px' }}>Hai Chiều Realtime</div>
+
+            <div
+              className="sketch-card"
+              style={{
+                padding: '18px 20px',
+                backgroundColor: 'var(--bg-surface)',
+                transform: 'rotate(1.5deg)',
+                position: 'relative',
+              }}
+            >
+              <div className="sketch-tape"></div>
+              <div style={{ fontSize: '2.1rem', fontWeight: 900, color: 'var(--online)', fontFamily: 'var(--font-heading)' }}>100%</div>
+              <div style={{ fontSize: '0.95rem', color: 'var(--text-muted)', fontFamily: 'var(--font-sketch)', fontWeight: 700, marginTop: '2px' }}>Realtime Hai Chiều</div>
             </div>
-            <div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#f59e0b' }}>99.98%</div>
-              <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '4px' }}>Thời Gian Hoạt Động</div>
+
+            <div
+              className="sketch-card"
+              style={{
+                padding: '18px 20px',
+                backgroundColor: 'var(--bg-surface)',
+                transform: 'rotate(-1deg)',
+                position: 'relative',
+              }}
+            >
+              <div className="sketch-tape"></div>
+              <div style={{ fontSize: '2.1rem', fontWeight: 900, color: 'var(--sketch-blue)', fontFamily: 'var(--font-heading)' }}>99.98%</div>
+              <div style={{ fontSize: '0.95rem', color: 'var(--text-muted)', fontFamily: 'var(--font-sketch)', fontWeight: 700, marginTop: '2px' }}>Uptime Máy Chủ</div>
             </div>
-            <div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#8b5cf6' }}>0ms</div>
-              <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '4px' }}>Tải Lại Trang (SPA)</div>
+
+            <div
+              className="sketch-card"
+              style={{
+                padding: '18px 20px',
+                backgroundColor: 'var(--bg-surface)',
+                transform: 'rotate(2deg)',
+                position: 'relative',
+              }}
+            >
+              <div className="sketch-tape"></div>
+              <div style={{ fontSize: '2.1rem', fontWeight: 900, color: 'var(--primary)', fontFamily: 'var(--font-heading)' }}>0ms</div>
+              <div style={{ fontSize: '0.95rem', color: 'var(--text-muted)', fontFamily: 'var(--font-sketch)', fontWeight: 700, marginTop: '2px' }}>Tải Lại Trang (SPA)</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. INTERACTIVE DEMO SIMULATOR */}
-      <section style={{ padding: '60px 24px', backgroundColor: 'var(--bg-surface)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}>
-        <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
+      {/* 2. INTERACTIVE DEMO SIMULATOR: Spiral Notebook Style */}
+      <section
+        style={{
+          padding: '60px 24px',
+          backgroundColor: 'var(--bg-subtle)',
+          borderTop: '2.5px dashed var(--border-color)',
+          borderBottom: '2.5px dashed var(--border-color)',
+        }}
+      >
+        <div style={{ maxWidth: '980px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-            <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--primary)', textTransform: 'uppercase', letterSpacing: '1px' }}>
-              Trải Nghiệm Trực Tiếp
+            <span
+              style={{
+                fontSize: '0.9rem',
+                fontWeight: 800,
+                color: 'var(--primary)',
+                textTransform: 'uppercase',
+                letterSpacing: '1px',
+                fontFamily: 'var(--font-sketch)',
+              }}
+            >
+              ✏️ Bàn Trải Nghiệm Trực Tiếp
             </span>
-            <h2 style={{ fontSize: '2.2rem', fontWeight: 800, marginTop: '8px' }}>
-              Thử Nghiệm Giao Diện <span className="gradient-text">Bondly Simulator</span>
+            <h2 style={{ fontSize: '2.4rem', fontWeight: 900, marginTop: '6px', fontFamily: 'var(--font-heading)' }}>
+              Thử Nghiệm <span className="sketch-highlight">Bondly Simulator</span>
             </h2>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '8px' }}>
-              Hãy thử gõ tin nhắn vào khung chat bên dưới và thả các biểu tượng cảm xúc
+            <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', marginTop: '6px', fontFamily: 'var(--font-sketch)' }}>
+              Hãy thử gõ tin nhắn vào khung sổ bên dưới và thả các biểu tượng sticker cảm xúc
             </p>
           </div>
 
-          {/* Interactive Chat Window Mockup */}
+          {/* Interactive Chat Window: Notebook Sheet */}
           <div
-            className="glass-card cyber-card"
+            className="sketch-card"
             style={{
-              borderRadius: '24px',
+              borderRadius: 'var(--radius-wobbly-md)',
+              border: '2.5px solid var(--border-color)',
+              boxShadow: 'var(--shadow-xl)',
               overflow: 'hidden',
-              boxShadow: 'var(--shadow-lg)',
-              border: '1px solid var(--border)',
+              backgroundColor: 'var(--bg-surface)',
             }}
           >
-            {/* Header */}
+            {/* Header with Tape */}
             <div
               style={{
                 padding: '16px 24px',
-                backgroundColor: 'var(--bg-app)',
-                borderBottom: '1px solid var(--border)',
+                backgroundColor: 'var(--bg-sidebar)',
+                borderBottom: '2px solid var(--border-color)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '10px',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <div style={{ position: 'relative' }}>
                   <img
-                    src="https://ui-avatars.com/api/?name=Hoang+Minh&background=06b6d4&color=fff"
+                    src="https://ui-avatars.com/api/?name=Hoang+Minh&background=ff4d4d&color=fff"
                     alt="Hoàng Minh"
-                    style={{ width: '42px', height: '42px', borderRadius: '14px' }}
+                    style={{
+                      width: '44px',
+                      height: '44px',
+                      borderRadius: 'var(--radius-wobbly-sm)',
+                      border: '2px solid var(--border-color)',
+                    }}
                   />
                   <span className="online-dot" style={{ position: 'absolute', bottom: '-2px', right: '-2px' }} />
                 </div>
                 <div>
-                  <h4 style={{ fontSize: '1rem', fontWeight: 700 }}>Hoàng Minh</h4>
-                  <span style={{ fontSize: '0.78rem', color: 'var(--online)', fontWeight: 600 }}>
-                    Đang trực tuyến
+                  <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main)', fontFamily: 'var(--font-heading)', margin: 0 }}>
+                    Hoàng Minh
+                  </h4>
+                  <span style={{ fontSize: '0.85rem', color: 'var(--online)', fontWeight: 700, fontFamily: 'var(--font-sketch)' }}>
+                    🟢 Đang trực tuyến
                   </span>
                 </div>
               </div>
 
-              <div style={{ display: 'flex', gap: '8px', fontSize: '0.8rem', color: 'var(--text-muted)', alignItems: 'center' }}>
-                <span style={{ padding: '4px 10px', borderRadius: '6px', background: 'var(--primary-light)', color: 'var(--primary)', fontWeight: 700 }}>
+              <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                <span
+                  style={{
+                    padding: '4px 12px',
+                    borderRadius: 'var(--radius-wobbly-pill)',
+                    background: 'var(--sketch-yellow)',
+                    border: '1.5px solid var(--border-color)',
+                    boxShadow: '1px 1px 0 var(--border-color)',
+                    color: '#232323',
+                    fontWeight: 800,
+                    fontSize: '0.85rem',
+                    fontFamily: 'var(--font-sketch)',
+                  }}
+                >
                   ⚡ Socket.IO Connected
                 </span>
               </div>
             </div>
 
-            {/* Messages body */}
+            {/* Messages Area */}
             <div
               style={{
-                padding: '24px',
+                padding: '28px',
                 minHeight: '280px',
-                maxHeight: '340px',
+                maxHeight: '360px',
                 overflowY: 'auto',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '14px',
-                backgroundColor: 'var(--bg-surface)',
+                gap: '16px',
+                backgroundColor: 'var(--bg-app)',
+                backgroundImage: 'radial-gradient(rgba(0, 0, 0, 0.08) 1.5px, transparent 1.5px)',
+                backgroundSize: '24px 24px',
               }}
             >
               {demoMessages.map((msg) => (
@@ -309,41 +396,44 @@ export const HomePage = () => {
                     style={{
                       display: 'flex',
                       alignItems: 'center',
-                      gap: '8px',
+                      gap: '10px',
                       flexDirection: msg.isMe ? 'row-reverse' : 'row',
-                      maxWidth: '80%',
+                      maxWidth: '85%',
                     }}
                   >
                     <div
                       style={{
                         padding: '12px 18px',
                         borderRadius: msg.isMe ? '18px 18px 4px 18px' : '18px 18px 18px 4px',
-                        background: msg.isMe ? 'var(--msg-sent-bg)' : 'var(--msg-received-bg)',
-                        color: msg.isMe ? 'var(--msg-sent-color)' : 'var(--msg-received-color)',
-                        boxShadow: msg.isMe ? '0 4px 14px rgba(6, 182, 212, 0.3)' : 'var(--shadow-sm)',
-                        fontSize: '0.92rem',
-                        lineHeight: 1.5,
+                        backgroundColor: msg.isMe ? 'var(--sketch-yellow)' : 'var(--bg-surface)',
+                        color: '#232323',
+                        border: '2px solid var(--border-color)',
+                        boxShadow: 'var(--shadow-sm)',
+                        fontFamily: 'var(--font-sketch)',
+                        fontSize: '1.05rem',
+                        lineHeight: 1.45,
                         position: 'relative',
+                        transform: msg.isMe ? 'rotate(-0.8deg)' : 'rotate(0.6deg)',
                       }}
                     >
-                      <p>{msg.text}</p>
+                      <p style={{ margin: 0, fontWeight: 600 }}>{msg.text}</p>
 
-                      {/* Emoji Reactions */}
+                      {/* Emoji Reactions Stamp */}
                       {msg.reactions.length > 0 && (
                         <div
                           style={{
                             position: 'absolute',
-                            bottom: '-10px',
+                            bottom: '-12px',
                             right: msg.isMe ? '8px' : 'auto',
                             left: msg.isMe ? 'auto' : '8px',
                             backgroundColor: 'var(--bg-surface)',
-                            borderRadius: '12px',
-                            padding: '2px 6px',
+                            borderRadius: 'var(--radius-wobbly-pill)',
+                            padding: '2px 8px',
                             display: 'flex',
-                            gap: '2px',
-                            border: '1px solid var(--border)',
-                            boxShadow: 'var(--shadow-sm)',
-                            fontSize: '0.75rem',
+                            gap: '4px',
+                            border: '1.5px solid var(--border-color)',
+                            boxShadow: '1px 1px 0 var(--border-color)',
+                            fontSize: '0.85rem',
                           }}
                         >
                           {msg.reactions.map((r, i) => (
@@ -353,23 +443,23 @@ export const HomePage = () => {
                       )}
                     </div>
 
-                    {/* Quick Reactions Trigger */}
+                    {/* Quick Reactions Stamp Picker */}
                     <div style={{ display: 'flex', gap: '4px' }}>
                       {['❤️', '🔥', '👍'].map((em) => (
                         <button
                           key={em}
                           onClick={() => handleDemoReact(msg.id, em)}
+                          className="btn-icon"
                           style={{
-                            background: 'transparent',
-                            border: 'none',
-                            cursor: 'pointer',
-                            fontSize: '0.9rem',
-                            opacity: 0.7,
-                            padding: '2px',
-                            transition: 'opacity 0.15s',
+                            width: '28px',
+                            height: '28px',
+                            fontSize: '0.95rem',
+                            padding: 0,
+                            border: '1.5px solid var(--border-color)',
+                            boxShadow: '1px 1px 0 var(--border-color)',
+                            backgroundColor: 'var(--bg-surface)',
                           }}
-                          onMouseEnter={(e) => (e.currentTarget.style.opacity = '1')}
-                          onMouseLeave={(e) => (e.currentTarget.style.opacity = '0.7')}
+                          aria-label={`Thả cảm xúc ${em}`}
                         >
                           {em}
                         </button>
@@ -377,7 +467,7 @@ export const HomePage = () => {
                     </div>
                   </div>
 
-                  <span style={{ fontSize: '0.72rem', color: 'var(--text-subtle)', marginTop: '4px' }}>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-subtle)', marginTop: '6px', fontFamily: 'var(--font-sketch)' }}>
                     {msg.time}
                   </span>
                 </div>
@@ -389,8 +479,8 @@ export const HomePage = () => {
               onSubmit={handleSendDemoMessage}
               style={{
                 padding: '16px 20px',
-                backgroundColor: 'var(--bg-app)',
-                borderTop: '1px solid var(--border)',
+                backgroundColor: 'var(--bg-surface)',
+                borderTop: '2px solid var(--border-color)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '12px',
@@ -399,13 +489,13 @@ export const HomePage = () => {
               <input
                 type="text"
                 className="form-input"
-                placeholder="Gõ tin nhắn thử nghiệm..."
+                placeholder="Viết một nét ghi chú vào sổ..."
                 value={demoInput}
                 onChange={(e) => setDemoInput(e.target.value)}
-                style={{ height: '44px' }}
+                style={{ height: '46px' }}
               />
-              <button type="submit" className="btn btn-primary" style={{ height: '44px', padding: '0 20px' }}>
-                <Send size={16} />
+              <button type="submit" className="btn btn-primary" style={{ height: '46px', padding: '0 24px' }}>
+                <Send size={18} strokeWidth={2.5} />
                 <span>Gửi</span>
               </button>
             </form>
@@ -416,17 +506,26 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* 3. CORE FEATURES GRID */}
-      <section style={{ padding: '90px 24px', maxWidth: '1280px', margin: '0 auto' }}>
-        <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-          <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--primary)', textTransform: 'uppercase', letterSpacing: '1px' }}>
-            Tính Năng Vượt Trội
+      {/* 3. CORE FEATURES PINBOARD */}
+      <section style={{ padding: '80px 24px', maxWidth: '1240px', margin: '0 auto' }}>
+        <div style={{ textAlign: 'center', marginBottom: '50px' }}>
+          <span
+            style={{
+              fontSize: '0.9rem',
+              fontWeight: 800,
+              color: 'var(--primary)',
+              textTransform: 'uppercase',
+              letterSpacing: '1px',
+              fontFamily: 'var(--font-sketch)',
+            }}
+          >
+            📌 Bảng Ghim Tính Năng
           </span>
-          <h2 style={{ fontSize: '2.4rem', fontWeight: 800, marginTop: '8px' }}>
+          <h2 style={{ fontSize: '2.5rem', fontWeight: 900, marginTop: '6px', fontFamily: 'var(--font-heading)' }}>
             Thiết Kế Cho Trải Nghiệm Giao Tiếp Hoàn Hảo
           </h2>
-          <p style={{ color: 'var(--text-muted)', fontSize: '1rem', maxWidth: '640px', margin: '12px auto 0' }}>
-            Tích hợp toàn diện các công nghệ tiên tiến nhất từ tầng CSDL MongoDB tới giao diện React 18
+          <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', maxWidth: '680px', margin: '10px auto 0', fontFamily: 'var(--font-sketch)' }}>
+            Tích hợp toàn diện các công nghệ tiên tiến từ CSDL MongoDB, WebSockets tới phong cách vẽ tay thủ công
           </p>
         </div>
 
@@ -434,189 +533,213 @@ export const HomePage = () => {
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '28px',
+            gap: '30px',
           }}
         >
           {/* Card 1 */}
-          <div className="glass-card cyber-card" style={{ padding: '32px' }}>
+          <div className="sketch-card" style={{ padding: '32px', position: 'relative' }}>
+            <div className="sketch-pin"></div>
             <div
               style={{
                 width: '48px',
                 height: '48px',
-                borderRadius: '14px',
+                borderRadius: 'var(--radius-wobbly-sm)',
                 background: 'var(--primary-light)',
                 color: 'var(--primary)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                marginBottom: '20px',
+                border: '2px solid var(--border-color)',
+                boxShadow: '2px 2px 0 var(--border-color)',
+                marginBottom: '18px',
               }}
             >
-              <Zap size={24} />
+              <Zap size={24} strokeWidth={2.5} />
             </div>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '10px' }}>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: '8px', fontFamily: 'var(--font-heading)' }}>
               WebSocket Hai Chiều Siêu Tốc
             </h3>
-            <p style={{ color: 'var(--text-muted)', lineHeight: 1.6, fontSize: '0.92rem' }}>
-              Kiến trúc Socket.IO Engine phát sóng trực tiếp các sự kiện gõ phím (typing), đã đọc (read receipt) và danh sách trực tuyến không cần F5.
+            <p style={{ color: 'var(--text-muted)', lineHeight: 1.6, fontSize: '1rem', fontFamily: 'var(--font-sketch)' }}>
+              Kiến trúc Socket.IO Engine phát sóng trực tiếp sự kiện gõ phím (typing), đã đọc (read receipt) và danh sách trực tuyến tức thời.
             </p>
           </div>
 
           {/* Card 2 */}
-          <div className="glass-card cyber-card" style={{ padding: '32px' }}>
+          <div className="sketch-card" style={{ padding: '32px', position: 'relative' }}>
+            <div className="sketch-pin"></div>
             <div
               style={{
                 width: '48px',
                 height: '48px',
-                borderRadius: '14px',
-                background: 'rgba(16, 185, 129, 0.15)',
-                color: '#10b981',
+                borderRadius: 'var(--radius-wobbly-sm)',
+                background: 'var(--sketch-green-light)',
+                color: 'var(--online)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                marginBottom: '20px',
+                border: '2px solid var(--border-color)',
+                boxShadow: '2px 2px 0 var(--border-color)',
+                marginBottom: '18px',
               }}
             >
-              <MessageSquare size={24} />
+              <MessageSquare size={24} strokeWidth={2.5} />
             </div>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '10px' }}>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: '8px', fontFamily: 'var(--font-heading)' }}>
               Hội Thoại Thông Minh (Lazy Draft)
             </h3>
-            <p style={{ color: 'var(--text-muted)', lineHeight: 1.6, fontSize: '0.92rem' }}>
-              Cơ chế tạo đoạn chat nháp linh hoạt: CSDL chỉ lưu trữ khi có tin nhắn đầu tiên phát sinh, giữ cho cơ sở dữ liệu luôn gọn gàng và tối ưu.
+            <p style={{ color: 'var(--text-muted)', lineHeight: 1.6, fontSize: '1rem', fontFamily: 'var(--font-sketch)' }}>
+              Cơ chế tạo đoạn chat nháp linh hoạt: CSDL chỉ tạo hội thoại khi có tin nhắn đầu tiên phát sinh, giữ cho dữ liệu luôn tối ưu.
             </p>
           </div>
 
           {/* Card 3 */}
-          <div className="glass-card cyber-card" style={{ padding: '32px' }}>
+          <div className="sketch-card" style={{ padding: '32px', position: 'relative' }}>
+            <div className="sketch-pin"></div>
             <div
               style={{
                 width: '48px',
                 height: '48px',
-                borderRadius: '14px',
-                background: 'rgba(239, 68, 68, 0.15)',
-                color: '#ef4444',
+                borderRadius: 'var(--radius-wobbly-sm)',
+                background: 'var(--sketch-yellow)',
+                color: '#232323',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                marginBottom: '20px',
+                border: '2px solid var(--border-color)',
+                boxShadow: '2px 2px 0 var(--border-color)',
+                marginBottom: '18px',
               }}
             >
-              <RotateCcw size={24} />
+              <RotateCcw size={24} strokeWidth={2.5} />
             </div>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '10px' }}>
-              Thu Hồi & Tương Tác Cảm Xúc
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: '8px', fontFamily: 'var(--font-heading)' }}>
+              Thu Hồi & Sticker Cảm Xúc
             </h3>
-            <p style={{ color: 'var(--text-muted)', lineHeight: 1.6, fontSize: '0.92rem' }}>
-              Thu hồi tin nhắn đã gửi an toàn cùng hệ thống thả Emoji đa dạng (❤️, 👍, 😂, 🔥) cập nhật tức thì trên mọi thiết bị tham gia.
+            <p style={{ color: 'var(--text-muted)', lineHeight: 1.6, fontSize: '1rem', fontFamily: 'var(--font-sketch)' }}>
+              Thu hồi tin nhắn an toàn cùng hệ thống thả Emoji đa dạng (❤️, 👍, 😂, 🔥) cập nhật tức thì trên mọi thiết bị tham gia.
             </p>
           </div>
 
           {/* Card 4 */}
-          <div className="glass-card cyber-card" style={{ padding: '32px' }}>
+          <div className="sketch-card" style={{ padding: '32px', position: 'relative' }}>
+            <div className="sketch-pin"></div>
             <div
               style={{
                 width: '48px',
                 height: '48px',
-                borderRadius: '14px',
-                background: 'rgba(245, 158, 11, 0.15)',
-                color: '#f59e0b',
+                borderRadius: 'var(--radius-wobbly-sm)',
+                background: 'var(--sketch-blue-light)',
+                color: 'var(--sketch-blue)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                marginBottom: '20px',
+                border: '2px solid var(--border-color)',
+                boxShadow: '2px 2px 0 var(--border-color)',
+                marginBottom: '18px',
               }}
             >
-              <Volume2 size={24} />
+              <Volume2 size={24} strokeWidth={2.5} />
             </div>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '10px' }}>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: '8px', fontFamily: 'var(--font-heading)' }}>
               Âm Thanh Web Audio Tinh Tế
             </h3>
-            <p style={{ color: 'var(--text-muted)', lineHeight: 1.6, fontSize: '0.92rem' }}>
-              Tự động tổng hợp âm thanh thông báo qua Web Audio API không phụ thuộc vào file MP3 tĩnh, cho hiệu ứng rung âm thanh thanh thoát và hiện đại.
+            <p style={{ color: 'var(--text-muted)', lineHeight: 1.6, fontSize: '1rem', fontFamily: 'var(--font-sketch)' }}>
+              Tự động tổng hợp âm thanh thông báo qua Web Audio API không phụ thuộc vào file MP3 tĩnh, cho tiếng chuông thanh thoát, không giật lag.
             </p>
           </div>
 
           {/* Card 5 */}
-          <div className="glass-card cyber-card" style={{ padding: '32px' }}>
+          <div className="sketch-card" style={{ padding: '32px', position: 'relative' }}>
+            <div className="sketch-pin"></div>
             <div
               style={{
                 width: '48px',
                 height: '48px',
-                borderRadius: '14px',
-                background: 'rgba(139, 92, 246, 0.15)',
-                color: '#8b5cf6',
+                borderRadius: 'var(--radius-wobbly-sm)',
+                background: 'var(--bg-subtle)',
+                color: 'var(--text-main)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                marginBottom: '20px',
+                border: '2px solid var(--border-color)',
+                boxShadow: '2px 2px 0 var(--border-color)',
+                marginBottom: '18px',
               }}
             >
-              <Users size={24} />
+              <Users size={24} strokeWidth={2.5} />
             </div>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '10px' }}>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: '8px', fontFamily: 'var(--font-heading)' }}>
               Quản Lý Bạn Bè & Vòng Tròn Kết Nối
             </h3>
-            <p style={{ color: 'var(--text-muted)', lineHeight: 1.6, fontSize: '0.92rem' }}>
-              Hệ thống lời mời kết bạn đa trạng thái (Đã gửi, Đã nhận, Chấp nhận, Hủy kết bạn) cùng tìm kiếm người dùng thông minh.
+            <p style={{ color: 'var(--text-muted)', lineHeight: 1.6, fontSize: '1rem', fontFamily: 'var(--font-sketch)' }}>
+              Hệ thống lời mời kết bạn đa trạng thái (Đã gửi, Đã nhận, Chấp nhận, Hủy kết bạn) cùng tìm kiếm tức thời trên thanh menu.
             </p>
           </div>
 
           {/* Card 6 */}
-          <div className="glass-card cyber-card" style={{ padding: '32px' }}>
+          <div className="sketch-card" style={{ padding: '32px', position: 'relative' }}>
+            <div className="sketch-pin"></div>
             <div
               style={{
                 width: '48px',
                 height: '48px',
-                borderRadius: '14px',
-                background: 'rgba(6, 182, 212, 0.15)',
+                borderRadius: 'var(--radius-wobbly-sm)',
+                background: 'var(--primary-light)',
                 color: 'var(--primary)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                marginBottom: '20px',
+                border: '2px solid var(--border-color)',
+                boxShadow: '2px 2px 0 var(--border-color)',
+                marginBottom: '18px',
               }}
             >
-              <ShieldCheck size={24} />
+              <ShieldCheck size={24} strokeWidth={2.5} />
             </div>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '10px' }}>
-              Bảo Mật JWT & Mã Hóa Mật Khẩu
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: '8px', fontFamily: 'var(--font-heading)' }}>
+              Bảo Mật Phân Tầng & JWT
             </h3>
-            <p style={{ color: 'var(--text-muted)', lineHeight: 1.6, fontSize: '0.92rem' }}>
-              Xác thực phân tầng với JWT qua Cookie HttpOnly và Header Authorization Bearer, bảo vệ tối đa dữ liệu cá nhân của người dùng.
+            <p style={{ color: 'var(--text-muted)', lineHeight: 1.6, fontSize: '1rem', fontFamily: 'var(--font-sketch)' }}>
+              Xác thực chặt chẽ với JWT qua Cookie HttpOnly và Header Authorization, bảo vệ tối đa dữ liệu cá nhân của người dùng.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 4. CTA BANNER */}
-      <section style={{ padding: '70px 24px', backgroundColor: 'var(--bg-surface)', borderTop: '1px solid var(--border)' }}>
+      {/* 4. CTA BANNER: Pinned Notice Paper */}
+      <section style={{ padding: '60px 24px 80px' }}>
         <div
-          className="glass-card cyber-card"
+          className="sketch-card"
           style={{
-            maxWidth: '1000px',
+            maxWidth: '960px',
             margin: '0 auto',
             padding: '50px 36px',
             textAlign: 'center',
-            background: 'radial-gradient(circle at center, rgba(6, 182, 212, 0.2) 0%, var(--bg-surface) 80%)',
-            border: '1px solid rgba(6, 182, 212, 0.3)',
+            backgroundColor: 'var(--sketch-yellow)',
+            color: '#232323',
+            border: '2.5px solid var(--border-color)',
+            boxShadow: 'var(--shadow-lg)',
+            position: 'relative',
+            transform: 'rotate(-0.8deg)',
           }}
         >
-          <h2 style={{ fontSize: '2.3rem', fontWeight: 900, marginBottom: '16px' }}>
-            Sẵn Sàng Trải Nghiệm <span className="gradient-text">Bondly</span> Ngay Hôm Nay?
+          <div className="sketch-tape"></div>
+
+          <h2 style={{ fontSize: '2.4rem', fontWeight: 900, marginBottom: '14px', fontFamily: 'var(--font-heading)', color: '#232323' }}>
+            Sẵn Sàng Trải Nghiệm <span style={{ textDecoration: 'underline wavy #ff4d4d' }}>Bondly Sketchbook</span> Ngay?
           </h2>
-          <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', maxWidth: '600px', margin: '0 auto 32px', lineHeight: 1.6 }}>
-            Gia nhập cộng đồng người dùng và cùng trò chuyện với tốc độ cực nhanh hoàn toàn miễn phí.
+          <p style={{ fontSize: '1.15rem', maxWidth: '620px', margin: '0 auto 30px', lineHeight: 1.6, fontFamily: 'var(--font-sketch)', color: '#333' }}>
+            Gia nhập cộng đồng người dùng và cùng trò chuyện với tốc độ cực nhanh trong không gian sổ tay vẽ tay mộc mạc.
           </p>
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>
             <Link
               to={isAuthenticated ? '/chat' : '/register'}
               className="btn btn-primary"
-              style={{ height: '50px', padding: '0 32px', fontSize: '1rem', textDecoration: 'none' }}
+              style={{ height: '50px', padding: '0 32px', fontSize: '1.1rem', textDecoration: 'none' }}
             >
-              <span>{isAuthenticated ? 'Mở Hộp Chat Ngay' : 'Tạo Tài Khoản Miễn Phí'}</span>
-              <ArrowRight size={18} />
+              <span>{isAuthenticated ? 'Mở Hộp Chat Ngay' : 'Đăng Ký Sổ Tay Miễn Phí'}</span>
+              <ArrowRight size={20} strokeWidth={2.5} />
             </Link>
           </div>
         </div>

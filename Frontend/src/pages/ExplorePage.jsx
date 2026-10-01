@@ -45,17 +45,17 @@ export const ExplorePage = () => {
       members: 3420,
       activeNow: 148,
       tags: ['JavaScript', 'React', 'Node.js', 'WebSockets', 'AI'],
-      icon: <Code size={22} color="var(--primary)" />,
+      icon: <Code size={22} color="var(--primary)" strokeWidth={2.5} />,
     },
     {
       id: 'design-uiux',
       title: '#design-uiux • Sáng Tạo & Giao Diện',
       category: 'design',
-      desc: 'Không gian chia sẻ thiết kế giao diện Figma, Glassmorphism, Micro-animations và hệ thống Design System.',
+      desc: 'Không gian chia sẻ thiết kế giao diện Figma, Sketchbook, Hand-drawn UI và hệ thống Design System.',
       members: 1850,
       activeNow: 64,
-      tags: ['Figma', 'UI/UX', 'Glassmorphism', 'DesignSystem'],
-      icon: <Palette size={22} color="#ec4899" />,
+      tags: ['Figma', 'UI/UX', 'Sketch', 'DesignSystem'],
+      icon: <Palette size={22} color="var(--primary)" strokeWidth={2.5} />,
     },
     {
       id: 'gaming-lounge',
@@ -65,7 +65,7 @@ export const ExplorePage = () => {
       members: 2190,
       activeNow: 95,
       tags: ['Esports', 'PC Gaming', 'Co-op', 'Streaming'],
-      icon: <Gamepad2 size={22} color="#8b5cf6" />,
+      icon: <Gamepad2 size={22} color="var(--sketch-blue)" strokeWidth={2.5} />,
     },
     {
       id: 'casual-hangout',
@@ -75,7 +75,7 @@ export const ExplorePage = () => {
       members: 4600,
       activeNow: 210,
       tags: ['Music', 'Chill', 'Daily Life', 'Networking'],
-      icon: <Coffee size={22} color="#f59e0b" />,
+      icon: <Coffee size={22} color="#f59e0b" strokeWidth={2.5} />,
     },
     {
       id: 'study-hub',
@@ -85,7 +85,7 @@ export const ExplorePage = () => {
       members: 1240,
       activeNow: 52,
       tags: ['LeetCode', 'Interview', 'Computer Science'],
-      icon: <BookOpen size={22} color="#10b981" />,
+      icon: <BookOpen size={22} color="var(--online)" strokeWidth={2.5} />,
     },
     {
       id: 'open-source',
@@ -95,7 +95,7 @@ export const ExplorePage = () => {
       members: 950,
       activeNow: 38,
       tags: ['GitHub', 'OpenSource', 'Libraries'],
-      icon: <GitBranch size={22} color="#06b6d4" />,
+      icon: <GitBranch size={22} color="var(--sketch-blue)" strokeWidth={2.5} />,
     },
   ];
 
@@ -125,33 +125,37 @@ export const ExplorePage = () => {
         style={{
           padding: '60px 24px 40px',
           textAlign: 'center',
-          background: 'radial-gradient(ellipse at 50% 0%, rgba(6, 182, 212, 0.15) 0%, transparent 70%)',
-          borderBottom: '1px solid var(--border)',
+          borderBottom: '2.5px dashed var(--border-color)',
+          backgroundColor: 'var(--bg-subtle)',
         }}
       >
-        <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+        <div style={{ maxWidth: '820px', margin: '0 auto' }}>
           <div
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',
-              padding: '6px 14px',
-              borderRadius: 'var(--radius-full)',
-              backgroundColor: 'var(--primary-light)',
-              color: 'var(--primary)',
-              fontSize: '0.85rem',
-              fontWeight: 700,
+              padding: '6px 16px',
+              borderRadius: 'var(--radius-wobbly-pill)',
+              backgroundColor: 'var(--sketch-yellow)',
+              border: '2px solid var(--border-color)',
+              boxShadow: '2px 2px 0 var(--border-color)',
+              color: '#232323',
+              fontSize: '0.95rem',
+              fontWeight: 800,
+              fontFamily: 'var(--font-sketch)',
               marginBottom: '16px',
+              transform: 'rotate(-1deg)',
             }}
           >
-            <Compass size={16} />
-            <span>Khám Phá Kênh Cộng Đồng</span>
+            <Compass size={18} strokeWidth={2.5} />
+            <span>Khám Phá Kênh Cộng Đồng Vẽ Tay</span>
           </div>
 
-          <h1 style={{ fontSize: '2.5rem', fontWeight: 900, marginBottom: '14px' }}>
-            Kết Nối Với Những <span className="gradient-text">Kênh Chat Hàng Đầu</span>
+          <h1 style={{ fontSize: '2.6rem', fontWeight: 900, marginBottom: '12px', fontFamily: 'var(--font-heading)' }}>
+            Kết Nối Với Những <span className="sketch-highlight">Kênh Chat Hàng Đầu</span>
           </h1>
-          <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', lineHeight: 1.6, marginBottom: '32px' }}>
+          <p style={{ color: 'var(--text-muted)', fontSize: '1.15rem', lineHeight: 1.6, marginBottom: '28px', fontFamily: 'var(--font-sketch)' }}>
             Tham gia các phòng chat theo chủ đề công nghệ, thiết kế, gaming hoặc kết nối trực tiếp với các lập trình viên đang trực tuyến.
           </p>
 
@@ -165,6 +169,7 @@ export const ExplorePage = () => {
           >
             <Search
               size={20}
+              strokeWidth={2.5}
               style={{
                 position: 'absolute',
                 left: '16px',
@@ -178,9 +183,7 @@ export const ExplorePage = () => {
               style={{
                 paddingLeft: '48px',
                 height: '50px',
-                borderRadius: 'var(--radius-lg)',
-                fontSize: '0.95rem',
-                boxShadow: '0 4px 20px rgba(0,0,0,0.1)',
+                fontSize: '1.05rem',
               }}
               placeholder="Tìm kiếm kênh chat, thẻ tags (#react, #gaming, #uiux)..."
               value={searchTerm}
@@ -197,27 +200,25 @@ export const ExplorePage = () => {
           style={{
             display: 'flex',
             flexWrap: 'wrap',
-            gap: '10px',
-            marginBottom: '36px',
+            gap: '12px',
+            marginBottom: '40px',
             justifyContent: 'center',
           }}
         >
-          {categories.map((cat) => {
+          {categories.map((cat, idx) => {
             const isActive = activeCategory === cat.id;
+            const rotation = idx % 2 === 0 ? '-1deg' : '1.2deg';
             return (
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
+                className={isActive ? 'btn btn-primary' : 'btn btn-secondary'}
                 style={{
-                  padding: '8px 20px',
-                  borderRadius: 'var(--radius-full)',
-                  border: isActive ? '1px solid var(--primary)' : '1px solid var(--border)',
-                  backgroundColor: isActive ? 'var(--primary-light)' : 'var(--bg-surface)',
-                  color: isActive ? 'var(--primary)' : 'var(--text-muted)',
-                  fontSize: '0.9rem',
-                  fontWeight: isActive ? 700 : 500,
-                  cursor: 'pointer',
-                  transition: 'all 0.15s ease',
+                  padding: '8px 22px',
+                  borderRadius: 'var(--radius-wobbly-pill)',
+                  fontSize: '1rem',
+                  fontWeight: 800,
+                  transform: isActive ? `rotate(${rotation}) scale(1.03)` : 'none',
                 }}
               >
                 {cat.name}
@@ -231,108 +232,120 @@ export const ExplorePage = () => {
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
-            gap: '24px',
+            gap: '28px',
           }}
         >
-          {filteredChannels.map((ch) => (
-            <div
-              key={ch.id}
-              className="glass-card cyber-card"
-              style={{
-                padding: '28px',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-              }}
-            >
-              <div>
-                {/* Header */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-                  <div
-                    style={{
-                      width: '46px',
-                      height: '46px',
-                      borderRadius: '14px',
-                      backgroundColor: 'var(--bg-subtle)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      border: '1px solid var(--border)',
-                    }}
-                  >
-                    {ch.icon}
-                  </div>
-
-                  <span
-                    style={{
-                      fontSize: '0.78rem',
-                      padding: '4px 10px',
-                      borderRadius: 'var(--radius-full)',
-                      backgroundColor: 'rgba(16, 185, 129, 0.12)',
-                      color: '#10b981',
-                      fontWeight: 700,
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '4px',
-                    }}
-                  >
-                    <span className="online-dot" style={{ width: '8px', height: '8px' }} />
-                    {ch.activeNow} đang chat
-                  </span>
-                </div>
-
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, marginBottom: '8px' }}>
-                  {ch.title}
-                </h3>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '18px' }}>
-                  {ch.desc}
-                </p>
-
-                {/* Tags */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '24px' }}>
-                  {ch.tags.map((t) => (
-                    <span
-                      key={t}
-                      style={{
-                        fontSize: '0.75rem',
-                        padding: '3px 8px',
-                        borderRadius: '6px',
-                        backgroundColor: 'var(--bg-subtle)',
-                        color: 'var(--text-subtle)',
-                        border: '1px solid var(--border)',
-                      }}
-                    >
-                      #{t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Footer action */}
+          {filteredChannels.map((ch, idx) => {
+            const cardRotation = idx % 2 === 0 ? '-0.8deg' : '0.8deg';
+            return (
               <div
+                key={ch.id}
+                className="sketch-card"
                 style={{
+                  padding: '28px',
                   display: 'flex',
-                  alignItems: 'center',
+                  flexDirection: 'column',
                   justifyContent: 'space-between',
-                  paddingTop: '16px',
-                  borderTop: '1px solid var(--border)',
+                  transform: `rotate(${cardRotation})`,
+                  position: 'relative',
                 }}
               >
-                <span style={{ fontSize: '0.82rem', color: 'var(--text-subtle)', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <Users size={14} /> {ch.members.toLocaleString()} thành viên
-                </span>
+                <div className="sketch-tape"></div>
 
-                <button
-                  onClick={() => handleJoinChannel(ch)}
-                  className="btn btn-primary"
-                  style={{ height: '36px', padding: '0 16px', fontSize: '0.85rem' }}
+                <div>
+                  {/* Header */}
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+                    <div
+                      style={{
+                        width: '46px',
+                        height: '46px',
+                        borderRadius: 'var(--radius-wobbly-sm)',
+                        backgroundColor: 'var(--bg-subtle)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        border: '2px solid var(--border-color)',
+                        boxShadow: '2px 2px 0 var(--border-color)',
+                      }}
+                    >
+                      {ch.icon}
+                    </div>
+
+                    <span
+                      style={{
+                        fontSize: '0.85rem',
+                        padding: '4px 12px',
+                        borderRadius: 'var(--radius-wobbly-pill)',
+                        backgroundColor: 'var(--sketch-green-light)',
+                        border: '1.5px solid var(--border-color)',
+                        color: 'var(--text-main)',
+                        fontWeight: 800,
+                        fontFamily: 'var(--font-sketch)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                      }}
+                    >
+                      <span className="online-dot" style={{ width: '8px', height: '8px' }} />
+                      {ch.activeNow} đang chat
+                    </span>
+                  </div>
+
+                  <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '8px', fontFamily: 'var(--font-heading)' }}>
+                    {ch.title}
+                  </h3>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '1rem', lineHeight: 1.5, marginBottom: '18px', fontFamily: 'var(--font-sketch)' }}>
+                    {ch.desc}
+                  </p>
+
+                  {/* Tags */}
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '24px' }}>
+                    {ch.tags.map((t) => (
+                      <span
+                        key={t}
+                        style={{
+                          fontSize: '0.82rem',
+                          fontWeight: 700,
+                          padding: '3px 10px',
+                          borderRadius: 'var(--radius-wobbly-pill)',
+                          backgroundColor: 'var(--bg-subtle)',
+                          color: 'var(--text-main)',
+                          border: '1.5px solid var(--border-color)',
+                          fontFamily: 'var(--font-sketch)',
+                        }}
+                      >
+                        #{t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Footer action */}
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    paddingTop: '16px',
+                    borderTop: '2px dashed var(--border-color)',
+                  }}
                 >
-                  <MessageSquare size={14} />
-                  <span>Tham Gia</span>
-                </button>
+                  <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px', fontFamily: 'var(--font-sketch)', fontWeight: 700 }}>
+                    <Users size={16} strokeWidth={2.2} /> {ch.members.toLocaleString()} thành viên
+                  </span>
+
+                  <button
+                    onClick={() => handleJoinChannel(ch)}
+                    className="btn btn-primary"
+                    style={{ height: '38px', padding: '0 18px', fontSize: '0.95rem' }}
+                  >
+                    <MessageSquare size={16} strokeWidth={2.5} />
+                    <span>Tham Gia</span>
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 

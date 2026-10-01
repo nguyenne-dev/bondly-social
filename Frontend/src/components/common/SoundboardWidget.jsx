@@ -74,94 +74,111 @@ export const SoundboardWidget = () => {
 
   const sounds = [
     { id: 'message', name: 'Tin Nhắn Đến (Chime)', icon: <Zap size={16} color="var(--primary)" />, desc: 'Tần số 880Hz ➔ 1760Hz' },
-    { id: 'reaction', name: 'Thả Cảm Xúc (Chirp)', icon: <Heart size={16} color="#ec4899" />, desc: 'Tần số 600Hz ➔ 1400Hz' },
-    { id: 'success', name: 'Kết Nối Thành Công', icon: <CheckCircle2 size={16} color="#10b981" />, desc: 'Hợp âm Đô Trưởng' },
-    { id: 'recall', name: 'Thu Hồi Tin Nhắn', icon: <RotateCcw size={16} color="#f59e0b" />, desc: 'Hạ tần số 450Hz ➔ 120Hz' },
+    { id: 'reaction', name: 'Thả Cảm Xúc (Chirp)', icon: <Heart size={16} color="var(--primary)" />, desc: 'Tần số 600Hz ➔ 1400Hz' },
+    { id: 'success', name: 'Kết Nối Thành Công', icon: <CheckCircle2 size={16} color="var(--online)" />, desc: 'Hợp âm Đô Trưởng' },
+    { id: 'recall', name: 'Thu Hồi Tin Nhắn', icon: <RotateCcw size={16} color="var(--warning)" />, desc: 'Hạ tần số 450Hz ➔ 120Hz' },
   ];
 
   return (
     <div
-      className="glass-card cyber-card"
+      className="sketch-card"
       style={{
         padding: '24px',
-        borderRadius: 'var(--radius-lg)',
-        border: '1px solid var(--border)',
-        marginTop: '28px',
+        borderRadius: 'var(--radius-wobbly-md)',
+        border: '2.5px solid var(--border-color)',
+        boxShadow: 'var(--shadow-md)',
+        marginTop: '32px',
+        backgroundColor: 'var(--bg-surface)',
+        position: 'relative',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+      <div className="sketch-tape"></div>
+
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '18px', flexWrap: 'wrap', gap: '10px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <div
             style={{
-              width: '36px',
-              height: '36px',
-              borderRadius: '10px',
-              backgroundColor: 'var(--primary-light)',
-              color: 'var(--primary)',
+              width: '40px',
+              height: '40px',
+              borderRadius: 'var(--radius-wobbly-sm)',
+              backgroundColor: 'var(--sketch-yellow)',
+              color: '#232323',
+              border: '2px solid var(--border-color)',
+              boxShadow: '2px 2px 0 var(--border-color)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
             }}
           >
-            <Volume2 size={18} />
+            <Volume2 size={20} strokeWidth={2.5} />
           </div>
           <div>
-            <h4 style={{ fontSize: '1rem', fontWeight: 800 }}>Web Audio Soundboard</h4>
-            <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Nghe thử âm thanh tổng hợp thời gian thực của Bondly</p>
+            <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main)', fontFamily: 'var(--font-heading)' }}>
+              Web Audio Sound FX Synthesizer
+            </h4>
+            <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', fontFamily: 'var(--font-sketch)' }}>
+              Âm thanh tổng hợp trực tiếp bằng dao động sóng tần số qua trình duyệt (0ms lag, không tải file mp3)
+            </p>
           </div>
         </div>
 
-        {/* Equalizer Waveform */}
-        <div style={{ display: 'flex', alignItems: 'flex-end', gap: '3px', height: '18px' }}>
-          {[10, 16, 12, 18, 14, 11, 16].map((h, i) => (
-            <div
-              key={i}
-              className="sound-bar"
-              style={{
-                height: activeSound ? `${h}px` : '4px',
-                animationDuration: `${0.8 + i * 0.15}s`,
-                transition: 'height 0.15s ease',
-              }}
-            />
-          ))}
-        </div>
+        <span
+          style={{
+            fontFamily: 'var(--font-sketch)',
+            fontSize: '0.85rem',
+            fontWeight: 700,
+            padding: '4px 10px',
+            borderRadius: 'var(--radius-wobbly-pill)',
+            backgroundColor: 'var(--bg-subtle)',
+            border: '1.5px solid var(--border-color)',
+            boxShadow: '1px 1px 0 var(--border-color)',
+          }}
+        >
+          🎵 Live Synthesis
+        </span>
       </div>
 
       <div
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-          gap: '10px',
+          gap: '14px',
         }}
       >
         {sounds.map((s) => {
-          const isPlaying = activeSound === s.id;
+          const isActive = activeSound === s.id;
           return (
             <button
               key={s.id}
               onClick={() => playSynthesizedSound(s.id)}
+              className="btn btn-secondary"
               style={{
                 display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '10px 14px',
-                borderRadius: 'var(--radius-md)',
-                border: isPlaying ? '1px solid var(--primary)' : '1px solid var(--border)',
-                backgroundColor: isPlaying ? 'var(--primary-light)' : 'var(--bg-subtle)',
-                color: 'var(--text-main)',
-                cursor: 'pointer',
+                flexDirection: 'column',
+                alignItems: 'flex-start',
+                padding: '14px 16px',
+                borderRadius: 'var(--radius-wobbly-sm)',
+                border: '2px solid var(--border-color)',
+                boxShadow: isActive ? 'var(--shadow-pressed)' : 'var(--shadow-sm)',
+                backgroundColor: isActive ? 'var(--sketch-yellow)' : 'var(--bg-surface)',
+                transform: isActive ? 'translate(2px, 2px)' : 'none',
                 textAlign: 'left',
-                transition: 'border-color 0.15s, background-color 0.15s',
+                gap: '4px',
+                cursor: 'pointer',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                {s.icon}
-                <div>
-                  <div style={{ fontSize: '0.82rem', fontWeight: 700 }}>{s.name}</div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--text-subtle)' }}>{s.desc}</div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  {s.icon}
+                  <span style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--text-main)', fontFamily: 'var(--font-sketch)' }}>
+                    {s.name}
+                  </span>
                 </div>
+                <Play size={14} fill={isActive ? 'var(--primary)' : 'none'} strokeWidth={2.5} />
               </div>
-              <Play size={13} color="var(--primary)" style={{ opacity: isPlaying ? 1 : 0.6 }} />
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontFamily: 'var(--font-sketch)' }}>
+                {s.desc}
+              </span>
             </button>
           );
         })}

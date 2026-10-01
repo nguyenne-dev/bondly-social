@@ -14,7 +14,8 @@ import {
   ArrowRight,
   Server,
   Lock,
-  Radio
+  Radio,
+  PenTool
 } from 'lucide-react';
 
 export const FeaturesPage = () => {
@@ -37,8 +38,8 @@ export const FeaturesPage = () => {
         style={{
           padding: '70px 24px 50px',
           textAlign: 'center',
-          background: 'radial-gradient(ellipse at 50% 0%, rgba(6, 182, 212, 0.15) 0%, transparent 70%)',
-          borderBottom: '1px solid var(--border)',
+          backgroundColor: 'var(--bg-subtle)',
+          borderBottom: '2.5px dashed var(--border-color)',
         }}
       >
         <div style={{ maxWidth: '840px', margin: '0 auto' }}>
@@ -47,23 +48,27 @@ export const FeaturesPage = () => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',
-              padding: '6px 14px',
-              borderRadius: 'var(--radius-full)',
-              backgroundColor: 'var(--primary-light)',
-              color: 'var(--primary)',
-              fontSize: '0.85rem',
-              fontWeight: 700,
+              padding: '6px 16px',
+              borderRadius: 'var(--radius-wobbly-pill)',
+              backgroundColor: 'var(--sketch-yellow)',
+              border: '2px solid var(--border-color)',
+              boxShadow: '2px 2px 0 var(--border-color)',
+              color: '#232323',
+              fontSize: '0.95rem',
+              fontWeight: 800,
+              fontFamily: 'var(--font-sketch)',
               marginBottom: '16px',
+              transform: 'rotate(1deg)',
             }}
           >
-            <Cpu size={16} />
-            <span>Kỹ Thuật & Kiến Trúc Hệ Thống</span>
+            <Cpu size={18} strokeWidth={2.5} />
+            <span>Sổ Tay Kỹ Thuật & Sơ Đồ Kiến Trúc</span>
           </div>
 
-          <h1 style={{ fontSize: '2.6rem', fontWeight: 900, marginBottom: '16px' }}>
-            Sức Mạnh Kỹ Thuật Đằng Sau <span className="gradient-text">Bondly</span>
+          <h1 style={{ fontSize: '2.7rem', fontWeight: 900, marginBottom: '14px', fontFamily: 'var(--font-heading)' }}>
+            Sức Mạnh Kỹ Thuật Đằng Sau <span className="sketch-highlight">Bondly</span>
           </h1>
-          <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', lineHeight: 1.6 }}>
+          <p style={{ color: 'var(--text-muted)', fontSize: '1.15rem', lineHeight: 1.6, fontFamily: 'var(--font-sketch)' }}>
             Khám phá chi tiết kiến trúc WebSocket phân tán, tối ưu hóa CSDL MongoDB Indexing, tổng hợp âm thanh Web Audio và cơ chế bảo mật đa tầng.
           </p>
         </div>
@@ -74,51 +79,100 @@ export const FeaturesPage = () => {
         {/* 1. Architecture Flow */}
         <section style={{ marginBottom: '80px' }}>
           <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-            <h2 style={{ fontSize: '1.8rem', fontWeight: 800 }}>1. Sơ Đồ Luồng Dữ Liệu Realtime</h2>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '6px' }}>
-              Quy trình gửi nhận tin nhắn với thời gian trễ dưới 15ms
+            <h2 style={{ fontSize: '2rem', fontWeight: 900, fontFamily: 'var(--font-heading)' }}>
+              1. Sơ Đồ Luồng Dữ Liệu Realtime
+            </h2>
+            <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', marginTop: '6px', fontFamily: 'var(--font-sketch)' }}>
+              Quy trình gửi nhận tin nhắn với thời gian trễ dưới 15ms qua bút vẽ kỹ thuật
             </p>
           </div>
 
           <div
-            className="glass-card cyber-card"
+            className="sketch-card"
             style={{
               padding: '36px',
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-              gap: '20px',
+              gap: '24px',
               alignItems: 'center',
               textAlign: 'center',
+              position: 'relative',
             }}
           >
-            <div style={{ padding: '20px', backgroundColor: 'var(--bg-subtle)', borderRadius: '16px', border: '1px solid var(--border)' }}>
-              <Radio size={32} color="var(--primary)" style={{ marginBottom: '12px' }} />
-              <h4 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '6px' }}>1. Client Gửi Socket</h4>
-              <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+            <div className="sketch-tape"></div>
+
+            <div
+              style={{
+                padding: '24px 18px',
+                backgroundColor: 'var(--bg-subtle)',
+                borderRadius: 'var(--radius-wobbly-sm)',
+                border: '2px solid var(--border-color)',
+                boxShadow: 'var(--shadow-sm)',
+                transform: 'rotate(-1deg)',
+              }}
+            >
+              <Radio size={36} color="var(--primary)" strokeWidth={2.5} style={{ marginBottom: '12px' }} />
+              <h4 style={{ fontSize: '1.15rem', fontWeight: 800, marginBottom: '6px', fontFamily: 'var(--font-heading)' }}>
+                1. Client Gửi Socket
+              </h4>
+              <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', fontFamily: 'var(--font-sketch)', lineHeight: 1.4 }}>
                 Client phát sự kiện <code>send_message</code> qua kết nối WebSocket đã chứng thực JWT.
               </p>
             </div>
 
-            <div style={{ padding: '20px', backgroundColor: 'var(--bg-subtle)', borderRadius: '16px', border: '1px solid var(--border)' }}>
-              <Server size={32} color="#10b981" style={{ marginBottom: '12px' }} />
-              <h4 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '6px' }}>2. Socket Gateway</h4>
-              <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+            <div
+              style={{
+                padding: '24px 18px',
+                backgroundColor: 'var(--bg-subtle)',
+                borderRadius: 'var(--radius-wobbly-sm)',
+                border: '2px solid var(--border-color)',
+                boxShadow: 'var(--shadow-sm)',
+                transform: 'rotate(1deg)',
+              }}
+            >
+              <Server size={36} color="var(--online)" strokeWidth={2.5} style={{ marginBottom: '12px' }} />
+              <h4 style={{ fontSize: '1.15rem', fontWeight: 800, marginBottom: '6px', fontFamily: 'var(--font-heading)' }}>
+                2. Socket Gateway
+              </h4>
+              <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', fontFamily: 'var(--font-sketch)', lineHeight: 1.4 }}>
                 Server Express + Socket.IO tiếp nhận, giải mã User token và xác thực quyền hạn.
               </p>
             </div>
 
-            <div style={{ padding: '20px', backgroundColor: 'var(--bg-subtle)', borderRadius: '16px', border: '1px solid var(--border)' }}>
-              <Database size={32} color="#f59e0b" style={{ marginBottom: '12px' }} />
-              <h4 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '6px' }}>3. MongoDB Persistence</h4>
-              <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+            <div
+              style={{
+                padding: '24px 18px',
+                backgroundColor: 'var(--bg-subtle)',
+                borderRadius: 'var(--radius-wobbly-sm)',
+                border: '2px solid var(--border-color)',
+                boxShadow: 'var(--shadow-sm)',
+                transform: 'rotate(-1.5deg)',
+              }}
+            >
+              <Database size={36} color="#f59e0b" strokeWidth={2.5} style={{ marginBottom: '12px' }} />
+              <h4 style={{ fontSize: '1.15rem', fontWeight: 800, marginBottom: '6px', fontFamily: 'var(--font-heading)' }}>
+                3. MongoDB Persistence
+              </h4>
+              <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', fontFamily: 'var(--font-sketch)', lineHeight: 1.4 }}>
                 Lưu tin nhắn vào CSDL, cập nhật lastMessage và số đếm unreadCounts tối ưu Indexing.
               </p>
             </div>
 
-            <div style={{ padding: '20px', backgroundColor: 'var(--bg-subtle)', borderRadius: '16px', border: '1px solid var(--border)' }}>
-              <Zap size={32} color="#8b5cf6" style={{ marginBottom: '12px' }} />
-              <h4 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '6px' }}>4. Broadcast Tức Thì</h4>
-              <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+            <div
+              style={{
+                padding: '24px 18px',
+                backgroundColor: 'var(--bg-subtle)',
+                borderRadius: 'var(--radius-wobbly-sm)',
+                border: '2px solid var(--border-color)',
+                boxShadow: 'var(--shadow-sm)',
+                transform: 'rotate(1.5deg)',
+              }}
+            >
+              <Zap size={36} color="var(--sketch-blue)" strokeWidth={2.5} style={{ marginBottom: '12px' }} />
+              <h4 style={{ fontSize: '1.15rem', fontWeight: 800, marginBottom: '6px', fontFamily: 'var(--font-heading)' }}>
+                4. Broadcast Tức Thì
+              </h4>
+              <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', fontFamily: 'var(--font-sketch)', lineHeight: 1.4 }}>
                 Gửi sự kiện <code>receive_message</code> tới toàn bộ socket đang mở của người nhận.
               </p>
             </div>
@@ -128,45 +182,63 @@ export const FeaturesPage = () => {
         {/* 2. Socket Event Specs Table */}
         <section style={{ marginBottom: '80px' }}>
           <div style={{ textAlign: 'center', marginBottom: '36px' }}>
-            <h2 style={{ fontSize: '1.8rem', fontWeight: 800 }}>2. Bảng Đặc Tả Sự Kiện WebSocket (Specs)</h2>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '6px' }}>
+            <h2 style={{ fontSize: '2rem', fontWeight: 900, fontFamily: 'var(--font-heading)' }}>
+              2. Bảng Đặc Tả Sự Kiện WebSocket (Specs)
+            </h2>
+            <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', marginTop: '6px', fontFamily: 'var(--font-sketch)' }}>
               Danh sách chi tiết các API events tương tác thời gian thực
             </p>
           </div>
 
           <div
-            className="glass-card"
+            className="sketch-card"
             style={{
               padding: '24px',
+              borderRadius: 'var(--radius-wobbly-md)',
+              border: '2.5px solid var(--border-color)',
+              boxShadow: 'var(--shadow-lg)',
               overflowX: 'auto',
             }}
           >
-            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: '700px' }}>
               <thead>
-                <tr style={{ borderBottom: '2px solid var(--border)', color: 'var(--text-main)' }}>
-                  <th style={{ padding: '14px 16px' }}>Tên Sự Kiện</th>
-                  <th style={{ padding: '14px 16px' }}>Chiều Giao Tiếp</th>
-                  <th style={{ padding: '14px 16px' }}>Dữ Liệu (Payload)</th>
-                  <th style={{ padding: '14px 16px' }}>Chức Năng</th>
+                <tr style={{ borderBottom: '2.5px dashed var(--border-color)', fontFamily: 'var(--font-heading)', fontSize: '1.1rem' }}>
+                  <th style={{ padding: '14px 16px', color: 'var(--text-main)' }}>Tên Sự Kiện</th>
+                  <th style={{ padding: '14px 16px', color: 'var(--text-main)' }}>Chiều Dữ Liệu</th>
+                  <th style={{ padding: '14px 16px', color: 'var(--text-main)' }}>Payload Cấu Trúc</th>
+                  <th style={{ padding: '14px 16px', color: 'var(--text-main)' }}>Mô Tả Chức Năng</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody style={{ fontFamily: 'var(--font-sketch)', fontSize: '1.05rem' }}>
                 {socketEvents.map((ev, idx) => (
                   <tr
-                    key={idx}
+                    key={ev.event}
                     style={{
-                      borderBottom: '1px solid var(--border)',
-                      backgroundColor: idx % 2 === 0 ? 'transparent' : 'var(--bg-subtle)',
+                      borderBottom: idx === socketEvents.length - 1 ? 'none' : '1px dashed var(--border-color)',
                     }}
                   >
-                    <td style={{ padding: '14px 16px', fontWeight: 700, color: 'var(--primary)' }}>
+                    <td style={{ padding: '14px 16px', fontWeight: 800, color: 'var(--primary)' }}>
                       <code>{ev.event}</code>
                     </td>
-                    <td style={{ padding: '14px 16px', color: 'var(--text-muted)' }}>{ev.direction}</td>
-                    <td style={{ padding: '14px 16px', fontFamily: 'monospace', fontSize: '0.82rem', color: 'var(--text-subtle)' }}>
+                    <td style={{ padding: '14px 16px', fontWeight: 700 }}>
+                      <span
+                        style={{
+                          padding: '3px 8px',
+                          borderRadius: 'var(--radius-wobbly-pill)',
+                          border: '1.5px solid var(--border-color)',
+                          backgroundColor: 'var(--bg-subtle)',
+                          fontSize: '0.85rem',
+                        }}
+                      >
+                        {ev.direction}
+                      </span>
+                    </td>
+                    <td style={{ padding: '14px 16px', fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
                       {ev.payload}
                     </td>
-                    <td style={{ padding: '14px 16px', color: 'var(--text-muted)' }}>{ev.desc}</td>
+                    <td style={{ padding: '14px 16px', color: 'var(--text-main)', lineHeight: 1.4 }}>
+                      {ev.desc}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -174,76 +246,55 @@ export const FeaturesPage = () => {
           </div>
         </section>
 
-        {/* 3. Performance Benchmark Matrix */}
-        <section style={{ marginBottom: '80px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '36px' }}>
-            <h2 style={{ fontSize: '1.8rem', fontWeight: 800 }}>3. So Sánh Hiệu Năng Truyền Tải</h2>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginTop: '6px' }}>
-              Tại sao Bondly lựa chọn kiến trúc WebSockets thuần thay vì HTTP Polling truyền thống
+        {/* 3. Deep Dive Specs Grid */}
+        <section>
+          <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+            <h2 style={{ fontSize: '2rem', fontWeight: 900, fontFamily: 'var(--font-heading)' }}>
+              3. Tối Ưu Hóa & Bảo Mật Chuyên Sâu
+            </h2>
+            <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', marginTop: '6px', fontFamily: 'var(--font-sketch)' }}>
+              Các giải pháp cốt lõi đảm bảo hiệu năng và tính ổn định cao
             </p>
           </div>
 
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-              gap: '24px',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+              gap: '28px',
             }}
           >
-            <div className="glass-card" style={{ padding: '30px', border: '1px solid rgba(239, 68, 68, 0.3)' }}>
-              <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#ef4444', marginBottom: '12px' }}>
-                HTTP Polling Truyền Thống
-              </h4>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
-                <li>❌ Độ trễ: 1,000ms – 5,000ms</li>
-                <li>❌ Tiêu tốn băng thông HTTP Header liên tục</li>
-                <li>❌ Server quá tải khi hàng ngàn client gửi request</li>
-                <li>❌ Trải nghiệm nhắn tin giật lag</li>
-              </ul>
+            <div className="sketch-card" style={{ padding: '30px', position: 'relative' }}>
+              <div className="sketch-pin"></div>
+              <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '10px', fontFamily: 'var(--font-heading)' }}>
+                🍃 Tối Ưu Hóa MongoDB Indexing
+              </h3>
+              <p style={{ color: 'var(--text-muted)', lineHeight: 1.5, fontSize: '1rem', fontFamily: 'var(--font-sketch)' }}>
+                Tất cả các truy vấn tin nhắn đều được lập chỉ mục kép <code>compound index: &#123; conversationId: 1, createdAt: -1 &#125;</code> giúp truy xuất lịch sử chat chỉ mất dưới 5ms ngay cả với hàng triệu bản ghi.
+              </p>
             </div>
 
-            <div className="glass-card" style={{ padding: '30px', border: '1px solid rgba(245, 158, 11, 0.3)' }}>
-              <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#f59e0b', marginBottom: '12px' }}>
-                Long Polling / SSE
-              </h4>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
-                <li>⚠️ Độ trễ: 100ms – 300ms</li>
-                <li>⚠️ Chỉ hỗ trợ truyền 1 chiều (Server ➔ Client)</li>
-                <li>⚠️ Thường xuyên bị ngắt kết nối và phải handshake lại</li>
-                <li>⚠️ Khó mở rộng xử lý Typing Indicator</li>
-              </ul>
+            <div className="sketch-card" style={{ padding: '30px', position: 'relative' }}>
+              <div className="sketch-pin"></div>
+              <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '10px', fontFamily: 'var(--font-heading)' }}>
+                🔒 Bảo Mật Phân Tầng Kép
+              </h3>
+              <p style={{ color: 'var(--text-muted)', lineHeight: 1.5, fontSize: '1rem', fontFamily: 'var(--font-sketch)' }}>
+                JWT Token được ký bằng thuật toán an toàn, truyền qua Cookie HttpOnly SameSite kết hợp kiểm tra quyền sở hữu IDOR tại từng endpoint xử lý tin nhắn và bạn bè.
+              </p>
             </div>
 
-            <div className="glass-card" style={{ padding: '30px', border: '2px solid var(--primary)', background: 'radial-gradient(circle at top, rgba(6, 182, 212, 0.15) 0%, var(--bg-surface) 100%)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-                <h4 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--primary)' }}>
-                  Bondly WebSocket Engine
-                </h4>
-                <span style={{ fontSize: '0.75rem', padding: '3px 8px', borderRadius: '4px', background: 'var(--primary)', color: '#fff', fontWeight: 700 }}>
-                  CHUẨN HIỆN ĐẠI
-                </span>
-              </div>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.9rem', color: 'var(--text-main)' }}>
-                <li>✅ Độ trễ: &lt; 15ms (Gần như tức thì)</li>
-                <li>✅ Kết nối Full-Duplex hai chiều liên tục</li>
-                <li>✅ Giảm 90% tải server so với Polling</li>
-                <li>✅ Hỗ trợ âm thanh Web Audio và Presence tức thì</li>
-              </ul>
+            <div className="sketch-card" style={{ padding: '30px', position: 'relative' }}>
+              <div className="sketch-pin"></div>
+              <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '10px', fontFamily: 'var(--font-heading)' }}>
+                🎵 Âm Thanh Tinh Gọn Web Audio
+              </h3>
+              <p style={{ color: 'var(--text-muted)', lineHeight: 1.5, fontSize: '1rem', fontFamily: 'var(--font-sketch)' }}>
+                Không cần tải các tệp âm thanh tĩnh gây nặng băng thông và lag; hệ thống tự động tổng hợp tần số âm thanh đa cung bậc bằng bộ tạo dao động Oscillator trực tiếp từ phần cứng.
+              </p>
             </div>
           </div>
         </section>
-
-        {/* 4. CTA */}
-        <div style={{ textAlign: 'center', marginTop: '40px' }}>
-          <Link
-            to="/chat"
-            className="btn btn-primary"
-            style={{ display: 'inline-flex', height: '48px', padding: '0 32px', fontSize: '1rem', textDecoration: 'none' }}
-          >
-            <span>Trải Nghiệm Hệ Thống Ngay</span>
-            <ArrowRight size={18} />
-          </Link>
-        </div>
       </div>
 
       <Footer />
