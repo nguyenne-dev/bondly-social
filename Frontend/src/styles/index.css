@@ -2,90 +2,136 @@
 @import './chat.css';
 
 /* =========================================================
-   Bondly Social - Ultra-Modern Space Dark Theme Design System
-   Sleek Glassmorphism, Ambient Lighting & Micro-interactions
+   Bondly Social - Hand-Drawn Sketch / Notebook Design System
+   Inspired by designprompts.dev/sketch
+   Tactile paper textures, wobbly borders & ink marker accents
    ========================================================= */
 
 :root {
-  /* Ultra-Modern Space Dark Palette */
-  --bg-app: #060913;
-  --bg-sidebar: #0b1021;
-  --bg-surface: #10172e;
-  --bg-card: rgba(16, 23, 46, 0.85);
-  --bg-subtle: #17213d;
-  --bg-hover: rgba(255, 255, 255, 0.06);
-  --bg-input: #0a0f1e;
+  /* Typography */
+  --font-sketch: 'Patrick Hand', 'Itim', cursive, sans-serif;
+  --font-heading: 'Itim', 'Patrick Hand', cursive, sans-serif;
+  --font-body: 'Patrick Hand', 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 
-  /* Vibrant Accents & Gradients */
-  --primary: #06b6d4;
-  --primary-hover: #0891b2;
-  --primary-light: rgba(6, 182, 212, 0.15);
-  --primary-gradient: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
-  --accent-gradient: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
-  --glow-primary: 0 0 25px rgba(6, 182, 212, 0.35);
+  /* Paper Palette (Light Mode - Warm Sketchbook Desk) */
+  --bg-app: #fdfbf7;
+  --bg-sidebar: #f8f5ef;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-subtle: #f4efe6;
+  --bg-hover: #eae3d5;
+  --bg-input: #ffffff;
+
+  /* Ink & Marker Accents */
+  --text-main: #232323;
+  --text-muted: #5e5850;
+  --text-subtle: #8a8275;
+
+  --border-color: #232323;
+  --border: 2px solid var(--border-color);
+  --border-dashed: 2px dashed var(--border-color);
+  --border-thick: 3px solid var(--border-color);
+
+  /* Marker Colors */
+  --primary: #ff4d4d; /* Coral red marker */
+  --primary-hover: #e63939;
+  --primary-light: #ffe5e5;
+  --primary-gradient: linear-gradient(135deg, #ff4d4d 0%, #ff7675 100%);
+  --accent-gradient: linear-gradient(135deg, #2d5da1 0%, #6c5ce7 100%);
+
+  /* Sketch Palettes */
+  --sketch-blue: #2d5da1; /* Ballpoint pen blue */
+  --sketch-blue-light: #e8f0fe;
+  --sketch-yellow: #fff9c4; /* Sticky note yellow */
+  --sketch-yellow-border: #f4d03f;
+  --sketch-green: #2ecc71; /* Mint highlighter */
+  --sketch-green-light: #e8f8f5;
+  --sketch-tape: rgba(254, 230, 138, 0.75); /* Washi tape */
+  --sketch-tape-border: rgba(217, 119, 6, 0.3);
 
   /* Message Bubbles */
-  --msg-sent-bg: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
-  --msg-sent-color: #ffffff;
-  --msg-received-bg: #1a243b;
-  --msg-received-color: #f8fafc;
+  --msg-sent-bg: #fff9c4; /* Sent messages are yellow sticky notes */
+  --msg-sent-color: #232323;
+  --msg-sent-border: 2px solid #232323;
+  --msg-received-bg: #ffffff; /* Received messages are clean white note cards */
+  --msg-received-color: #232323;
+  --msg-received-border: 2px solid #232323;
 
   /* Status Colors */
-  --online: #10b981;
-  --online-glow: 0 0 10px rgba(16, 185, 129, 0.7);
-  --offline: #64748b;
-  --danger: #ef4444;
-  --danger-bg: rgba(239, 68, 68, 0.15);
-  --warning: #f59e0b;
-  --warning-bg: rgba(245, 158, 11, 0.15);
+  --online: #2ecc71;
+  --online-glow: 0 0 6px rgba(46, 204, 113, 0.6);
+  --offline: #95a5a6;
+  --danger: #ff4d4d;
+  --danger-bg: #ffe5e5;
+  --warning: #f39c12;
+  --warning-bg: #fef5e7;
 
-  /* Typography */
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-subtle: #64748b;
-
-  /* Borders & Shadows */
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(6, 182, 212, 0.4);
-  --border-focus: rgba(6, 182, 212, 0.6);
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  /* Hand-drawn Wobbly Border Radii */
+  --radius-wobbly: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --radius-wobbly-md: 20px 225px 20px 225px / 225px 20px 225px 20px;
+  --radius-wobbly-sm: 255px 25px 225px 25px / 25px 225px 25px 255px;
+  --radius-wobbly-pill: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
   --radius-full: 9999px;
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6);
+
+  /* Hard Paper Stamp Drop Shadows */
+  --shadow-sm: 2px 2px 0px 0px var(--border-color);
+  --shadow-md: 4px 4px 0px 0px var(--border-color);
+  --shadow-lg: 6px 6px 0px 0px var(--border-color);
+  --shadow-xl: 8px 8px 0px 0px var(--border-color);
+  --shadow-pressed: 1px 1px 0px 0px var(--border-color);
 
   /* Transitions */
-  --transition-fast: 0.15s ease;
-  --transition-normal: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.12s ease;
+  --transition-normal: 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-[data-theme="light"] {
-  --bg-app: #f1f5f9;
-  --bg-sidebar: #ffffff;
-  --bg-surface: #ffffff;
-  --bg-card: rgba(255, 255, 255, 0.9);
-  --bg-subtle: #f8fafc;
-  --bg-hover: rgba(0, 0, 0, 0.04);
-  --bg-input: #f1f5f9;
+/* Dark Mode: Chalkboard / Graphite Sketchbook */
+[data-theme="dark"] {
+  --bg-app: #19191d;
+  --bg-sidebar: #202026;
+  --bg-surface: #24242c;
+  --bg-card: #24242c;
+  --bg-subtle: #2d2d38;
+  --bg-hover: #363644;
+  --bg-input: #1f1f26;
 
-  --text-main: #0f172a;
-  --text-muted: #475569;
-  --text-subtle: #94a3b8;
+  --text-main: #f6f4ee;
+  --text-muted: #c2bcb1;
+  --text-subtle: #8e887d;
 
-  --msg-received-bg: #e2e8f0;
-  --msg-received-color: #0f172a;
+  --border-color: #f6f4ee;
+  --border: 2px solid var(--border-color);
+  --border-dashed: 2px dashed var(--border-color);
+  --border-thick: 3px solid var(--border-color);
 
-  --border: rgba(0, 0, 0, 0.08);
-  --border-hover: rgba(6, 182, 212, 0.4);
-  --border-focus: rgba(6, 182, 212, 0.6);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.12);
+  --primary: #ff5c5c;
+  --primary-hover: #ff7070;
+  --primary-light: rgba(255, 92, 92, 0.2);
+
+  --sketch-blue: #5b8deb;
+  --sketch-blue-light: rgba(91, 141, 235, 0.2);
+  --sketch-yellow: #3a3822;
+  --sketch-yellow-border: #f4d03f;
+  --sketch-tape: rgba(254, 240, 138, 0.25);
+
+  --msg-sent-bg: #35321f;
+  --msg-sent-color: #fff9c4;
+  --msg-sent-border: 2px solid var(--border-color);
+  --msg-received-bg: #272731;
+  --msg-received-color: #f6f4ee;
+  --msg-received-border: 2px solid var(--border-color);
+
+  --shadow-sm: 2px 2px 0px 0px var(--border-color);
+  --shadow-md: 4px 4px 0px 0px var(--border-color);
+  --shadow-lg: 6px 6px 0px 0px var(--border-color);
+  --shadow-xl: 8px 8px 0px 0px var(--border-color);
 }
 
-/* Global Reset */
+/* Global Reset & Dot Grid Background */
 html {
   scrollbar-gutter: stable;
 }
@@ -99,13 +145,27 @@ html {
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-body);
   background-color: var(--bg-app);
+  /* Hand-drawn dot grid paper background */
+  background-image: radial-gradient(rgba(0, 0, 0, 0.12) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
   color: var(--text-main);
-  line-height: 1.5;
+  line-height: 1.55;
+  font-size: 16px;
   overflow-x: hidden;
   height: 100vh;
   -webkit-font-smoothing: antialiased;
+}
+
+[data-theme="dark"] body {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: 0.02em;
+  color: var(--text-main);
 }
 
 #root {
@@ -114,153 +174,255 @@ body {
   flex-direction: column;
 }
 
-/* Custom Scrollbar */
+/* Hand-drawn Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--bg-subtle);
+  border-left: 1px solid var(--border-color);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: var(--radius-full);
+  background: var(--border-color);
+  border-radius: var(--radius-wobbly-sm);
+  border: 2px solid var(--bg-surface);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-subtle);
+  background: var(--primary);
 }
 
-/* Modern Card & Glassmorphism */
+/* =========================================================
+   Hand-Drawn Sketch Cards & Stickers
+   ========================================================= */
+.sketch-card,
 .glass-card {
   background: var(--bg-card);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-wobbly-md);
   box-shadow: var(--shadow-md);
-  transition: border-color var(--transition-normal), box-shadow var(--transition-normal), background-color var(--transition-normal);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  position: relative;
 }
 
+.sketch-card:hover,
 .glass-card:hover {
-  border-color: var(--border-hover);
-  box-shadow: 0 8px 28px rgba(6, 182, 212, 0.15);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Sticky Note Style */
+.sketch-sticky {
+  background-color: var(--sketch-yellow);
+  color: #232323;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-wobbly);
+  box-shadow: var(--shadow-md);
+  padding: 16px;
+  position: relative;
+  transform: rotate(-1deg);
+  transition: transform var(--transition-fast);
+}
+
+.sketch-sticky:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+/* Washi Tape Accent */
+.sketch-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 80px;
+  height: 20px;
+  background-color: var(--sketch-tape);
+  border-left: 1px dashed var(--sketch-tape-border);
+  border-right: 1px dashed var(--sketch-tape-border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Pushpin / Thumbtack Accent */
+.sketch-pin {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle at 35% 35%, #ff4d4d, #b31212);
+  border: 1.5px solid var(--border-color);
+  border-radius: 50%;
+  box-shadow: 2px 2px 0 var(--border-color);
+  z-index: 5;
+}
+
+/* Underline Highlight Marker Effect */
+.sketch-highlight {
+  background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 0.9) 2.4%, rgba(254, 240, 138, 0.6) 94.6%);
+  padding: 0 4px;
+  border-radius: 2px;
+}
+
+/* Hand-drawn Wavy Underline */
+.sketch-wavy {
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--primary);
+  text-decoration-thickness: 2px;
 }
 
 .gradient-text {
-  background: var(--primary-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--primary);
+  font-family: var(--font-heading);
+  text-shadow: 1px 1px 0px var(--border-color);
 }
 
-/* Buttons */
+/* =========================================================
+   Tactile Hand-Drawn Buttons (Push-Down Stamp Effect)
+   ========================================================= */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 10px 20px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  border-radius: var(--radius-md);
-  border: none;
+  font-family: var(--font-sketch);
+  font-weight: 700;
+  font-size: 1.05rem;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-wobbly-sm);
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: all var(--transition-normal);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
   white-space: nowrap;
   user-select: none;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-md);
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-pressed);
 }
 
+/* Primary Button: Coral Marker */
 .btn-primary {
-  background: var(--primary-gradient);
+  background-color: var(--primary);
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(6, 182, 212, 0.35);
+  border: 2px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-primary:hover {
-  filter: brightness(1.08);
-  box-shadow: 0 6px 20px rgba(6, 182, 212, 0.5);
+  background-color: var(--primary-hover);
+  color: #ffffff;
 }
 
+/* Secondary Button: Paper tone */
 .btn-secondary {
-  background: var(--bg-subtle);
+  background-color: var(--bg-subtle);
   color: var(--text-main);
-  border: 1px solid var(--border);
+  border: 2px solid var(--border-color);
 }
 
 .btn-secondary:hover {
-  background: var(--bg-hover);
-  border-color: var(--border-hover);
+  background-color: var(--bg-hover);
 }
 
+/* Ghost Button: Sketched outline */
 .btn-ghost {
   background: transparent;
   color: var(--text-main);
-  border: 1px solid var(--border);
+  border: 2px dashed var(--border-color);
+  box-shadow: none;
 }
 
 .btn-ghost:hover {
   background: var(--bg-hover);
-  border-color: var(--border-hover);
+  border-style: solid;
+  box-shadow: var(--shadow-sm);
 }
 
+/* Icon Button */
 .btn-icon {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   padding: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-wobbly-sm);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg-subtle);
+  background: var(--bg-surface);
   color: var(--text-main);
-  border: 1px solid var(--border);
+  border: 2px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
 .btn-icon:hover {
-  background: var(--primary-light);
-  color: var(--primary);
-  border-color: var(--primary);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-md);
+  background-color: var(--bg-hover);
 }
 
-/* Form Controls */
+.btn-icon:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-pressed);
+}
+
+/* =========================================================
+   Form Controls (Notebook Input Field)
+   ========================================================= */
 .form-input {
   width: 100%;
   height: 44px;
   padding: 0 16px;
   background: var(--bg-input);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-wobbly-sm);
   color: var(--text-main);
-  font-size: 0.925rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
   outline: none;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
 }
 
 .form-input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.25);
+  box-shadow: var(--shadow-md);
 }
 
 .form-input::placeholder {
   color: var(--text-subtle);
+  font-family: var(--font-sketch);
+  font-size: 1rem;
 }
 
-/* Badges */
+/* Badges & Stamps */
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 4px 10px;
-  border-radius: var(--radius-full);
-  font-size: 0.75rem;
+  border-radius: var(--radius-wobbly-pill);
+  border: 2px solid var(--border-color);
+  box-shadow: 2px 2px 0 var(--border-color);
+  font-family: var(--font-sketch);
+  font-size: 0.85rem;
   font-weight: 700;
 }
 
@@ -270,43 +432,45 @@ body {
 }
 
 .badge-unread {
-  background: #ef4444;
+  background: var(--primary);
   color: #ffffff;
-  font-size: 0.72rem;
-  min-width: 20px;
-  height: 20px;
-  border-radius: 10px;
-  padding: 0 6px;
+  font-family: var(--font-sketch);
+  font-size: 0.8rem;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-color);
+  box-shadow: 1px 1px 0 var(--border-color);
+  padding: 0 4px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 800;
-  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.5);
 }
 
-/* Online Dot */
+/* Hand-drawn Online Indicator */
 .online-dot {
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background: var(--online);
-  box-shadow: var(--online-glow);
-  border: 2px solid var(--bg-surface);
+  border: 2px solid var(--border-color);
+  box-shadow: 1px 1px 0 var(--border-color);
 }
 
-/* Animations & Transitions */
+/* Animations */
 .page-transition {
-  animation: pageFade 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: sketchFade 0.22s ease-out forwards;
   min-height: 100%;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
-@keyframes pageFade {
+@keyframes sketchFade {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -314,35 +478,23 @@ body {
   }
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(3px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@keyframes scribble {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-1.5deg); }
+  75% { transform: rotate(1.5deg); }
+  100% { transform: rotate(0deg); }
 }
 
-@keyframes bubblePop {
-  0% {
-    opacity: 0;
-    transform: scale(0.98);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
+.animate-scribble {
+  animation: scribble 2s infinite ease-in-out;
 }
 
-@keyframes pulseGlow {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.6;
-  }
+/* Sound bar */
+.sound-bar {
+  width: 3px;
+  background: var(--border-color);
+  border-radius: 2px;
+  animation: soundWave 1.2s ease-in-out infinite;
 }
 
 @keyframes soundWave {
@@ -352,25 +504,6 @@ body {
   50% {
     height: 16px;
   }
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-bubble-pop {
-  animation: bubblePop 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-pulse {
-  animation: pulseGlow 2.5s infinite ease-in-out;
-}
-
-.sound-bar {
-  width: 3px;
-  background: var(--primary);
-  border-radius: 3px;
-  animation: soundWave 1.2s ease-in-out infinite;
 }
 
 /* Responsive Utilities */
