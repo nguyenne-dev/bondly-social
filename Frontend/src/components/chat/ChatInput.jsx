@@ -88,22 +88,23 @@ export const ChatInput = ({
 
   return (
     <div className="chat-input-bar">
-      {/* Selected Image Preview */}
+      {/* Selected Image Preview: Pinned Photo */}
       {selectedImage && (
         <div
           style={{
             position: 'relative',
             display: 'inline-block',
-            marginBottom: '10px',
-            borderRadius: '12px',
+            marginBottom: '12px',
+            borderRadius: 'var(--radius-wobbly-sm)',
             overflow: 'hidden',
-            border: '2px solid var(--primary)',
+            border: '2px solid var(--border-color)',
+            boxShadow: 'var(--shadow-sm)',
           }}
         >
           <img
             src={selectedImage}
             alt="Preview"
-            style={{ width: '80px', height: '80px', objectFit: 'cover' }}
+            style={{ width: '84px', height: '84px', objectFit: 'cover', display: 'block' }}
           />
           <button
             onClick={() => setSelectedImage(null)}
@@ -111,31 +112,34 @@ export const ChatInput = ({
               position: 'absolute',
               top: '4px',
               right: '4px',
-              background: 'rgba(0,0,0,0.7)',
+              background: 'var(--primary)',
               color: '#fff',
-              border: 'none',
+              border: '1.5px solid var(--border-color)',
               borderRadius: '50%',
-              width: '20px',
-              height: '20px',
+              width: '22px',
+              height: '22px',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
             }}
+            aria-label="Xóa ảnh đính kèm"
           >
-            <X size={12} />
+            <X size={12} strokeWidth={2.5} />
           </button>
         </div>
       )}
 
-      {/* Quick Emoji Picker Floating Panel */}
+      {/* Quick Emoji Picker Floating Panel: Sticker Pad */}
       {showEmojiPicker && (
-        <div className="chat-emoji-picker-panel glass-card animate-fade-in">
+        <div className="chat-emoji-picker-panel animate-fade-in">
+          <div className="sketch-tape"></div>
           {EMOJI_LIST.map((emoji) => (
             <button
               key={emoji}
               onClick={() => handleEmojiClick(emoji)}
               className="chat-emoji-btn"
+              type="button"
             >
               {emoji}
             </button>
@@ -165,7 +169,7 @@ export const ChatInput = ({
           aria-label="Đính kèm hình ảnh"
           disabled={uploadingImage}
         >
-          <ImageIcon size={18} />
+          <ImageIcon size={18} strokeWidth={2.2} />
         </button>
 
         <button
@@ -175,14 +179,14 @@ export const ChatInput = ({
           title="Thả Emoji"
           aria-label="Mở bảng chọn emoji"
         >
-          <Smile size={18} />
+          <Smile size={18} strokeWidth={2.2} />
         </button>
 
         <textarea
           ref={textareaRef}
           rows={1}
           className="form-input"
-          placeholder="Nhập tin nhắn... (Shift + Enter để xuống dòng)"
+          placeholder="Viết tin nhắn vào sổ tay... (Shift + Enter để xuống dòng)"
           value={inputText}
           onChange={(e) => {
             handleInputChange(e);
@@ -199,22 +203,24 @@ export const ChatInput = ({
             minHeight: '44px',
             maxHeight: '120px',
             padding: '10px 14px',
-            borderRadius: 'var(--radius-md)',
+            borderRadius: 'var(--radius-wobbly-sm)',
             resize: 'none',
             overflowY: 'auto',
             lineHeight: 1.45,
-            fontSize: '0.92rem',
+            fontSize: '1rem',
+            fontFamily: 'var(--font-sketch)',
           }}
         />
 
         <button
           type="submit"
           className="btn btn-primary"
-          style={{ height: '44px', padding: '0 20px' }}
+          style={{ height: '44px', padding: '0 20px', fontSize: '1.05rem' }}
           disabled={(!inputText.trim() && !selectedImage) || uploadingImage}
           aria-label="Gửi tin nhắn"
         >
-          <Send size={18} />
+          <Send size={18} strokeWidth={2.5} />
+          <span>Gửi</span>
         </button>
       </form>
     </div>

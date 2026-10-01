@@ -35,37 +35,44 @@ export const MessageBubble = memo(({
           width: 'fit-content',
         }}
       >
-        {/* Message Bubble */}
+        {/* Message Bubble: Hand-drawn Paper Note */}
         <div
           style={{
-            padding: msg.media?.url ? '8px' : '12px 18px',
+            padding: msg.media?.url ? '10px' : '12px 18px',
             borderRadius: isMe
               ? grouped
-                ? '18px 4px 4px 18px'
+                ? '16px 4px 4px 16px'
                 : '18px 18px 4px 18px'
               : grouped
-              ? '4px 18px 18px 4px'
+              ? '4px 16px 16px 4px'
               : '18px 18px 18px 4px',
-            background: isRecalled
+            backgroundColor: isRecalled
               ? 'var(--bg-subtle)'
               : isMe
-              ? 'var(--msg-sent-bg)'
-              : 'var(--msg-received-bg)',
+              ? 'var(--sketch-yellow)'
+              : 'var(--bg-surface)',
             color: isRecalled
               ? 'var(--text-subtle)'
-              : isMe
-              ? 'var(--msg-sent-color)'
-              : 'var(--msg-received-color)',
-            boxShadow: isMe ? '0 4px 14px rgba(6, 182, 212, 0.3)' : 'var(--shadow-sm)',
-            fontSize: '0.925rem',
-            lineHeight: 1.5,
+              : '#232323',
+            border: '2px solid var(--border-color)',
+            boxShadow: '2.5px 2.5px 0px var(--border-color)',
+            fontSize: '1rem',
+            fontFamily: 'var(--font-sketch)',
+            fontWeight: 600,
+            lineHeight: 1.45,
             wordBreak: 'break-word',
             position: 'relative',
+            transform: isRecalled
+              ? 'none'
+              : isMe
+              ? 'rotate(-0.6deg)'
+              : 'rotate(0.6deg)',
+            transition: 'transform 0.1s ease',
           }}
         >
           {isRecalled ? (
-            <span style={{ fontStyle: 'italic', opacity: 0.8 }}>
-              Tin nhắn đã được thu hồi
+            <span style={{ fontStyle: 'italic', opacity: 0.85, fontWeight: 500 }}>
+              ✏️ Tin nhắn đã được thu hồi
             </span>
           ) : (
             <>
@@ -77,9 +84,10 @@ export const MessageBubble = memo(({
                   style={{
                     maxWidth: '100%',
                     maxHeight: '320px',
-                    borderRadius: '12px',
+                    borderRadius: 'var(--radius-wobbly-sm)',
+                    border: '2px solid var(--border-color)',
                     display: 'block',
-                    marginBottom: msg.text ? '8px' : '0',
+                    marginBottom: msg.text ? '10px' : '0',
                     objectFit: 'cover',
                     cursor: 'pointer',
                     transition: 'opacity 0.2s ease',
@@ -87,7 +95,7 @@ export const MessageBubble = memo(({
                   title="Bấm để xem ảnh phóng to toàn màn hình"
                 />
               )}
-              {msg.text && <p style={{ whiteSpace: 'pre-wrap' }}>{msg.text}</p>}
+              {msg.text && <p style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{msg.text}</p>}
             </>
           )}
 
@@ -96,25 +104,25 @@ export const MessageBubble = memo(({
             <div
               style={{
                 position: 'absolute',
-                bottom: '-10px',
+                bottom: '-12px',
                 right: isMe ? '8px' : 'auto',
                 left: isMe ? 'auto' : '8px',
                 backgroundColor: 'var(--bg-surface)',
-                borderRadius: '12px',
-                padding: '2px 6px',
+                borderRadius: 'var(--radius-wobbly-pill)',
+                padding: '2px 8px',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '2px',
-                border: '1px solid var(--border)',
-                boxShadow: 'var(--shadow-sm)',
-                fontSize: '0.75rem',
+                gap: '3px',
+                border: '1.5px solid var(--border-color)',
+                boxShadow: '1.5px 1.5px 0px var(--border-color)',
+                fontSize: '0.85rem',
               }}
             >
               {Array.from(new Set(msg.reactions.map((r) => r.emoji))).map((emoji, idx) => (
                 <span key={idx}>{emoji}</span>
               ))}
               {msg.reactions.length > 1 && (
-                <span style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)' }}>
+                <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-main)', fontFamily: 'var(--font-sketch)' }}>
                   {msg.reactions.length}
                 </span>
               )}
@@ -122,12 +130,12 @@ export const MessageBubble = memo(({
           )}
         </div>
 
-        {/* Hover Quick Action Buttons - Positioned Absolute so it NEVER squishes the message bubble */}
+        {/* Hover Quick Action Buttons */}
         {isHovered && !isRecalled && (
           <div
             style={{
               position: 'absolute',
-              top: '-16px',
+              top: '-18px',
               right: isMe ? '4px' : 'auto',
               left: isMe ? 'auto' : '4px',
               zIndex: 20,
@@ -143,15 +151,17 @@ export const MessageBubble = memo(({
         )}
       </div>
 
-      {/* Timestamp & Read Status - ẩn khi grouped (chỉ hiện khi hover) */}
+      {/* Timestamp & Read Status */}
       <div
         style={{
           display: 'flex',
           alignItems: 'center',
           gap: '4px',
-          fontSize: '0.72rem',
+          fontSize: '0.75rem',
           color: 'var(--text-subtle)',
           marginTop: '4px',
+          fontFamily: 'var(--font-sketch)',
+          fontWeight: 700,
           opacity: grouped && !isHovered ? 0 : 1,
           height: grouped && !isHovered ? 0 : 'auto',
           overflow: 'hidden',
@@ -159,11 +169,10 @@ export const MessageBubble = memo(({
         }}
       >
         <span>{formatTime(msg.createdAt)}</span>
-        {isMe && !isRecalled && (
+        {isMe && (
           <MessageStatus
             status={msg.status}
-            isRead={msg.isRead}
-            onRetry={onRetryMessage ? () => onRetryMessage(msg) : undefined}
+            onRetry={() => onRetryMessage && onRetryMessage(msg._id || msg.clientTempId)}
           />
         )}
       </div>

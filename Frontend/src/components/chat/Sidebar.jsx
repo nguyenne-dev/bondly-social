@@ -13,7 +13,8 @@ import {
   MessageSquare,
   Sparkles,
   Settings,
-  MoreVertical
+  MoreVertical,
+  PenTool
 } from 'lucide-react';
 import Avatar from '../common/Avatar';
 import { extractPartner } from '../../utils/partner';
@@ -61,19 +62,20 @@ export const Sidebar = ({
         >
           <Avatar
             user={user}
-            size={38}
+            size={40}
             isOnline={true}
-            imageStyle={{ border: '1.5px solid var(--primary)', boxShadow: '0 2px 8px rgba(6, 182, 212, 0.3)' }}
           />
           <div>
-            <h2 style={{ fontSize: '1.05rem', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.2 }}>
+            <h2 style={{ fontSize: '1.2rem', fontWeight: 800, fontFamily: 'var(--font-heading)', margin: 0, lineHeight: 1.1 }}>
               Bond<span className="gradient-text">ly</span>
             </h2>
             <span
               style={{
-                fontSize: '0.75rem',
+                fontSize: '0.85rem',
                 color: 'var(--text-muted)',
-                maxWidth: '90px',
+                fontFamily: 'var(--font-sketch)',
+                fontWeight: 700,
+                maxWidth: '96px',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
                 whiteSpace: 'nowrap',
@@ -86,39 +88,35 @@ export const Sidebar = ({
         </Link>
 
         {/* Action Controls */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
           <button
             onClick={toggleTheme}
             className="btn-icon"
-            style={{ width: '32px', height: '32px' }}
+            style={{ width: '34px', height: '34px' }}
             title="Đổi giao diện Sáng / Tối"
+            aria-label="Chuyển đổi giao diện sáng tối"
           >
-            {isDark ? <Sun size={15} /> : <Moon size={15} />}
+            {isDark ? <Sun size={16} strokeWidth={2.2} /> : <Moon size={16} strokeWidth={2.2} />}
           </button>
 
           <button
             onClick={onOpenRequestsModal}
             className="btn-icon"
-            style={{ width: '32px', height: '32px', position: 'relative' }}
+            style={{ width: '34px', height: '34px', position: 'relative' }}
             title="Lời mời kết bạn"
+            aria-label="Xem lời mời kết bạn"
           >
-            <Users size={15} />
+            <Users size={16} strokeWidth={2.2} />
             {pendingRequestsCount > 0 && (
               <span
+                className="badge-unread"
                 style={{
                   position: 'absolute',
                   top: '-4px',
                   right: '-4px',
-                  background: '#ef4444',
-                  color: '#fff',
-                  borderRadius: '50%',
-                  width: '18px',
-                  height: '18px',
-                  fontSize: '0.7rem',
-                  fontWeight: 800,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
+                  width: '20px',
+                  height: '20px',
+                  fontSize: '0.75rem',
                 }}
               >
                 {pendingRequestsCount}
@@ -129,34 +127,37 @@ export const Sidebar = ({
           <button
             onClick={onOpenSearchModal}
             className="btn-icon"
-            style={{ width: '32px', height: '32px' }}
+            style={{ width: '34px', height: '34px' }}
             title="Tìm kiếm bạn bè mới"
+            aria-label="Tìm kiếm người dùng mới"
           >
-            <UserPlus size={15} />
+            <UserPlus size={16} strokeWidth={2.2} />
           </button>
 
           <Link
             to="/settings"
             className="btn-icon"
-            style={{ width: '32px', height: '32px', textDecoration: 'none' }}
+            style={{ width: '34px', height: '34px', textDecoration: 'none' }}
             title="Cài đặt & Cập nhật ảnh đại diện"
+            aria-label="Cài đặt tài khoản"
           >
-            <Settings size={15} />
+            <Settings size={16} strokeWidth={2.2} />
           </Link>
 
           <button
             onClick={logout}
             className="btn-icon"
-            style={{ width: '32px', height: '32px', color: 'var(--danger)' }}
+            style={{ width: '34px', height: '34px', color: 'var(--danger)' }}
             title="Đăng xuất"
+            aria-label="Đăng xuất tài khoản"
           >
-            <LogOut size={15} />
+            <LogOut size={16} strokeWidth={2.2} />
           </button>
         </div>
       </div>
 
       {/* 2. Search Box */}
-      <div style={{ padding: '14px 16px 8px' }}>
+      <div style={{ padding: '12px 14px 8px' }}>
         <div
           style={{
             position: 'relative',
@@ -166,17 +167,18 @@ export const Sidebar = ({
         >
           <Search
             size={16}
+            strokeWidth={2.5}
             style={{
               position: 'absolute',
-              left: '14px',
+              left: '12px',
               color: 'var(--text-subtle)',
             }}
           />
           <input
             type="text"
             className="form-input"
-            style={{ paddingLeft: '38px', height: '38px', fontSize: '0.85rem' }}
-            placeholder="Tìm kiếm cuộc trò chuyện..."
+            style={{ paddingLeft: '36px', height: '40px', fontSize: '0.95rem' }}
+            placeholder="Tìm kiếm danh bạ sổ tay..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -184,27 +186,19 @@ export const Sidebar = ({
       </div>
 
       {/* 3. Conversations List */}
-      <div
-        style={{
-          flex: 1,
-          overflowY: 'auto',
-          padding: '8px 12px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '4px',
-        }}
-      >
+      <div className="sidebar-conversation-list">
         {filteredConversations.length === 0 ? (
           <div
             style={{
               textAlign: 'center',
               padding: '40px 16px',
               color: 'var(--text-muted)',
+              fontFamily: 'var(--font-sketch)',
             }}
           >
-            <MessageSquare size={36} color="var(--text-subtle)" style={{ marginBottom: '12px' }} />
-            <p style={{ fontSize: '0.9rem', fontWeight: 600 }}>Chưa có cuộc trò chuyện</p>
-            <p style={{ fontSize: '0.8rem', marginTop: '4px', color: 'var(--text-subtle)' }}>
+            <MessageSquare size={38} color="var(--text-subtle)" strokeWidth={2} style={{ marginBottom: '12px' }} />
+            <p style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main)' }}>Chưa có cuộc trò chuyện</p>
+            <p style={{ fontSize: '0.9rem', marginTop: '4px', color: 'var(--text-subtle)' }}>
               Hãy bấm vào icon thêm bạn để bắt đầu trò chuyện ngay nhé!
             </p>
           </div>
@@ -236,26 +230,10 @@ export const Sidebar = ({
               <div
                 key={conv._id}
                 onClick={() => onSelectConversation(conv)}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  padding: '10px 12px',
-                  borderRadius: 'var(--radius-md)',
-                  backgroundColor: isActive ? 'var(--bg-subtle)' : 'transparent',
-                  border: isActive ? '1px solid var(--border-focus)' : '1px solid transparent',
-                  cursor: 'pointer',
-                  transition: 'all var(--transition-fast)',
-                }}
-                onMouseEnter={(e) => {
-                  if (!isActive) e.currentTarget.style.backgroundColor = 'var(--bg-hover)';
-                }}
-                onMouseLeave={(e) => {
-                  if (!isActive) e.currentTarget.style.backgroundColor = 'transparent';
-                }}
+                className={`sidebar-conversation-item ${isActive ? 'active' : ''}`}
               >
                 {/* Avatar with Online badge */}
-                <Avatar user={partner} size={44} isOnline={isOnline} />
+                <Avatar user={partner} size={46} isOnline={isOnline} />
 
                 {/* Info preview */}
                 <div style={{ flex: 1, minWidth: 0 }}>
@@ -264,23 +242,25 @@ export const Sidebar = ({
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      marginBottom: '3px',
+                      marginBottom: '2px',
                     }}
                   >
                     <h4
                       style={{
-                        fontSize: '0.92rem',
-                        fontWeight: unreadCount > 0 ? 800 : 600,
+                        fontSize: '1rem',
+                        fontWeight: unreadCount > 0 ? 800 : 700,
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
                         color: 'var(--text-main)',
+                        fontFamily: 'var(--font-heading)',
+                        margin: 0,
                       }}
                     >
                       {partner?.fullName || partner?.username}
                     </h4>
 
-                    <span style={{ fontSize: '0.72rem', color: 'var(--text-subtle)' }}>
+                    <span style={{ fontSize: '0.78rem', color: 'var(--text-subtle)', fontFamily: 'var(--font-sketch)', fontWeight: 700 }}>
                       {formatTime(conv.updatedAt)}
                     </span>
                   </div>
@@ -295,14 +275,16 @@ export const Sidebar = ({
                   >
                     <p
                       style={{
-                        fontSize: '0.8rem',
+                        fontSize: '0.88rem',
                         color: unreadCount > 0 ? 'var(--text-main)' : 'var(--text-muted)',
-                        fontWeight: unreadCount > 0 ? 600 : 400,
+                        fontWeight: unreadCount > 0 ? 700 : 500,
                         fontStyle: isRecalled ? 'italic' : 'normal',
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
                         maxWidth: '180px',
+                        fontFamily: 'var(--font-sketch)',
+                        margin: 0,
                       }}
                     >
                       {isMyMessage && !isRecalled ? 'Bạn: ' : ''}

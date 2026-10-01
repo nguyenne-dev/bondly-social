@@ -41,27 +41,30 @@ export const ProfileDrawer = ({
       style={{
         width: '320px',
         backgroundColor: 'var(--bg-surface)',
-        borderLeft: '1px solid var(--border)',
+        borderLeft: '2.5px solid var(--border-color)',
         display: 'flex',
         flexDirection: 'column',
         height: '100%',
         flexShrink: 0,
         zIndex: 20,
+        fontFamily: 'var(--font-sketch)',
       }}
     >
       {/* Header */}
       <div
         style={{
           padding: '16px 20px',
-          borderBottom: '1px solid var(--border)',
+          borderBottom: '2.5px dashed var(--border-color)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
         }}
       >
-        <h3 style={{ fontSize: '1.05rem', fontWeight: 700 }}>Thông Tin Bạn Chat</h3>
-        <button onClick={onClose} className="btn-icon" style={{ width: '32px', height: '32px' }}>
-          <X size={16} />
+        <h3 style={{ fontSize: '1.2rem', fontWeight: 800, fontFamily: 'var(--font-heading)', margin: 0 }}>
+          Hồ Sơ Bạn Chat
+        </h3>
+        <button onClick={onClose} className="btn-icon" style={{ width: '32px', height: '32px' }} aria-label="Đóng bảng thông tin">
+          <X size={16} strokeWidth={2.5} />
         </button>
       </div>
 
@@ -72,34 +75,46 @@ export const ProfileDrawer = ({
           <Avatar
             user={partner}
             src={partnerAvatar}
-            size={80}
+            size={84}
             isOnline={isOnline}
             onClick={() => setIsViewerOpen(true)}
             title="Bấm để xem ảnh đại diện phóng to"
             style={{ marginBottom: '14px' }}
-            imageStyle={{ border: '2px solid var(--primary)', boxShadow: 'var(--shadow-md)', transition: 'opacity 0.2s' }}
           />
 
-          <h3 style={{ fontSize: '1.2rem', fontWeight: 800 }}>{partner.fullName || partner.username}</h3>
-          <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+          <h3 style={{ fontSize: '1.3rem', fontWeight: 900, fontFamily: 'var(--font-heading)', margin: '0 0 4px' }}>
+            {partner.fullName || partner.username}
+          </h3>
+          <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', margin: 0, fontWeight: 700 }}>
             @{partner.username}
           </p>
 
           <div style={{ display: 'inline-flex', marginTop: '10px' }}>
-            <span className={`badge ${isOnline ? 'badge-primary' : 'badge-secondary'}`}>
+            <span
+              style={{
+                fontFamily: 'var(--font-sketch)',
+                fontSize: '0.85rem',
+                fontWeight: 700,
+                padding: '4px 12px',
+                borderRadius: 'var(--radius-wobbly-pill)',
+                backgroundColor: isOnline ? 'var(--sketch-green-light)' : 'var(--bg-subtle)',
+                border: '1.5px solid var(--border-color)',
+                color: isOnline ? 'var(--text-main)' : 'var(--text-subtle)',
+              }}
+            >
               {isOnline ? '🟢 Đang trực tuyến' : '⚪ Đang ngoại tuyến'}
             </span>
           </div>
 
-          {/* Trạng thái quan hệ: bạn / có lời mời đến / đã gửi lời mời / chưa có */}
-          <div style={{ marginTop: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          {/* Trạng thái quan hệ */}
+          <div style={{ marginTop: '18px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {isFriend ? (
               <button
                 onClick={() => onUnfriend(partnerId)}
                 className="btn btn-secondary"
-                style={{ width: '100%', color: 'var(--danger)', borderColor: 'var(--danger-bg)' }}
+                style={{ width: '100%', color: 'var(--danger)', borderColor: 'var(--border-color)' }}
               >
-                <UserX size={16} /> Hủy kết bạn
+                <UserX size={16} strokeWidth={2.5} /> Hủy kết bạn
               </button>
             ) : incomingRequestId ? (
               <>
@@ -108,37 +123,39 @@ export const ProfileDrawer = ({
                   style={{ width: '100%' }}
                   onClick={() => onAcceptFriendRequest?.(incomingRequestId)}
                 >
-                  <UserPlus size={16} /> Xác nhận kết bạn
+                  <UserPlus size={16} strokeWidth={2.5} /> Xác nhận kết bạn
                 </button>
                 <button
                   className="btn btn-secondary"
                   style={{ width: '100%' }}
                   onClick={() => onRejectFriendRequest?.(incomingRequestId)}
                 >
-                  <Ban size={16} /> Từ chối
+                  <Ban size={16} strokeWidth={2.5} /> Từ chối
                 </button>
               </>
             ) : sentRequestId ? (
               <>
                 <button className="btn btn-secondary" style={{ width: '100%' }} disabled>
-                  <Check size={16} /> Đã gửi lời mời
+                  <Check size={16} strokeWidth={2.5} /> Đã gửi lời mời
                 </button>
                 <button
                   className="btn btn-secondary"
                   style={{ width: '100%' }}
                   onClick={() => onCancelFriendRequest?.(sentRequestId)}
                 >
-                  <Ban size={16} /> Hủy lời mời
+                  <Ban size={16} strokeWidth={2.5} /> Hủy lời mời
                 </button>
               </>
             ) : (
               !addCardDismissed && (
                 <div
+                  className="sketch-card"
                   style={{
                     padding: '16px',
-                    borderRadius: 'var(--radius-md)',
-                    backgroundColor: 'var(--bg-subtle)',
-                    border: '1px solid var(--border)',
+                    borderRadius: 'var(--radius-wobbly-sm)',
+                    backgroundColor: 'var(--sketch-yellow)',
+                    border: '2px solid var(--border-color)',
+                    position: 'relative',
                   }}
                 >
                   <div
@@ -150,7 +167,7 @@ export const ProfileDrawer = ({
                       marginBottom: '6px',
                     }}
                   >
-                    <p style={{ fontWeight: 700, fontSize: '0.92rem', textAlign: 'left' }}>
+                    <p style={{ fontWeight: 800, fontSize: '0.98rem', textAlign: 'left', margin: 0, color: '#232323' }}>
                       Kết bạn với{' '}
                       <span style={{ color: 'var(--primary)' }}>
                         {partner.fullName || partner.username}
@@ -163,26 +180,26 @@ export const ProfileDrawer = ({
                       aria-label="Đóng gợi ý kết bạn"
                       title="Tắt gợi ý"
                     >
-                      <X size={14} />
+                      <X size={14} strokeWidth={2.5} />
                     </button>
                   </div>
                   <p
                     style={{
-                      fontSize: '0.8rem',
-                      color: 'var(--text-muted)',
-                      lineHeight: 1.5,
+                      fontSize: '0.88rem',
+                      color: '#444',
+                      lineHeight: 1.45,
                       marginBottom: '12px',
                       textAlign: 'left',
                     }}
                   >
-                    Gửi lời mời kết bạn để trò chuyện lâu dài cùng nhau nhé!
+                    Gửi lời mời kết bạn để cùng trò chuyện trong sổ tay nhé!
                   </p>
                   <button
                     className="btn btn-primary"
-                    style={{ width: '100%' }}
+                    style={{ width: '100%', height: '36px', fontSize: '0.92rem' }}
                     onClick={() => onSendFriendRequest?.(partnerId)}
                   >
-                    <UserPlus size={16} /> Kết bạn
+                    <UserPlus size={16} strokeWidth={2.5} /> Kết bạn
                   </button>
                 </div>
               )
@@ -193,53 +210,55 @@ export const ProfileDrawer = ({
         {/* Bio */}
         {partner.bio && (
           <div
+            className="sketch-card"
             style={{
               padding: '14px',
-              borderRadius: 'var(--radius-md)',
+              borderRadius: 'var(--radius-wobbly-sm)',
               backgroundColor: 'var(--bg-subtle)',
+              border: '2px dashed var(--border-color)',
               marginBottom: '20px',
-              fontSize: '0.88rem',
+              fontSize: '0.95rem',
               color: 'var(--text-main)',
-              lineHeight: 1.6,
+              lineHeight: 1.5,
             }}
           >
-            <p>{partner.bio}</p>
+            <p style={{ margin: 0 }}>{partner.bio}</p>
           </div>
         )}
 
         {/* Details list */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '30px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '28px' }}>
           {partner.email && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.88rem' }}>
-              <div style={{ padding: '8px', borderRadius: '10px', backgroundColor: 'var(--bg-subtle)', color: 'var(--primary)' }}>
-                <Mail size={16} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.95rem' }}>
+              <div style={{ padding: '8px', borderRadius: 'var(--radius-wobbly-sm)', backgroundColor: 'var(--bg-subtle)', border: '1.5px solid var(--border-color)', color: 'var(--primary)' }}>
+                <Mail size={16} strokeWidth={2.5} />
               </div>
               <div style={{ overflow: 'hidden' }}>
-                <p style={{ fontSize: '0.75rem', color: 'var(--text-subtle)' }}>Email</p>
-                <p style={{ fontWeight: 500, textOverflow: 'ellipsis', overflow: 'hidden' }}>{partner.email}</p>
+                <p style={{ fontSize: '0.78rem', color: 'var(--text-subtle)', margin: 0 }}>Email</p>
+                <p style={{ fontWeight: 700, textOverflow: 'ellipsis', overflow: 'hidden', margin: 0 }}>{partner.email}</p>
               </div>
             </div>
           )}
 
           {partner.phone && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.88rem' }}>
-              <div style={{ padding: '8px', borderRadius: '10px', backgroundColor: 'var(--bg-subtle)', color: 'var(--primary)' }}>
-                <Phone size={16} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.95rem' }}>
+              <div style={{ padding: '8px', borderRadius: 'var(--radius-wobbly-sm)', backgroundColor: 'var(--bg-subtle)', border: '1.5px solid var(--border-color)', color: 'var(--primary)' }}>
+                <Phone size={16} strokeWidth={2.5} />
               </div>
               <div>
-                <p style={{ fontSize: '0.75rem', color: 'var(--text-subtle)' }}>Số điện thoại</p>
-                <p style={{ fontWeight: 500 }}>{partner.phone}</p>
+                <p style={{ fontSize: '0.78rem', color: 'var(--text-subtle)', margin: 0 }}>Số điện thoại</p>
+                <p style={{ fontWeight: 700, margin: 0 }}>{partner.phone}</p>
               </div>
             </div>
           )}
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.88rem' }}>
-            <div style={{ padding: '8px', borderRadius: '10px', backgroundColor: 'var(--bg-subtle)', color: 'var(--primary)' }}>
-              <Shield size={16} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.95rem' }}>
+            <div style={{ padding: '8px', borderRadius: 'var(--radius-wobbly-sm)', backgroundColor: 'var(--bg-subtle)', border: '1.5px solid var(--border-color)', color: 'var(--primary)' }}>
+              <Shield size={16} strokeWidth={2.5} />
             </div>
             <div>
-              <p style={{ fontSize: '0.75rem', color: 'var(--text-subtle)' }}>Bảo mật & Mã hóa</p>
-              <p style={{ fontWeight: 500 }}>JWT End-to-End Handshake</p>
+              <p style={{ fontSize: '0.78rem', color: 'var(--text-subtle)', margin: 0 }}>Bảo mật kết nối</p>
+              <p style={{ fontWeight: 700, margin: 0 }}>JWT Token & Socket.IO</p>
             </div>
           </div>
         </div>
@@ -253,7 +272,7 @@ export const ProfileDrawer = ({
           className="btn btn-secondary"
           style={{ width: '100%', marginBottom: '4px' }}
         >
-          <ExternalLink size={16} /> Xem trang cá nhân
+          <ExternalLink size={16} strokeWidth={2.2} /> Xem trang cá nhân
         </button>
       </div>
 

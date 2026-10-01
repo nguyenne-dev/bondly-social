@@ -1,5 +1,6 @@
 /* =========================================================
-   Bondly Social - Chat Specific Styles
+   Bondly Social - Sketch Hand-Drawn Chat Styling
+   Tactile sticky notes, notebook sidebar & pencil borders
    ========================================================= */
 
 /* Main Chat Container */
@@ -8,8 +9,14 @@
   display: flex;
   flex-direction: column;
   background-color: var(--bg-app);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
   height: 100%;
   position: relative;
+}
+
+[data-theme="dark"] .chat-container {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
 }
 
 /* Chat Header Bar */
@@ -18,8 +25,9 @@
   min-height: 72px;
   max-height: 72px;
   padding: 0 24px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 2.5px solid var(--border-color);
   background-color: var(--bg-surface);
+  box-shadow: 0 3px 0px 0px var(--border-color);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -34,22 +42,25 @@
   gap: 12px;
 }
 
-/* Friend status bar below chat header (hidden when already friends) */
+/* Friend status bar below chat header */
 .chat-friend-status-bar {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 7px 24px;
-  border-bottom: 1px solid var(--border);
-  background-color: var(--bg-subtle);
-  font-size: 0.82rem;
+  padding: 8px 24px;
+  border-bottom: 2px dashed var(--border-color);
+  background-color: var(--sketch-yellow);
+  color: #232323;
+  font-family: var(--font-sketch);
+  font-size: 0.95rem;
+  font-weight: 700;
   flex-shrink: 0;
   z-index: 9;
 }
 
 .chat-friend-status-dot {
   flex-shrink: 0;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   display: inline-flex;
 }
 
@@ -59,20 +70,21 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--text-muted);
 }
 
 .chat-friend-status-btn {
-  height: 26px;
-  padding: 0 10px;
-  font-size: 0.76rem;
+  height: 28px;
+  padding: 0 12px;
+  font-size: 0.85rem;
+  font-family: var(--font-sketch);
   gap: 4px;
   flex-shrink: 0;
 }
 
 .chat-header-title {
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 800;
 }
 
 /* Message Scroll Container */
@@ -82,10 +94,10 @@
   padding: 24px 28px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
-/* Empty Conversation Screen */
+/* Empty Conversation Screen: Desk Sketchpad */
 .chat-empty-state-wrapper {
   flex: 1;
   display: flex;
@@ -96,66 +108,74 @@
   color: var(--text-muted);
   padding: 40px;
   text-align: center;
+  font-family: var(--font-sketch);
 }
 
 .chat-empty-state-icon-box {
-  width: 72px;
-  height: 72px;
-  border-radius: 24px;
-  background: var(--primary-light);
-  color: var(--primary);
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-wobbly-md);
+  background: var(--sketch-yellow);
+  color: #232323;
+  border: 2.5px solid var(--border-color);
+  box-shadow: 4px 4px 0px var(--border-color);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 20px;
+  transform: rotate(-2deg);
 }
 
-/* Chat Input Wrapper */
+/* Chat Input Wrapper: Notebook Pad */
 .chat-input-bar {
   padding: 16px 24px;
   background-color: var(--bg-surface);
-  border-top: 1px solid var(--border);
+  border-top: 2.5px solid var(--border-color);
   position: relative;
 }
 
+/* Floating Emoji Sticker Pad */
 .chat-emoji-picker-panel {
   position: absolute;
-  bottom: 80px;
+  bottom: 84px;
   left: 24px;
-  padding: 12px;
+  padding: 14px;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
+  gap: 10px;
   z-index: 100;
   background-color: var(--bg-surface);
+  border: 2.5px solid var(--border-color);
+  border-radius: var(--radius-wobbly-md);
+  box-shadow: var(--shadow-lg);
 }
 
 .chat-emoji-btn {
   background: transparent;
-  border: none;
-  font-size: 1.4rem;
+  border: 1.5px solid transparent;
+  font-size: 1.45rem;
   cursor: pointer;
   padding: 6px;
-  border-radius: 8px;
-  transition: background 0.15s;
+  border-radius: var(--radius-wobbly-sm);
+  transition: all 0.12s ease;
 }
 
 .chat-emoji-btn:hover {
-  background-color: var(--bg-hover);
+  background-color: var(--sketch-yellow);
+  border-color: var(--border-color);
+  transform: scale(1.15) rotate(-2deg);
 }
 
 /* Message Bubble Action Toolbar */
 .message-actions-toolbar {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   background-color: var(--bg-surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  padding: 4px 8px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  padding: 4px 10px;
+  border-radius: var(--radius-wobbly-pill);
+  border: 2px solid var(--border-color);
+  box-shadow: 2px 2px 0px var(--border-color);
   white-space: nowrap;
 }
 
@@ -163,31 +183,33 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  font-size: 1rem;
+  font-size: 1.1rem;
   padding: 2px;
-  transition: transform 0.1s;
+  transition: transform 0.1s ease;
 }
 
 .message-action-emoji:hover {
-  transform: scale(1.3);
+  transform: scale(1.35) rotate(-3deg);
 }
 
 /* Typing Indicator Banner */
 .typing-indicator-banner {
   padding: 4px 28px;
-  font-size: 0.8rem;
+  font-family: var(--font-sketch);
+  font-size: 0.95rem;
+  font-weight: 700;
   color: var(--primary);
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-/* Sidebar Specific Styles */
+/* Sidebar Specific Styles: Notebook Contacts */
 .sidebar-container {
-  width: 340px;
-  min-width: 280px;
+  width: 350px;
+  min-width: 290px;
   background-color: var(--bg-sidebar);
-  border-right: 1px solid var(--border);
+  border-right: 2.5px solid var(--border-color);
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -195,16 +217,17 @@
 }
 
 .sidebar-header-bar {
-  padding: 16px 18px;
-  border-bottom: 1px solid var(--border);
+  padding: 16px 20px;
+  border-bottom: 2.5px solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  background-color: var(--bg-surface);
 }
 
 .sidebar-search-bar {
   padding: 12px 18px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 2px dashed var(--border-color);
   position: relative;
 }
 
@@ -213,6 +236,38 @@
   overflow-y: auto;
   display: flex;
   flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+}
+
+/* Individual Conversation Item in Sidebar */
+.sidebar-conversation-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-wobbly-sm);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  text-decoration: none;
+  color: var(--text-main);
+  background-color: transparent;
+  position: relative;
+}
+
+.sidebar-conversation-item:hover {
+  background-color: var(--bg-hover);
+  border: 2px dashed var(--border-color);
+  transform: translate(-1px, -1px);
+}
+
+.sidebar-conversation-item.active {
+  background-color: var(--sketch-yellow);
+  color: #232323;
+  border: 2px solid var(--border-color);
+  box-shadow: 2.5px 2.5px 0px var(--border-color);
+  transform: rotate(-0.6deg);
 }
 
 /* Date Separator between message groups */
@@ -220,7 +275,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 16px 0 8px;
+  margin: 18px 0 10px;
   position: relative;
 }
 
@@ -230,94 +285,104 @@
   left: 0;
   right: 0;
   top: 50%;
-  height: 1px;
-  background: var(--border);
+  height: 2px;
+  border-top: 2px dashed var(--border-color);
 }
 
 .chat-date-separator span {
   position: relative;
   z-index: 1;
-  background-color: var(--bg-app);
-  padding: 4px 14px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--text-muted);
+  background-color: var(--bg-surface);
+  padding: 4px 16px;
+  border-radius: var(--radius-wobbly-pill);
+  border: 2px solid var(--border-color);
+  box-shadow: 2px 2px 0 var(--border-color);
+  font-family: var(--font-sketch);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-main);
   text-transform: capitalize;
 }
 
-/* Load older messages indicator (top of list) */
+/* Load older messages indicator */
 .chat-load-more-wrap {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 4px 0 4px;
+  padding: 6px 0;
 }
 
-.chat-load-more-wrap .flex-center {
-  padding: 8px;
-}
-
-/* End-of-history contact info header (Facebook/Messenger style) */
+/* Contact Info Header (Top of conversation history) */
 .chat-contact-header {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 28px 24px 18px;
-  gap: 8px;
+  padding: 30px 24px 20px;
+  gap: 10px;
+  font-family: var(--font-sketch);
 }
 
 .chat-contact-header h3 {
-  font-size: 1.15rem;
-  font-weight: 800;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 900;
   color: var(--text-main);
+  margin: 0;
 }
 
 .chat-contact-sub {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--text-muted);
-  max-width: 300px;
-  line-height: 1.5;
+  max-width: 340px;
+  line-height: 1.45;
 }
 
 .chat-contact-badge {
   display: inline-flex;
   align-items: center;
-  padding: 6px 14px;
+  gap: 6px;
+  padding: 6px 16px;
   margin-top: 8px;
-  border-radius: var(--radius-full);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--primary);
+  border-radius: var(--radius-wobbly-pill);
+  background-color: var(--sketch-yellow);
+  border: 2px solid var(--border-color);
+  box-shadow: 2px 2px 0 var(--border-color);
+  font-family: var(--font-sketch);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #232323;
+  transform: rotate(-1deg);
 }
 
-/* Scroll-to-bottom FAB */
+/* Scroll-to-bottom FAB: Hand-drawn round stamp */
 .chat-scroll-bottom-fab {
   position: absolute;
-  right: 20px;
+  right: 24px;
   bottom: 96px;
   z-index: 30;
   width: 44px;
   height: 44px;
   border-radius: 50%;
   background-color: var(--bg-surface);
-  border: 1px solid var(--border);
+  border: 2px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
   color: var(--text-main);
-  box-shadow: var(--shadow-md);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
 .chat-scroll-bottom-fab:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-  background-color: var(--primary-light);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-md);
+  background-color: var(--sketch-yellow);
+}
+
+.chat-scroll-bottom-fab:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-pressed);
 }
