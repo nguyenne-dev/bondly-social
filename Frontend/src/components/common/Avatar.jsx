@@ -43,7 +43,8 @@ export const Avatar = memo(({
           height: '100%',
           borderRadius: radius,
           objectFit: 'cover',
-          border: '1px solid var(--border)',
+          border: '2px solid var(--border-color)',
+          boxShadow: '1.5px 1.5px 0px var(--border-color)',
           display: 'block',
           ...imageStyle,
         }}

@@ -42,58 +42,67 @@ export const ToastProvider = ({ children }) => {
       <div
         style={{
           position: 'fixed',
-          top: '20px',
-          right: '20px',
+          top: '24px',
+          right: '24px',
           zIndex: 9999,
           display: 'flex',
           flexDirection: 'column',
-          gap: '10px',
+          gap: '12px',
           pointerEvents: 'none',
         }}
       >
-        {toasts.map((toast) => (
-          <div
-            key={toast.id}
-            className="animate-fade-in"
-            style={{
-              pointerEvents: 'auto',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px',
-              padding: '12px 18px',
-              borderRadius: 'var(--radius-md)',
-              backgroundColor: 'var(--bg-surface)',
-              color: 'var(--text-main)',
-              boxShadow: 'var(--shadow-lg)',
-              border: `1px solid ${
-                toast.type === 'success'
-                  ? 'var(--online)'
-                  : toast.type === 'error'
-                  ? 'var(--danger)'
-                  : 'var(--primary)'
-              }`,
-              minWidth: '280px',
-              maxWidth: '420px',
-            }}
-          >
-            {toast.type === 'success' && <CheckCircle2 size={20} color="var(--online)" />}
-            {toast.type === 'error' && <AlertCircle size={20} color="var(--danger)" />}
-            {toast.type === 'info' && <Info size={20} color="var(--primary)" />}
-            <span style={{ fontSize: '0.88rem', fontWeight: 500, flex: 1 }}>{toast.message}</span>
-            <button
-              onClick={() => removeToast(toast.id)}
+        {toasts.map((toast, idx) => {
+          const rotation = idx % 2 === 0 ? '-1deg' : '1.5deg';
+          return (
+            <div
+              key={toast.id}
+              className="animate-bubble-pop"
               style={{
-                background: 'transparent',
-                border: 'none',
-                color: 'var(--text-subtle)',
-                cursor: 'pointer',
+                pointerEvents: 'auto',
                 display: 'flex',
+                alignItems: 'center',
+                gap: '12px',
+                padding: '12px 18px',
+                borderRadius: 'var(--radius-wobbly-sm)',
+                backgroundColor:
+                  toast.type === 'success'
+                    ? 'var(--sketch-yellow)'
+                    : toast.type === 'error'
+                    ? 'var(--danger-bg)'
+                    : 'var(--bg-surface)',
+                color: 'var(--text-main)',
+                boxShadow: 'var(--shadow-md)',
+                border: '2px solid var(--border-color)',
+                minWidth: '280px',
+                maxWidth: '420px',
+                fontFamily: 'var(--font-sketch)',
+                fontSize: '1.05rem',
+                fontWeight: 700,
+                transform: `rotate(${rotation})`,
+                transition: 'transform 0.1s ease',
               }}
             >
-              <X size={16} />
-            </button>
-          </div>
-        ))}
+              {toast.type === 'success' && <CheckCircle2 size={20} color="var(--online)" strokeWidth={2.5} />}
+              {toast.type === 'error' && <AlertCircle size={20} color="var(--danger)" strokeWidth={2.5} />}
+              {toast.type === 'info' && <Info size={20} color="var(--primary)" strokeWidth={2.5} />}
+              <span style={{ flex: 1, lineHeight: 1.35 }}>{toast.message}</span>
+              <button
+                onClick={() => removeToast(toast.id)}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: 'var(--text-main)',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  padding: '2px',
+                }}
+                aria-label="Đóng thông báo"
+              >
+                <X size={16} strokeWidth={2.5} />
+              </button>
+            </div>
+          );
+        })}
       </div>
     </ToastContext.Provider>
   );
@@ -106,3 +115,5 @@ export const useToast = () => {
   }
   return context;
 };
+
+export default ToastProvider;

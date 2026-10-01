@@ -270,7 +270,19 @@
   box-shadow: var(--shadow-xl);
 }
 
-/* Responsive Breakpoints */
+/* Responsive Breakpoints & Brand / User Text Control */
+@media (max-width: 600px) {
+  .navbar-brand-text {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-user-name {
+    display: none !important;
+  }
+}
+
 @media (min-width: 1280px) {
   .navbar-nav-links {
     display: flex !important;

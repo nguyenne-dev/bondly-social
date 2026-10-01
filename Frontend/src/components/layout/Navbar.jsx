@@ -118,20 +118,21 @@ export const Navbar = () => {
           <div className="navbar-left-area">
             <Link to="/" className="navbar-brand">
               <div className="navbar-logo-icon">
-                <Link2 size={20} color="#fff" />
+                <Link2 size={22} color="#fff" strokeWidth={2.5} />
               </div>
-              <div>
-                <span style={{ fontSize: '1.25rem', fontWeight: 800, letterSpacing: '-0.5px', lineHeight: 1.1, display: 'block' }}>
+              <div className="navbar-brand-text">
+                <span style={{ fontSize: '1.35rem', fontWeight: 800, letterSpacing: '-0.5px', lineHeight: 1.1, display: 'block', fontFamily: 'var(--font-heading)' }}>
                   Bond<span className="gradient-text">ly</span>
                 </span>
                 <span
                   style={{
                     display: 'block',
-                    fontSize: '0.62rem',
+                    fontSize: '0.68rem',
                     fontWeight: 700,
                     color: 'var(--primary)',
                     letterSpacing: '1.2px',
                     textTransform: 'uppercase',
+                    fontFamily: 'var(--font-sketch)',
                   }}
                 >
                   Social Network
@@ -140,7 +141,7 @@ export const Navbar = () => {
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="navbar-nav-links">
+            <nav className="navbar-nav-links" style={{ gap: '10px' }}>
               {navLinks.map((link) => {
                 const Icon = link.icon;
                 const isActive = location.pathname === link.path;
@@ -150,7 +151,7 @@ export const Navbar = () => {
                     to={link.path}
                     className={`navbar-nav-link ${isActive ? 'active' : ''}`}
                   >
-                    <Icon size={16} />
+                    <Icon size={18} strokeWidth={2.2} />
                     <span>{link.name}</span>
                   </Link>
                 );
@@ -310,25 +311,19 @@ export const Navbar = () => {
 
                   <Link
                     to="/settings"
+                    className="btn btn-secondary navbar-user-pill"
                     style={{
                       textDecoration: 'none',
                       display: 'flex',
                       alignItems: 'center',
                       gap: '8px',
                       height: '40px',
-                      padding: '0 14px',
-                      borderRadius: 'var(--radius-md)',
-                      border: '1px solid var(--border)',
-                      backgroundColor: 'var(--bg-subtle)',
-                      color: 'var(--text-main)',
-                      fontSize: '0.88rem',
-                      fontWeight: 600,
-                      transition: 'border-color 0.2s, background-color 0.2s',
+                      padding: '0 12px',
                     }}
                     title="Cài đặt tài khoản"
                   >
-                    <Avatar user={user} size={26} borderRadius="6px" />
-                    <span style={{ maxWidth: '100px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <Avatar user={user} size={28} borderRadius="6px" />
+                    <span className="navbar-user-name" style={{ maxWidth: '100px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontFamily: 'var(--font-sketch)', fontWeight: 700 }}>
                       {user?.fullName || user?.username}
                     </span>
                   </Link>

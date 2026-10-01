@@ -1,16 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Link2, MessageSquare, Shield, Zap, Heart, Github, Globe, Server } from 'lucide-react';
+import { Link2, MessageSquare, Shield, Zap, Heart, Sparkles, Terminal } from 'lucide-react';
 
 export const Footer = () => {
   return (
     <footer
       style={{
         backgroundColor: 'var(--bg-surface)',
-        borderTop: '1px solid var(--border)',
-        padding: '60px 24px 30px',
+        borderTop: '2.5px dashed var(--border-color)',
+        padding: '50px 24px 24px',
         color: 'var(--text-muted)',
-        fontSize: '0.9rem',
+        fontFamily: 'var(--font-sketch)',
+        fontSize: '1rem',
+        position: 'relative',
       }}
     >
       <div
@@ -19,125 +21,166 @@ export const Footer = () => {
           margin: '0 auto',
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-          gap: '40px',
-          marginBottom: '50px',
+          gap: '36px',
+          marginBottom: '40px',
         }}
       >
-        {/* Col 1: Brand */}
+        {/* Col 1: Brand Sketch Note */}
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
             <div
               style={{
-                width: '36px',
-                height: '36px',
-                borderRadius: '10px',
-                background: 'var(--primary-gradient)',
+                width: '40px',
+                height: '40px',
+                borderRadius: 'var(--radius-wobbly-sm)',
+                background: 'var(--primary)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 4px 12px rgba(6, 182, 212, 0.4)',
+                border: '2px solid var(--border-color)',
+                boxShadow: '2px 2px 0px var(--border-color)',
               }}
             >
-              <Link2 size={18} color="#fff" />
+              <Link2 size={20} color="#fff" strokeWidth={2.5} />
             </div>
-            <span style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-main)' }}>
-              Bond<span className="gradient-text">ly</span> Social
+            <span style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--text-main)', fontFamily: 'var(--font-heading)' }}>
+              Bond<span className="gradient-text">ly</span> Notebook
             </span>
           </div>
-          <p style={{ lineHeight: 1.6, marginBottom: '20px' }}>
-            Mạng xã hội và nền tảng kết nối thời gian thực thế hệ mới. Gắn kết bạn bè, chia sẻ khoảnh khắc và trò chuyện với độ trễ cực thấp.
+          <p style={{ lineHeight: 1.6, marginBottom: '18px', color: 'var(--text-muted)' }}>
+            Mạng xã hội và trò chuyện thời gian thực theo phong cách sketchbook vẽ tay độc đáo. Gắn kết bạn bè, ghi chú ý tưởng và kết nối không độ trễ.
           </p>
-          <div style={{ display: 'flex', gap: '12px' }}>
-            <span style={{ fontSize: '0.8rem', padding: '4px 10px', borderRadius: '6px', background: 'var(--bg-subtle)', border: '1px solid var(--border)' }}>
-              🟢 WebSocket 100% Online
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            <span
+              style={{
+                fontSize: '0.85rem',
+                fontWeight: 700,
+                padding: '4px 10px',
+                borderRadius: 'var(--radius-wobbly-pill)',
+                background: 'var(--sketch-yellow)',
+                border: '1.5px solid var(--border-color)',
+                boxShadow: '1px 1px 0px var(--border-color)',
+                color: '#232323',
+                transform: 'rotate(-1deg)',
+              }}
+            >
+              ✏️ 100% Hand-Drawn UI
+            </span>
+            <span
+              style={{
+                fontSize: '0.85rem',
+                fontWeight: 700,
+                padding: '4px 10px',
+                borderRadius: 'var(--radius-wobbly-pill)',
+                background: 'var(--sketch-green-light)',
+                border: '1.5px solid var(--border-color)',
+                boxShadow: '1px 1px 0px var(--border-color)',
+                color: 'var(--text-main)',
+                transform: 'rotate(1deg)',
+              }}
+            >
+              🟢 Socket.IO Online
             </span>
           </div>
         </div>
 
         {/* Col 2: Navigation Links */}
         <div>
-          <h4 style={{ color: 'var(--text-main)', fontSize: '1rem', fontWeight: 700, marginBottom: '18px' }}>
-            Điều Hướng
-          </h4>
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <li>
-              <Link to="/" style={{ color: 'inherit', textDecoration: 'none', transition: 'color 0.15s' }}>
-                Trang Chủ
-              </Link>
-            </li>
-            <li>
-              <Link to="/explore" style={{ color: 'inherit', textDecoration: 'none', transition: 'color 0.15s' }}>
-                Khám Phá Kênh Chat
-              </Link>
-            </li>
-            <li>
-              <Link to="/features" style={{ color: 'inherit', textDecoration: 'none', transition: 'color 0.15s' }}>
-                Kiến Trúc Kỹ Thuật
-              </Link>
-            </li>
-            <li>
-              <Link to="/chat" style={{ color: 'inherit', textDecoration: 'none', transition: 'color 0.15s' }}>
-                Vào Phòng Chat
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        {/* Col 3: Technology & Specs */}
-        <div>
-          <h4 style={{ color: 'var(--text-main)', fontSize: '1rem', fontWeight: 700, marginBottom: '18px' }}>
-            Công Nghệ Cốt Lõi
+          <h4 style={{ color: 'var(--text-main)', fontSize: '1.15rem', fontWeight: 800, marginBottom: '16px', fontFamily: 'var(--font-heading)' }}>
+            📌 Điều Hướng Trang
           </h4>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <li>⚡ Socket.IO WebSocket Engine</li>
-            <li>⚛️ React 18 + Vite SPA</li>
-            <li>🍃 MongoDB Indexing & Mongoose</li>
-            <li>🔒 JWT Auth & Cookie HttpOnly</li>
-            <li>🎵 Web Audio API Synthesizer</li>
-            <li>🎨 Cyber Dark Design System</li>
+            <li>
+              <Link to="/" style={{ color: 'inherit', textDecoration: 'none', transition: 'all 0.15s' }}>
+                👉 Trang Chủ (Sổ Tay)
+              </Link>
+            </li>
+            <li>
+              <Link to="/explore" style={{ color: 'inherit', textDecoration: 'none', transition: 'all 0.15s' }}>
+                🔍 Khám Phá Kênh Chat
+              </Link>
+            </li>
+            <li>
+              <Link to="/features" style={{ color: 'inherit', textDecoration: 'none', transition: 'all 0.15s' }}>
+                🛠️ Sơ Đồ Kiến Trúc Hệ Thống
+              </Link>
+            </li>
+            <li>
+              <Link to="/chat" style={{ color: 'inherit', textDecoration: 'none', transition: 'all 0.15s' }}>
+                💬 Bàn Trò Chuyện Trực Tuyến
+              </Link>
+            </li>
           </ul>
         </div>
 
-        {/* Col 4: Quick Start */}
+        {/* Col 3: Technology Specs */}
         <div>
-          <h4 style={{ color: 'var(--text-main)', fontSize: '1rem', fontWeight: 700, marginBottom: '18px' }}>
-            Bắt Đầu Nhanh
+          <h4 style={{ color: 'var(--text-main)', fontSize: '1.15rem', fontWeight: 800, marginBottom: '16px', fontFamily: 'var(--font-heading)' }}>
+            📐 Bút Kẻ Kỹ Thuật
           </h4>
-          <p style={{ lineHeight: 1.6, marginBottom: '16px' }}>
-            Tạo tài khoản chỉ trong 30 giây và kết nối ngay với bạn bè cùng cộng đồng công nghệ.
-          </p>
-          <Link
-            to="/register"
-            className="btn btn-primary"
-            style={{ display: 'inline-flex', height: '40px', padding: '0 20px', textDecoration: 'none' }}
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <li>⚡ Socket.IO Realtime Pipeline</li>
+            <li>⚛️ React 18 + Vite SPA</li>
+            <li>🍃 MongoDB Atlas & Indexes</li>
+            <li>🔒 JWT Auth & Cookie HttpOnly</li>
+            <li>🎵 Web Audio Sound FX</li>
+            <li>🎨 Tactile Sketch Design System</li>
+          </ul>
+        </div>
+
+        {/* Col 4: Quick Action Sticky */}
+        <div>
+          <div
+            className="sketch-sticky"
+            style={{
+              padding: '18px',
+              transform: 'rotate(1.5deg)',
+              border: '2px solid var(--border-color)',
+            }}
           >
-            Đăng Ký Miễn Phí
-          </Link>
+            <div className="sketch-tape"></div>
+            <h4 style={{ fontSize: '1.1rem', fontWeight: 800, marginBottom: '8px', color: '#232323' }}>
+              Bắt Đầu Ghi Chú Ngay!
+            </h4>
+            <p style={{ fontSize: '0.95rem', lineHeight: 1.45, marginBottom: '14px', color: '#333' }}>
+              Tạo tài khoản chỉ mất vài nét vẽ và kết nối tức thì với bạn bè.
+            </p>
+            <Link
+              to="/register"
+              className="btn btn-primary"
+              style={{ width: '100%', height: '38px', textDecoration: 'none', fontSize: '0.95rem' }}
+            >
+              Đăng Ký Miễn Phí 🚀
+            </Link>
+          </div>
         </div>
       </div>
 
-      {/* Bottom Bar */}
+      {/* Bottom Bar: Sketch Stamp */}
       <div
         style={{
           maxWidth: '1280px',
           margin: '0 auto',
-          paddingTop: '24px',
-          borderTop: '1px solid var(--border)',
+          paddingTop: '20px',
+          borderTop: '2px dashed var(--border-color)',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: '16px',
-          fontSize: '0.85rem',
+          gap: '14px',
+          fontSize: '0.95rem',
         }}
       >
         <div>
-          © 2026 <strong>Bondly Social Platform</strong>. Phát triển bởi <span className="gradient-text" style={{ fontWeight: 700 }}>Nguyên Dev</span>.
+          © 2026 <strong>Bondly Sketchbook</strong>. Tác giả:{' '}
+          <span style={{ fontWeight: 800, color: 'var(--primary)', textDecoration: 'underline wavy' }}>
+            Nguyễn Trung Nguyên
+          </span>.
         </div>
-        <div style={{ display: 'flex', gap: '20px' }}>
-          <span>Tốc độ: &lt; 15ms</span>
-          <span>Bảo mật: JWT SHA-256</span>
-          <span>Uptime: 99.98%</span>
+        <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
+          <span>⏱️ Latency: &lt; 15ms</span>
+          <span>🔒 SHA-256 JWT</span>
+          <span>✨ Uptime: 99.98%</span>
         </div>
       </div>
     </footer>

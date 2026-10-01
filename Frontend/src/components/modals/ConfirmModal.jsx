@@ -35,8 +35,8 @@ export const ConfirmModal = ({
         position: 'fixed',
         inset: 0,
         zIndex: 9999,
-        backgroundColor: 'rgba(5, 8, 16, 0.75)',
-        backdropFilter: 'blur(10px)',
+        backgroundColor: 'rgba(30, 30, 35, 0.65)',
+        backdropFilter: 'blur(4px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -45,55 +45,61 @@ export const ConfirmModal = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="glass-card animate-bubble-pop"
+        className="sketch-card animate-bubble-pop"
         style={{
           width: '100%',
           maxWidth: '440px',
           padding: '28px',
           backgroundColor: 'var(--bg-surface)',
-          borderRadius: 'var(--radius-lg)',
-          border: '1px solid var(--border)',
-          boxShadow: '0 20px 40px rgba(0, 0, 0, 0.5)',
+          borderRadius: 'var(--radius-wobbly-md)',
+          border: '2.5px solid var(--border-color)',
+          boxShadow: 'var(--shadow-xl)',
+          position: 'relative',
         }}
       >
+        {/* Washi Tape Accent */}
+        <div className="sketch-tape"></div>
+
         {/* Header with Icon */}
-        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', marginBottom: '16px' }}>
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', marginBottom: '18px' }}>
           <div
             style={{
-              width: '44px',
-              height: '44px',
-              borderRadius: '12px',
-              backgroundColor: confirmType === 'danger' ? 'var(--danger-bg)' : 'var(--primary-light)',
-              color: confirmType === 'danger' ? 'var(--danger)' : 'var(--primary)',
+              width: '46px',
+              height: '46px',
+              borderRadius: 'var(--radius-wobbly-sm)',
+              backgroundColor: confirmType === 'danger' ? 'var(--danger-bg)' : 'var(--sketch-yellow)',
+              color: confirmType === 'danger' ? 'var(--danger)' : 'var(--text-main)',
+              border: '2px solid var(--border-color)',
+              boxShadow: '2px 2px 0 var(--border-color)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               flexShrink: 0,
             }}
           >
-            {confirmType === 'danger' ? <AlertTriangle size={22} /> : <AlertCircle size={22} />}
+            {confirmType === 'danger' ? <AlertTriangle size={24} strokeWidth={2.5} /> : <AlertCircle size={24} strokeWidth={2.5} />}
           </div>
 
           <div style={{ flex: 1 }}>
-            <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '4px' }}>
+            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '6px', fontFamily: 'var(--font-heading)' }}>
               {title}
             </h3>
-            <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+            <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.5, fontFamily: 'var(--font-body)' }}>
               {message}
             </p>
           </div>
 
-          <button onClick={onClose} className="btn-icon" style={{ width: '32px', height: '32px', flexShrink: 0 }}>
-            <X size={16} />
+          <button onClick={onClose} className="btn-icon" style={{ width: '32px', height: '32px', flexShrink: 0 }} aria-label="Đóng">
+            <X size={16} strokeWidth={2.5} />
           </button>
         </div>
 
         {/* Action Buttons */}
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '24px' }}>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', marginTop: '24px' }}>
           <button
             onClick={onClose}
-            className="btn btn-ghost"
-            style={{ height: '40px', padding: '0 18px', fontSize: '0.9rem' }}
+            className="btn btn-secondary"
+            style={{ height: '40px', padding: '0 18px', fontSize: '0.98rem' }}
           >
             {cancelText}
           </button>
@@ -103,16 +109,15 @@ export const ConfirmModal = ({
               onConfirm();
               onClose();
             }}
-            className={confirmType === 'danger' ? 'btn' : 'btn btn-primary'}
+            className="btn btn-primary"
             style={{
               height: '40px',
               padding: '0 20px',
-              fontSize: '0.9rem',
+              fontSize: '0.98rem',
               ...(confirmType === 'danger'
                 ? {
                     backgroundColor: 'var(--danger)',
                     color: '#fff',
-                    boxShadow: '0 4px 14px rgba(239, 68, 68, 0.4)',
                   }
                 : {}),
             }}
