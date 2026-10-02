@@ -1,7 +1,7 @@
 const { Server } = require('socket.io');
 const jwt = require('jsonwebtoken');
 const chatService = require('../services/chat.service');
-const FriendRequest = require('../models/friendRequest.model');
+const User = require('../models/users.model');
 
 // Map lưu trữ userId -> Set các socketId (để hỗ trợ 1 user mở nhiều tab)
 const userSocketMap = new Map();
@@ -20,17 +20,10 @@ const getOnlineUserIds = () => {
 
 // Lấy danh sách bạn bè đã kết bạn của user
 const getFriendIds = async (userId) => {
-  const userIdStr = userId.toString();
-  const requests = await FriendRequest.find({
-    $or: [{ from: userId }, { to: userId }],
-    status: 'accepted',
-  }).select('from to').lean();
-  const friendIds = new Set();
-  requests.forEach((r) => {
-    if (r.from.toString() !== userIdStr) friendIds.add(r.from.toString());
-    if (r.to.toString() !== userIdStr) friendIds.add(r.to.toString());
-  });
-  return friendIds;
+  if (!userId) return new Set();
+  const user = await User.findById(userId).select('friends').lean();
+  if (!user || !Array.isArray(user.friends)) return new Set();
+  return new Set(user.friends.map((fId) => fId.toString()));
 };
 
 // Broadcast trạng thái online CHỈ cho bạn bè của user (tránh lộ thông tin
