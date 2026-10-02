@@ -70,7 +70,7 @@ export const ConfirmModal = ({
               backgroundColor: confirmType === 'danger' ? 'var(--danger-bg)' : 'var(--sketch-yellow)',
               color: confirmType === 'danger' ? 'var(--danger)' : 'var(--text-main)',
               border: '2px solid var(--border-color)',
-              boxShadow: '2px 2px 0 var(--border-color)',
+              boxShadow: '2px 2px 0 var(--shadow-color)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',

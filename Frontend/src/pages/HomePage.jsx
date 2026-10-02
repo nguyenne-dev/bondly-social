@@ -115,8 +115,8 @@ export const HomePage = () => {
               borderRadius: 'var(--radius-wobbly-pill)',
               backgroundColor: 'var(--sketch-yellow)',
               border: '2px solid var(--border-color)',
-              boxShadow: '2px 2px 0px var(--border-color)',
-              color: '#232323',
+              boxShadow: '2px 2px 0px var(--shadow-color)',
+              color: 'var(--sketch-yellow-text)',
               fontSize: '0.95rem',
               fontWeight: 800,
               fontFamily: 'var(--font-sketch)',
@@ -355,8 +355,8 @@ export const HomePage = () => {
                     borderRadius: 'var(--radius-wobbly-pill)',
                     background: 'var(--sketch-yellow)',
                     border: '1.5px solid var(--border-color)',
-                    boxShadow: '1px 1px 0 var(--border-color)',
-                    color: '#232323',
+                    boxShadow: '1px 1px 0 var(--shadow-color)',
+                    color: 'var(--sketch-yellow-text)',
                     fontWeight: 800,
                     fontSize: '0.85rem',
                     fontFamily: 'var(--font-sketch)',
@@ -405,9 +405,9 @@ export const HomePage = () => {
                       style={{
                         padding: '12px 18px',
                         borderRadius: msg.isMe ? '18px 18px 4px 18px' : '18px 18px 18px 4px',
-                        backgroundColor: msg.isMe ? 'var(--sketch-yellow)' : 'var(--bg-surface)',
-                        color: '#232323',
-                        border: '2px solid var(--border-color)',
+                        backgroundColor: msg.isMe ? 'var(--msg-sent-bg)' : 'var(--msg-received-bg)',
+                        color: msg.isMe ? 'var(--msg-sent-color)' : 'var(--msg-received-color)',
+                        border: msg.isMe ? 'var(--msg-sent-border)' : 'var(--msg-received-border)',
                         boxShadow: 'var(--shadow-sm)',
                         fontFamily: 'var(--font-sketch)',
                         fontSize: '1.05rem',
@@ -601,12 +601,12 @@ export const HomePage = () => {
                 height: '48px',
                 borderRadius: 'var(--radius-wobbly-sm)',
                 background: 'var(--sketch-yellow)',
-                color: '#232323',
+                color: 'var(--sketch-yellow-text)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 border: '2px solid var(--border-color)',
-                boxShadow: '2px 2px 0 var(--border-color)',
+                boxShadow: '2px 2px 0 var(--shadow-color)',
                 marginBottom: '18px',
               }}
             >
@@ -716,7 +716,7 @@ export const HomePage = () => {
             padding: '50px 36px',
             textAlign: 'center',
             backgroundColor: 'var(--sketch-yellow)',
-            color: '#232323',
+            color: 'var(--sketch-yellow-text)',
             border: '2.5px solid var(--border-color)',
             boxShadow: 'var(--shadow-lg)',
             position: 'relative',
@@ -725,10 +725,10 @@ export const HomePage = () => {
         >
           <div className="sketch-tape"></div>
 
-          <h2 style={{ fontSize: '2.4rem', fontWeight: 900, marginBottom: '14px', fontFamily: 'var(--font-heading)', color: '#232323' }}>
+          <h2 style={{ fontSize: '2.4rem', fontWeight: 900, marginBottom: '14px', fontFamily: 'var(--font-heading)', color: 'var(--sketch-yellow-text)' }}>
             Sẵn Sàng Trải Nghiệm <span style={{ textDecoration: 'underline wavy #ff4d4d' }}>Bondly Sketchbook</span> Ngay?
           </h2>
-          <p style={{ fontSize: '1.15rem', maxWidth: '620px', margin: '0 auto 30px', lineHeight: 1.6, fontFamily: 'var(--font-sketch)', color: '#333' }}>
+          <p style={{ fontSize: '1.15rem', maxWidth: '620px', margin: '0 auto 30px', lineHeight: 1.6, fontFamily: 'var(--font-sketch)', color: 'var(--sketch-yellow-text)' }}>
             Gia nhập cộng đồng người dùng và cùng trò chuyện với tốc độ cực nhanh trong không gian sổ tay vẽ tay mộc mạc.
           </p>
 

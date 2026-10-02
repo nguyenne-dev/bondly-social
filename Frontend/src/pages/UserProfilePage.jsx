@@ -167,7 +167,7 @@ export const UserProfilePage = () => {
                         borderRadius: 'var(--radius-wobbly-pill)',
                         backgroundColor: 'var(--sketch-yellow)',
                         border: '1.5px solid var(--border-color)',
-                        color: '#232323',
+                        color: 'var(--sketch-yellow-text)',
                         fontWeight: 800,
                         fontFamily: 'var(--font-sketch)',
                         fontSize: '0.88rem',

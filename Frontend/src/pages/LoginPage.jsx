@@ -72,7 +72,7 @@ export const LoginPage = () => {
               justifyContent: 'center',
               marginBottom: '14px',
               border: '2px solid var(--border-color)',
-              boxShadow: '3px 3px 0 var(--border-color)',
+              boxShadow: '3px 3px 0 var(--shadow-color)',
             }}
           >
             <Link2 size={28} color="#fff" strokeWidth={2.5} />

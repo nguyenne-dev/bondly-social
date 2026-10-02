@@ -16,7 +16,7 @@
 }
 
 [data-theme="dark"] .chat-container {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1.5px, transparent 1.5px);
 }
 
 /* Chat Header Bar */
@@ -27,7 +27,7 @@
   padding: 0 24px;
   border-bottom: 2.5px solid var(--border-color);
   background-color: var(--bg-surface);
-  box-shadow: 0 3px 0px 0px var(--border-color);
+  box-shadow: 0 3px 0px 0px var(--shadow-color);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -50,7 +50,7 @@
   padding: 8px 24px;
   border-bottom: 2px dashed var(--border-color);
   background-color: var(--sketch-yellow);
-  color: #232323;
+  color: var(--sketch-yellow-text);
   font-family: var(--font-sketch);
   font-size: 0.95rem;
   font-weight: 700;
@@ -116,9 +116,9 @@
   height: 80px;
   border-radius: var(--radius-wobbly-md);
   background: var(--sketch-yellow);
-  color: #232323;
+  color: var(--sketch-yellow-text);
   border: 2.5px solid var(--border-color);
-  box-shadow: 4px 4px 0px var(--border-color);
+  box-shadow: 4px 4px 0px var(--shadow-color);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -175,7 +175,7 @@
   padding: 4px 10px;
   border-radius: var(--radius-wobbly-pill);
   border: 2px solid var(--border-color);
-  box-shadow: 2px 2px 0px var(--border-color);
+  box-shadow: 2px 2px 0px var(--shadow-color);
   white-space: nowrap;
 }
 
@@ -264,9 +264,9 @@
 
 .sidebar-conversation-item.active {
   background-color: var(--sketch-yellow);
-  color: #232323;
-  border: 2px solid var(--border-color);
-  box-shadow: 2.5px 2.5px 0px var(--border-color);
+  color: var(--sketch-yellow-text);
+  border: 2px solid var(--sketch-yellow-border);
+  box-shadow: 2.5px 2.5px 0px var(--shadow-color);
   transform: rotate(-0.6deg);
 }
 
@@ -296,7 +296,7 @@
   padding: 4px 16px;
   border-radius: var(--radius-wobbly-pill);
   border: 2px solid var(--border-color);
-  box-shadow: 2px 2px 0 var(--border-color);
+  box-shadow: 2px 2px 0 var(--shadow-color);
   font-family: var(--font-sketch);
   font-size: 0.88rem;
   font-weight: 800;
@@ -347,12 +347,12 @@
   margin-top: 8px;
   border-radius: var(--radius-wobbly-pill);
   background-color: var(--sketch-yellow);
-  border: 2px solid var(--border-color);
-  box-shadow: 2px 2px 0 var(--border-color);
+  border: 2px solid var(--sketch-yellow-border);
+  box-shadow: 2px 2px 0 var(--shadow-color);
   font-family: var(--font-sketch);
   font-size: 0.85rem;
   font-weight: 800;
-  color: #232323;
+  color: var(--sketch-yellow-text);
   transform: rotate(-1deg);
 }
 
@@ -379,7 +379,7 @@
 .chat-scroll-bottom-fab:hover {
   transform: translate(-1px, -1px);
   box-shadow: var(--shadow-md);
-  background-color: var(--sketch-yellow);
+  background-color: var(--bg-hover);
 }
 
 .chat-scroll-bottom-fab:active {

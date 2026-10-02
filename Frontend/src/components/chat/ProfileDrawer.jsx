@@ -167,7 +167,7 @@ export const ProfileDrawer = ({
                       marginBottom: '6px',
                     }}
                   >
-                    <p style={{ fontWeight: 800, fontSize: '0.98rem', textAlign: 'left', margin: 0, color: '#232323' }}>
+                    <p style={{ fontWeight: 800, fontSize: '0.98rem', textAlign: 'left', margin: 0, color: 'var(--sketch-yellow-text)' }}>
                       Kết bạn với{' '}
                       <span style={{ color: 'var(--primary)' }}>
                         {partner.fullName || partner.username}

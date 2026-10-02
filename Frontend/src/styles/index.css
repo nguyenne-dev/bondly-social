@@ -44,6 +44,7 @@
   --sketch-blue: #2d5da1; /* Ballpoint pen blue */
   --sketch-blue-light: #e8f0fe;
   --sketch-yellow: #fff9c4; /* Sticky note yellow */
+  --sketch-yellow-text: #232323;
   --sketch-yellow-border: #f4d03f;
   --sketch-green: #2ecc71; /* Mint highlighter */
   --sketch-green-light: #e8f8f5;
@@ -53,10 +54,10 @@
   /* Message Bubbles */
   --msg-sent-bg: #fff9c4; /* Sent messages are yellow sticky notes */
   --msg-sent-color: #232323;
-  --msg-sent-border: 2px solid #232323;
+  --msg-sent-border: 2px solid var(--border-color);
   --msg-received-bg: #ffffff; /* Received messages are clean white note cards */
   --msg-received-color: #232323;
-  --msg-received-border: 2px solid #232323;
+  --msg-received-border: 2px solid var(--border-color);
 
   /* Status Colors */
   --online: #2ecc71;
@@ -78,11 +79,12 @@
   --radius-full: 9999px;
 
   /* Hard Paper Stamp Drop Shadows */
-  --shadow-sm: 2px 2px 0px 0px var(--border-color);
-  --shadow-md: 4px 4px 0px 0px var(--border-color);
-  --shadow-lg: 6px 6px 0px 0px var(--border-color);
-  --shadow-xl: 8px 8px 0px 0px var(--border-color);
-  --shadow-pressed: 1px 1px 0px 0px var(--border-color);
+  --shadow-color: #232323;
+  --shadow-sm: 2px 2px 0px 0px var(--shadow-color);
+  --shadow-md: 4px 4px 0px 0px var(--shadow-color);
+  --shadow-lg: 6px 6px 0px 0px var(--shadow-color);
+  --shadow-xl: 8px 8px 0px 0px var(--shadow-color);
+  --shadow-pressed: 1px 1px 0px 0px var(--shadow-color);
 
   /* Transitions */
   --transition-fast: 0.12s ease;
@@ -91,44 +93,50 @@
 
 /* Dark Mode: Chalkboard / Graphite Sketchbook */
 [data-theme="dark"] {
-  --bg-app: #19191d;
-  --bg-sidebar: #202026;
-  --bg-surface: #24242c;
-  --bg-card: #24242c;
-  --bg-subtle: #2d2d38;
-  --bg-hover: #363644;
-  --bg-input: #1f1f26;
+  --bg-app: #121317;
+  --bg-sidebar: #171920;
+  --bg-surface: #1e2029;
+  --bg-card: #1e2029;
+  --bg-subtle: #262936;
+  --bg-hover: #303445;
+  --bg-input: #15161d;
 
-  --text-main: #f6f4ee;
-  --text-muted: #c2bcb1;
-  --text-subtle: #8e887d;
+  --text-main: #f1f3f7;
+  --text-muted: #9ba1b3;
+  --text-subtle: #6d7386;
 
-  --border-color: #f6f4ee;
+  --border-color: #383c4d;
   --border: 2px solid var(--border-color);
   --border-dashed: 2px dashed var(--border-color);
   --border-thick: 3px solid var(--border-color);
 
-  --primary: #ff5c5c;
-  --primary-hover: #ff7070;
-  --primary-light: rgba(255, 92, 92, 0.2);
+  --shadow-color: #07070a;
+  --shadow-sm: 2px 2px 0px 0px var(--shadow-color);
+  --shadow-md: 4px 4px 0px 0px var(--shadow-color);
+  --shadow-lg: 6px 6px 0px 0px var(--shadow-color);
+  --shadow-xl: 8px 8px 0px 0px var(--shadow-color);
+  --shadow-pressed: 1px 1px 0px 0px var(--shadow-color);
 
-  --sketch-blue: #5b8deb;
-  --sketch-blue-light: rgba(91, 141, 235, 0.2);
-  --sketch-yellow: #3a3822;
-  --sketch-yellow-border: #f4d03f;
-  --sketch-tape: rgba(254, 240, 138, 0.25);
+  --primary: #ff5454;
+  --primary-hover: #ff6b6b;
+  --primary-light: rgba(255, 84, 84, 0.18);
 
-  --msg-sent-bg: #35321f;
-  --msg-sent-color: #fff9c4;
-  --msg-sent-border: 2px solid var(--border-color);
-  --msg-received-bg: #272731;
-  --msg-received-color: #f6f4ee;
+  --sketch-blue: #60a5fa;
+  --sketch-blue-light: rgba(96, 165, 250, 0.15);
+  --sketch-yellow: #2c2513;
+  --sketch-yellow-text: #fef08a;
+  --sketch-yellow-border: #d97706;
+  --sketch-tape: rgba(245, 158, 11, 0.22);
+  --sketch-tape-border: rgba(245, 158, 11, 0.45);
+  --sketch-green: #34d399;
+  --sketch-green-light: rgba(52, 211, 153, 0.15);
+
+  --msg-sent-bg: #2d2413;
+  --msg-sent-color: #fef08a;
+  --msg-sent-border: 2px solid #b45309;
+  --msg-received-bg: #1e2029;
+  --msg-received-color: #f1f3f7;
   --msg-received-border: 2px solid var(--border-color);
-
-  --shadow-sm: 2px 2px 0px 0px var(--border-color);
-  --shadow-md: 4px 4px 0px 0px var(--border-color);
-  --shadow-lg: 6px 6px 0px 0px var(--border-color);
-  --shadow-xl: 8px 8px 0px 0px var(--border-color);
 }
 
 /* Global Reset & Dot Grid Background */
@@ -159,7 +167,7 @@ body {
 }
 
 [data-theme="dark"] body {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1.5px, transparent 1.5px);
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -217,7 +225,7 @@ h1, h2, h3, h4, h5, h6 {
 /* Sticky Note Style */
 .sketch-sticky {
   background-color: var(--sketch-yellow);
-  color: #232323;
+  color: var(--sketch-yellow-text);
   border: 2px solid var(--border-color);
   border-radius: var(--radius-wobbly);
   box-shadow: var(--shadow-md);
@@ -258,7 +266,7 @@ h1, h2, h3, h4, h5, h6 {
   background: radial-gradient(circle at 35% 35%, #ff4d4d, #b31212);
   border: 1.5px solid var(--border-color);
   border-radius: 50%;
-  box-shadow: 2px 2px 0 var(--border-color);
+  box-shadow: 2px 2px 0 var(--shadow-color);
   z-index: 5;
 }
 
@@ -420,7 +428,7 @@ h1, h2, h3, h4, h5, h6 {
   padding: 4px 10px;
   border-radius: var(--radius-wobbly-pill);
   border: 2px solid var(--border-color);
-  box-shadow: 2px 2px 0 var(--border-color);
+  box-shadow: 2px 2px 0 var(--shadow-color);
   font-family: var(--font-sketch);
   font-size: 0.85rem;
   font-weight: 700;
@@ -440,7 +448,7 @@ h1, h2, h3, h4, h5, h6 {
   height: 22px;
   border-radius: 50%;
   border: 1.5px solid var(--border-color);
-  box-shadow: 1px 1px 0 var(--border-color);
+  box-shadow: 1px 1px 0 var(--shadow-color);
   padding: 0 4px;
   display: flex;
   align-items: center;
@@ -455,7 +463,7 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 50%;
   background: var(--online);
   border: 2px solid var(--border-color);
-  box-shadow: 1px 1px 0 var(--border-color);
+  box-shadow: 1px 1px 0 var(--shadow-color);
 }
 
 /* Animations */

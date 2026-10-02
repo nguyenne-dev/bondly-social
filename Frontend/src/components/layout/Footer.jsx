@@ -59,8 +59,8 @@ export const Footer = () => {
                 borderRadius: 'var(--radius-wobbly-pill)',
                 background: 'var(--sketch-yellow)',
                 border: '1.5px solid var(--border-color)',
-                boxShadow: '1px 1px 0px var(--border-color)',
-                color: '#232323',
+                boxShadow: '1px 1px 0px var(--shadow-color)',
+                color: 'var(--sketch-yellow-text)',
                 transform: 'rotate(-1deg)',
               }}
             >
@@ -139,10 +139,10 @@ export const Footer = () => {
             }}
           >
             <div className="sketch-tape"></div>
-            <h4 style={{ fontSize: '1.1rem', fontWeight: 800, marginBottom: '8px', color: '#232323' }}>
+            <h4 style={{ fontSize: '1.1rem', fontWeight: 800, marginBottom: '8px', color: 'var(--sketch-yellow-text)' }}>
               Bắt Đầu Ghi Chú Ngay!
             </h4>
-            <p style={{ fontSize: '0.95rem', lineHeight: 1.45, marginBottom: '14px', color: '#333' }}>
+            <p style={{ fontSize: '0.95rem', lineHeight: 1.45, marginBottom: '14px', color: 'var(--sketch-yellow-text)' }}>
               Tạo tài khoản chỉ mất vài nét vẽ và kết nối tức thì với bạn bè.
             </p>
             <Link

@@ -174,7 +174,7 @@ export const SettingsPage = () => {
                 padding: '12px 16px',
                 fontSize: '1rem',
                 backgroundColor: activeTab === 'profile' ? 'var(--sketch-yellow)' : 'var(--bg-surface)',
-                color: activeTab === 'profile' ? '#232323' : 'var(--text-main)',
+                color: activeTab === 'profile' ? 'var(--sketch-yellow-text)' : 'var(--text-main)',
                 transform: activeTab === 'profile' ? 'rotate(-1deg)' : 'none',
               }}
             >
@@ -191,7 +191,7 @@ export const SettingsPage = () => {
                 padding: '12px 16px',
                 fontSize: '1rem',
                 backgroundColor: activeTab === 'security' ? 'var(--sketch-yellow)' : 'var(--bg-surface)',
-                color: activeTab === 'security' ? '#232323' : 'var(--text-main)',
+                color: activeTab === 'security' ? 'var(--sketch-yellow-text)' : 'var(--text-main)',
                 transform: activeTab === 'security' ? 'rotate(1deg)' : 'none',
               }}
             >
@@ -208,7 +208,7 @@ export const SettingsPage = () => {
                 padding: '12px 16px',
                 fontSize: '1rem',
                 backgroundColor: activeTab === 'preferences' ? 'var(--sketch-yellow)' : 'var(--bg-surface)',
-                color: activeTab === 'preferences' ? '#232323' : 'var(--text-main)',
+                color: activeTab === 'preferences' ? 'var(--sketch-yellow-text)' : 'var(--text-main)',
                 transform: activeTab === 'preferences' ? 'rotate(-1deg)' : 'none',
               }}
             >
@@ -370,7 +370,7 @@ export const SettingsPage = () => {
                               objectFit: 'cover',
                               cursor: 'pointer',
                               border: profileData.avatar === presetUrl ? '2.5px solid var(--primary)' : '1.5px solid var(--border-color)',
-                              boxShadow: profileData.avatar === presetUrl ? '2px 2px 0 var(--border-color)' : 'none',
+                              boxShadow: profileData.avatar === presetUrl ? '2px 2px 0 var(--shadow-color)' : 'none',
                               opacity: profileData.avatar === presetUrl ? 1 : 0.75,
                               transform: profileData.avatar === presetUrl ? 'scale(1.1) rotate(-2deg)' : 'none',
                               transition: 'all 0.15s ease',

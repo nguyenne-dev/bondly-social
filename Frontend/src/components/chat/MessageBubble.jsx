@@ -49,13 +49,19 @@ export const MessageBubble = memo(({
             backgroundColor: isRecalled
               ? 'var(--bg-subtle)'
               : isMe
-              ? 'var(--sketch-yellow)'
-              : 'var(--bg-surface)',
+              ? 'var(--msg-sent-bg)'
+              : 'var(--msg-received-bg)',
             color: isRecalled
               ? 'var(--text-subtle)'
-              : '#232323',
-            border: '2px solid var(--border-color)',
-            boxShadow: '2.5px 2.5px 0px var(--border-color)',
+              : isMe
+              ? 'var(--msg-sent-color)'
+              : 'var(--msg-received-color)',
+            border: isRecalled
+              ? '2px dashed var(--border-color)'
+              : isMe
+              ? 'var(--msg-sent-border)'
+              : 'var(--msg-received-border)',
+            boxShadow: 'var(--shadow-sm)',
             fontSize: '1rem',
             fontFamily: 'var(--font-sketch)',
             fontWeight: 600,
@@ -114,7 +120,7 @@ export const MessageBubble = memo(({
                 alignItems: 'center',
                 gap: '3px',
                 border: '1.5px solid var(--border-color)',
-                boxShadow: '1.5px 1.5px 0px var(--border-color)',
+                boxShadow: '1.5px 1.5px 0px var(--shadow-color)',
                 fontSize: '0.85rem',
               }}
             >

@@ -42,7 +42,7 @@
   align-items: center;
   justify-content: center;
   border: 1.5px solid var(--border-color);
-  box-shadow: 1px 1px 0px var(--border-color);
+  box-shadow: 1px 1px 0px var(--shadow-color);
 }
 
 .badge-pill {
@@ -53,7 +53,7 @@
   border-radius: var(--radius-wobbly-pill);
   background-color: var(--bg-surface);
   border: 2px solid var(--border-color);
-  box-shadow: 2px 2px 0px var(--border-color);
+  box-shadow: 2px 2px 0px var(--shadow-color);
   font-family: var(--font-sketch);
   font-size: 0.95rem;
   color: var(--text-main);
@@ -98,7 +98,7 @@
   max-height: 72px;
   background-color: var(--bg-surface);
   border-bottom: 2.5px solid var(--border-color);
-  box-shadow: 0 4px 0px 0px var(--border-color);
+  box-shadow: 0 4px 0px 0px var(--shadow-color);
   box-sizing: border-box;
   transition: background-color 0.2s, border-color 0.2s;
 }
@@ -145,7 +145,7 @@
   align-items: center;
   justify-content: center;
   border: 2px solid var(--border-color);
-  box-shadow: 3px 3px 0px 0px var(--border-color);
+  box-shadow: 3px 3px 0px 0px var(--shadow-color);
   color: #ffffff;
   flex-shrink: 0;
 }
@@ -181,10 +181,10 @@
 }
 
 .navbar-nav-link.active {
-  color: var(--text-main);
+  color: var(--sketch-yellow-text);
   background-color: var(--sketch-yellow);
   border: 2px solid var(--border-color);
-  box-shadow: 2px 2px 0px var(--border-color);
+  box-shadow: 2px 2px 0px var(--shadow-color);
   transform: rotate(-1deg);
 }
 
@@ -208,7 +208,7 @@
   background-color: var(--bg-surface);
   border-radius: var(--radius-wobbly-sm);
   border: 2px solid var(--border-color);
-  box-shadow: 2px 2px 0px var(--border-color);
+  box-shadow: 2px 2px 0px var(--shadow-color);
   padding: 0 12px;
   height: 42px;
   transition: transform 0.1s ease, box-shadow 0.1s ease;
@@ -217,7 +217,7 @@
 
 .navbar-search-input-box:focus-within {
   transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0px var(--border-color);
+  box-shadow: 3px 3px 0px var(--shadow-color);
   border-color: var(--primary);
 }
 
@@ -230,7 +230,7 @@
   border-radius: var(--radius-wobbly-sm);
   background-color: var(--bg-surface);
   border: 2px solid var(--border-color);
-  box-shadow: 2px 2px 0px var(--border-color);
+  box-shadow: 2px 2px 0px var(--shadow-color);
   color: var(--text-main);
   cursor: pointer;
   transition: all 0.12s ease;
@@ -239,12 +239,12 @@
 .navbar-mobile-toggle:hover {
   background-color: var(--bg-hover);
   transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0px var(--border-color);
+  box-shadow: 3px 3px 0px var(--shadow-color);
 }
 
 .navbar-mobile-toggle:active {
   transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px var(--border-color);
+  box-shadow: 1px 1px 0px var(--shadow-color);
 }
 
 /* Standalone Mobile Drawer: Notebook Paper Sheet */
@@ -268,6 +268,10 @@
   overflow-y: auto;
   box-sizing: border-box;
   box-shadow: var(--shadow-xl);
+}
+
+[data-theme="dark"] .navbar-mobile-portal-drawer {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1.5px, transparent 1.5px);
 }
 
 /* Responsive Breakpoints & Brand / User Text Control */

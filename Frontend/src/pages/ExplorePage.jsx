@@ -139,8 +139,8 @@ export const ExplorePage = () => {
               borderRadius: 'var(--radius-wobbly-pill)',
               backgroundColor: 'var(--sketch-yellow)',
               border: '2px solid var(--border-color)',
-              boxShadow: '2px 2px 0 var(--border-color)',
-              color: '#232323',
+              boxShadow: '2px 2px 0 var(--shadow-color)',
+              color: 'var(--sketch-yellow-text)',
               fontSize: '0.95rem',
               fontWeight: 800,
               fontFamily: 'var(--font-sketch)',
@@ -265,7 +265,7 @@ export const ExplorePage = () => {
                         alignItems: 'center',
                         justifyContent: 'center',
                         border: '2px solid var(--border-color)',
-                        boxShadow: '2px 2px 0 var(--border-color)',
+                        boxShadow: '2px 2px 0 var(--shadow-color)',
                       }}
                     >
                       {ch.icon}
