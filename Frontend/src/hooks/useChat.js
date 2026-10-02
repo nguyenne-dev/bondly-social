@@ -36,7 +36,11 @@ export const useChat = ({
       setLoadingMessages(true);
       setNextCursor(null);
       const res = await chatApi.getMessages(convId, MESSAGE_LIMIT, null);
-      const msgList = res?.data?.messages || [];
+      const rawList = res?.data?.messages || [];
+      const msgList = rawList.map((m) => ({
+        ...m,
+        status: m.status || (m.isRead ? 'read' : 'sent'),
+      }));
       setMessages(msgList);
       setHasMore(Boolean(res?.data?.hasMore));
       setNextCursor(res?.data?.nextCursor || null);
@@ -54,7 +58,11 @@ export const useChat = ({
     try {
       setLoadingMore(true);
       const res = await chatApi.getMessages(convId, MESSAGE_LIMIT, nextCursor);
-      const olderMessages = res?.data?.messages || [];
+      const rawOlder = res?.data?.messages || [];
+      const olderMessages = rawOlder.map((m) => ({
+        ...m,
+        status: m.status || (m.isRead ? 'read' : 'sent'),
+      }));
       setMessages((prev) => mergeOlderMessages(olderMessages, prev));
       setHasMore(Boolean(res?.data?.hasMore));
       setNextCursor(res?.data?.nextCursor || null);

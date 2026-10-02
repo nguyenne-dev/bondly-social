@@ -9,6 +9,7 @@ import MessageList from './MessageList';
 import ChatInput from './ChatInput';
 import ChatEmptyState from './ChatEmptyState';
 import { extractPartner } from '../../utils/partner';
+import { chatApi } from '../../api/chat.api';
 
 export const ChatArea = ({
   conversation,
@@ -32,6 +33,7 @@ export const ChatArea = ({
   onAcceptFriendRequest,
   onRejectFriendRequest,
   onCancelFriendRequest,
+  onMarkConversationAsRead,
 }) => {
   const { user } = useAuth();
   const { isUserOnline, sendTypingSocket, sendStopTypingSocket, markAsReadSocket } = useSocket();
@@ -91,15 +93,23 @@ export const ChatArea = ({
 
   const currentUserId = (user?._id || user?.id)?.toString();
   const hasScrolledConvRef = useRef(null);
+  const markReadTimerRef = useRef(null);
+  const [isSessionMarkedRead, setIsSessionMarkedRead] = useState(false);
 
-  // Reset scroll tracker khi đổi cuộc trò chuyện
+  // Reset scroll tracker và trạng thái đã đọc khi đổi cuộc trò chuyện
   useEffect(() => {
     hasScrolledConvRef.current = null;
+    setIsSessionMarkedRead(false);
+    if (markReadTimerRef.current) {
+      clearTimeout(markReadTimerRef.current);
+      markReadTimerRef.current = null;
+    }
   }, [conversation?._id]);
 
   // 1. Cuộn thông minh khi mở cuộc hội thoại:
   // - Nếu có tin nhắn chưa đọc từ đối phương: cuộn đến vạch/tin cũ nhất chưa đọc
   // - Nếu đã đọc hết rồi: cuộn trọn vẹn xuống dưới cùng (kể cả đoạn chat rất dài)
+  // - SAU ĐÓ: đánh dấu tất cả đã đọc
   useEffect(() => {
     if (!conversation?._id || loadingMessages) return;
     if (hasScrolledConvRef.current === conversation._id) return;
@@ -136,14 +146,37 @@ export const ChatArea = ({
       setIsAtBottom(true);
     };
 
-    // Chạy đa nhịp (rAF, 60ms, 180ms, 350ms) để đảm bảo cuộn tới tận đáy kể cả khi danh sách rất dài
+    // Chạy đa nhịp (rAF, 60ms, 180ms, 350ms) để đảm bảo cuộn tới đúng vị trí kể cả khi danh sách rất dài
     requestAnimationFrame(() => {
       performInitialScroll();
       setTimeout(performInitialScroll, 60);
       setTimeout(performInitialScroll, 180);
       setTimeout(performInitialScroll, 350);
     });
-  }, [conversation?._id, loadingMessages, messages, currentUserId]);
+
+    // SAU ĐÓ ĐÁNH DẤU TẤT CẢ ĐÃ ĐỌC:
+    // Đợi sau khi cuộn tới vị trí tin nhắn chưa đọc thành công,
+    // tiến hành gửi socket/API đánh dấu đã đọc và xóa badge sidebar
+    if (firstUnread) {
+      markReadTimerRef.current = setTimeout(() => {
+        markAsReadSocket(conversation._id);
+        chatApi.markAsRead(conversation._id).catch(() => {});
+        onMarkConversationAsRead?.(conversation._id);
+        setIsSessionMarkedRead(true);
+      }, 700);
+    } else {
+      // Nếu không có tin chưa đọc thì đồng bộ đã đọc ngay
+      markAsReadSocket(conversation._id);
+      chatApi.markAsRead(conversation._id).catch(() => {});
+      onMarkConversationAsRead?.(conversation._id);
+    }
+
+    return () => {
+      if (markReadTimerRef.current) {
+        clearTimeout(markReadTimerRef.current);
+      }
+    };
+  }, [conversation?._id, loadingMessages, messages, currentUserId, markAsReadSocket, onMarkConversationAsRead]);
 
   // 2. Lắng nghe khi có tin nhắn mới phát sinh (mình gửi hoặc người khác gửi đến)
   const prevMessagesLengthRef = useRef(messages.length);
@@ -218,14 +251,7 @@ export const ChatArea = ({
     onLoadMoreMessages(conversation?._id);
   };
 
-  // Mark as read when entering conversation (chạy 1 lần mỗi tin mới nhất,
-// tránh spam socket trên mỗi render do typing / state thay đổi)
-  const latestMessageId = messages.length > 0 ? messages[messages.length - 1]._id : null;
-  useEffect(() => {
-    if (conversation?._id && partnerId) {
-      markAsReadSocket(conversation._id);
-    }
-  }, [conversation?._id, latestMessageId]);
+
 
   if (!conversation) {
     return <ChatEmptyState />;
@@ -309,6 +335,7 @@ export const ChatArea = ({
         conversationId={conversation?._id}
         isOnline={isOnline}
         isTyping={isTyping}
+        isSessionMarkedRead={isSessionMarkedRead}
         messagesEndRef={messagesEndRef}
         scrollContainerRef={scrollContainerRef}
         handleScroll={handleScroll}

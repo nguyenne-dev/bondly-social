@@ -210,10 +210,11 @@ export const Sidebar = ({
             const isActive = activeConversation?._id === conv._id;
 
             // Unread Count
+            const currentUserId = (user?._id || user?.id)?.toString();
             const unreadCount =
               conv.unreadCounts instanceof Map
-                ? conv.unreadCounts.get(user?._id || user?.id) || 0
-                : conv.unreadCounts?.[user?._id || user?.id] || 0;
+                ? conv.unreadCounts.get(currentUserId) || 0
+                : conv.unreadCounts?.[currentUserId] || 0;
 
             // Last message format
             const lastMsg = conv.lastMessage;

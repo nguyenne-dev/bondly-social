@@ -1,5 +1,5 @@
-import React from 'react';
-import { ChevronDown } from 'lucide-react';
+import React, { useRef } from 'react';
+import { ChevronDown, CheckCheck } from 'lucide-react';
 import LoadingSpinner from '../common/LoadingSpinner';
 import Avatar from '../common/Avatar';
 import MessageBubble from './MessageBubble';
@@ -18,6 +18,7 @@ export const MessageList = ({
   conversationId,
   isOnline = false,
   isTyping = false,
+  isSessionMarkedRead = false,
   messagesEndRef,
   scrollContainerRef,
   handleScroll,
@@ -51,11 +52,30 @@ export const MessageList = ({
     );
   };
 
+  // Lưu giữ ID của tin nhắn chưa đọc đầu tiên khi bắt đầu phiên xem đoạn chat
+  const initialUnreadIdRef = useRef(null);
+  const prevConvIdRef = useRef(null);
+
+  if (prevConvIdRef.current !== conversationId) {
+    prevConvIdRef.current = conversationId;
+    initialUnreadIdRef.current = null;
+  }
+
   // Tìm vị trí tin nhắn cũ nhất chưa đọc của đối phương
-  const firstUnreadIndex = messages.findIndex((m) => {
+  const currentFirstUnread = messages.find((m) => {
     const senderId = getSenderId(m);
     return senderId !== currentUserId && !m.isRead && !m.isRecalled;
   });
+
+  if (!initialUnreadIdRef.current && currentFirstUnread) {
+    initialUnreadIdRef.current = currentFirstUnread._id || currentFirstUnread.tempId;
+  }
+
+  // Vị trí hiển thị vạch phân cách
+  const targetUnreadId = initialUnreadIdRef.current;
+  const separatorIndex = targetUnreadId
+    ? messages.findIndex((m) => (m._id || m.tempId) === targetUnreadId)
+    : -1;
 
   // Build a grouped + date-separated list
   const renderItems = [];
@@ -65,7 +85,7 @@ export const MessageList = ({
 
   messages.forEach((msg, index) => {
     // Hiển thị dải phân cách tin nhắn chưa đọc ngay trước tin chưa đọc đầu tiên
-    if (index === firstUnreadIndex) {
+    if (index === separatorIndex) {
       renderItems.push(
         <div
           id="unread-messages-separator"
@@ -85,25 +105,37 @@ export const MessageList = ({
               right: 0,
               top: '50%',
               height: '2px',
-              borderTop: '2px dashed var(--primary)',
+              borderTop: isSessionMarkedRead ? '2px dashed var(--border-color)' : '2px dashed var(--primary)',
+              transition: 'border-color 0.4s ease',
             }}
           />
           <span
             style={{
               position: 'relative',
               zIndex: 1,
-              backgroundColor: 'var(--primary-light)',
-              color: 'var(--primary)',
+              backgroundColor: isSessionMarkedRead ? 'var(--bg-card)' : 'var(--primary-light)',
+              color: isSessionMarkedRead ? 'var(--text-subtle)' : 'var(--primary)',
               padding: '4px 16px',
               borderRadius: 'var(--radius-wobbly-pill)',
-              border: '1.5px solid var(--primary)',
+              border: isSessionMarkedRead ? '1.5px solid var(--border-color)' : '1.5px solid var(--primary)',
               boxShadow: '1px 1px 0 var(--shadow-color)',
               fontFamily: 'var(--font-sketch)',
               fontSize: '0.88rem',
               fontWeight: 800,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              transition: 'all 0.4s ease',
             }}
           >
-            📌 Tin nhắn chưa đọc
+            {isSessionMarkedRead ? (
+              <>
+                <CheckCheck size={15} color="var(--primary)" />
+                <span>Đã đọc</span>
+              </>
+            ) : (
+              <span>📌 Tin nhắn chưa đọc</span>
+            )}
           </span>
         </div>
       );

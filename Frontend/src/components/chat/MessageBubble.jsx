@@ -180,6 +180,7 @@ export const MessageBubble = memo(({
         {isMe && (
           <MessageStatus
             status={msg.status}
+            isRead={msg.isRead}
             onRetry={() => onRetryMessage && onRetryMessage(msg._id || msg.clientTempId)}
           />
         )}

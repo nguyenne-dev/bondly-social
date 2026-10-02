@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useSocket } from '../context/SocketContext';
@@ -14,6 +14,7 @@ import { useMobile } from '../hooks/useMobile';
 import { useConversations } from '../hooks/useConversations';
 import { useFriends } from '../hooks/useFriends';
 import { useChat } from '../hooks/useChat';
+import { chatApi } from '../api/chat.api';
 
 export const ChatPage = () => {
   const { user } = useAuth();
@@ -25,6 +26,7 @@ export const ChatPage = () => {
     sendMessageSocket,
     recallMessageSocket,
     reactMessageSocket,
+    markAsReadSocket,
     setOnReceiveMessage,
     setOnConversationUpdated,
     setOnTyping,
@@ -38,6 +40,7 @@ export const ChatPage = () => {
   // 1. Conversations state & actions
   const {
     conversations,
+    setConversations,
     activeConversation,
     setActiveConversation,
     fetchConversations,
@@ -97,6 +100,31 @@ export const ChatPage = () => {
     onConfirm: () => {},
   });
 
+  // Đánh dấu hội thoại đã đọc trên sidebar state
+  const handleMarkConversationAsRead = useCallback(
+    (convId) => {
+      const currentUserId = (user?._id || user?.id)?.toString();
+      if (!currentUserId || !convId) return;
+
+      setConversations((prev) =>
+        prev.map((c) => {
+          if (c._id === convId) {
+            let updatedCounts = c.unreadCounts;
+            if (updatedCounts instanceof Map) {
+              updatedCounts = new Map(updatedCounts);
+              updatedCounts.set(currentUserId, 0);
+            } else if (updatedCounts && typeof updatedCounts === 'object') {
+              updatedCounts = { ...updatedCounts, [currentUserId]: 0 };
+            }
+            return { ...c, unreadCounts: updatedCounts };
+          }
+          return c;
+        })
+      );
+    },
+    [user, setConversations]
+  );
+
   // Socket Event Listeners Registry
   useEffect(() => {
     // 1. Nhận tin nhắn mới realtime
@@ -106,6 +134,9 @@ export const ChatPage = () => {
           if (prev.some((m) => m._id === message._id)) return prev;
           return [...prev, message];
         });
+        markAsReadSocket(conversationId);
+        chatApi.markAsRead(conversationId).catch(() => {});
+        handleMarkConversationAsRead(conversationId);
       }
       fetchConversations();
     });
@@ -132,9 +163,10 @@ export const ChatPage = () => {
     setOnReadReceipt(({ conversationId }) => {
       if (activeConversation?._id === conversationId) {
         setMessages((prev) =>
-          prev.map((m) => ({ ...m, isRead: true }))
+          prev.map((m) => ({ ...m, isRead: true, status: 'read' }))
         );
       }
+      fetchConversations();
     });
 
     // 5. Message recalled
@@ -172,6 +204,8 @@ export const ChatPage = () => {
     setOnReactionUpdated,
     setOnFriendRequest,
     addToast,
+    markAsReadSocket,
+    handleMarkConversationAsRead,
   ]);
 
   // Tự động mở chat khi chuyển hướng từ URL (/chat?partnerId=...)
@@ -263,6 +297,7 @@ export const ChatPage = () => {
           onAcceptFriendRequest={handleAcceptRequest}
           onRejectFriendRequest={handleRejectRequest}
           onCancelFriendRequest={handleCancelRequest}
+          onMarkConversationAsRead={handleMarkConversationAsRead}
         />
       )}
 
