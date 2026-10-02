@@ -77,11 +77,14 @@ export const useChat = ({
   // When active conversation changes, fetch its messages
   useEffect(() => {
     if (activeConversation?._id) {
+      setMessages([]);
+      setLoadingMessages(true);
       setHasMore(false);
       setNextCursor(null);
       fetchMessages(activeConversation._id);
     } else {
       setMessages([]);
+      setLoadingMessages(false);
       setHasMore(false);
       setNextCursor(null);
     }

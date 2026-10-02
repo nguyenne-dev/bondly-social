@@ -249,7 +249,7 @@ export const Sidebar = ({
                     <h4
                       style={{
                         fontSize: '1rem',
-                        fontWeight: unreadCount > 0 ? 800 : 700,
+                        fontWeight: unreadCount > 0 && !isActive ? 800 : 700,
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
@@ -277,8 +277,8 @@ export const Sidebar = ({
                     <p
                       style={{
                         fontSize: '0.88rem',
-                        color: unreadCount > 0 ? 'var(--text-main)' : 'var(--text-muted)',
-                        fontWeight: unreadCount > 0 ? 700 : 500,
+                        color: unreadCount > 0 && !isActive ? 'var(--text-main)' : 'var(--text-muted)',
+                        fontWeight: unreadCount > 0 && !isActive ? 700 : 500,
                         fontStyle: isRecalled ? 'italic' : 'normal',
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
@@ -292,7 +292,7 @@ export const Sidebar = ({
                       {lastMsgText}
                     </p>
 
-                    {unreadCount > 0 && <span className="badge-unread">{unreadCount}</span>}
+                    {unreadCount > 0 && !isActive && <span className="badge-unread">{unreadCount}</span>}
                   </div>
                 </div>
               </div>

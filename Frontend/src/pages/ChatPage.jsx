@@ -125,6 +125,17 @@ export const ChatPage = () => {
     [user, setConversations]
   );
 
+  // Xử lý khi bấm chọn hội thoại từ Sidebar: chuyển active và xóa ngay badge unread
+  const handleSelectConversation = useCallback(
+    (conv) => {
+      setActiveConversation(conv);
+      if (conv?._id) {
+        handleMarkConversationAsRead(conv._id);
+      }
+    },
+    [setActiveConversation, handleMarkConversationAsRead]
+  );
+
   // Socket Event Listeners Registry
   useEffect(() => {
     // 1. Nhận tin nhắn mới realtime
@@ -265,7 +276,7 @@ export const ChatPage = () => {
           <Sidebar
             conversations={conversations}
             activeConversation={activeConversation}
-            onSelectConversation={(conv) => setActiveConversation(conv)}
+            onSelectConversation={handleSelectConversation}
             onOpenSearchModal={() => setShowSearchModal(true)}
             onOpenRequestsModal={() => setShowRequestsModal(true)}
             pendingRequestsCount={incomingRequests.length}

@@ -94,8 +94,9 @@ export const MessageList = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            margin: '18px 0 12px',
+            margin: '24px 0 16px',
             position: 'relative',
+            width: '100%',
           }}
         >
           <div
@@ -104,8 +105,8 @@ export const MessageList = ({
               left: 0,
               right: 0,
               top: '50%',
-              height: '2px',
-              borderTop: isSessionMarkedRead ? '2px dashed var(--border-color)' : '2px dashed var(--primary)',
+              height: '1px',
+              borderTop: isSessionMarkedRead ? '1.5px dashed var(--border-color)' : '2px dashed #f87171',
               transition: 'border-color 0.4s ease',
             }}
           />
@@ -113,15 +114,16 @@ export const MessageList = ({
             style={{
               position: 'relative',
               zIndex: 1,
-              backgroundColor: isSessionMarkedRead ? 'var(--bg-card)' : 'var(--primary-light)',
-              color: isSessionMarkedRead ? 'var(--text-subtle)' : 'var(--primary)',
-              padding: '4px 16px',
-              borderRadius: 'var(--radius-wobbly-pill)',
-              border: isSessionMarkedRead ? '1.5px solid var(--border-color)' : '1.5px solid var(--primary)',
-              boxShadow: '1px 1px 0 var(--shadow-color)',
-              fontFamily: 'var(--font-sketch)',
-              fontSize: '0.88rem',
+              backgroundColor: isSessionMarkedRead ? 'var(--bg-card)' : 'var(--bg-app, #ffffff)',
+              color: isSessionMarkedRead ? 'var(--text-subtle)' : '#ef4444',
+              padding: '4px 18px',
+              borderRadius: '9999px',
+              border: isSessionMarkedRead ? '1.5px solid var(--border-color)' : '1.5px solid #fca5a5',
+              boxShadow: '0 1px 4px rgba(0,0,0,0.06)',
+              fontFamily: 'var(--font-heading)',
+              fontSize: '0.85rem',
               fontWeight: 800,
+              letterSpacing: '0.5px',
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
@@ -134,7 +136,7 @@ export const MessageList = ({
                 <span>Đã đọc</span>
               </>
             ) : (
-              <span>📌 Tin nhắn chưa đọc</span>
+              <span>Chưa đọc</span>
             )}
           </span>
         </div>

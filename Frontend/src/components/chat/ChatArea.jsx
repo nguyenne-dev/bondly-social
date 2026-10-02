@@ -92,13 +92,13 @@ export const ChatArea = ({
   }, [hasMore, loadingMore, onLoadMoreMessages, conversation?._id]);
 
   const currentUserId = (user?._id || user?.id)?.toString();
-  const hasScrolledConvRef = useRef(null);
+  const scrolledConvIdRef = useRef(null);
   const markReadTimerRef = useRef(null);
   const [isSessionMarkedRead, setIsSessionMarkedRead] = useState(false);
 
   // Reset scroll tracker và trạng thái đã đọc khi đổi cuộc trò chuyện
   useEffect(() => {
-    hasScrolledConvRef.current = null;
+    scrolledConvIdRef.current = null;
     setIsSessionMarkedRead(false);
     if (markReadTimerRef.current) {
       clearTimeout(markReadTimerRef.current);
@@ -107,68 +107,95 @@ export const ChatArea = ({
   }, [conversation?._id]);
 
   // 1. Cuộn thông minh khi mở cuộc hội thoại:
-  // - Nếu có tin nhắn chưa đọc từ đối phương: cuộn đến vạch/tin cũ nhất chưa đọc
-  // - Nếu đã đọc hết rồi: cuộn trọn vẹn xuống dưới cùng (kể cả đoạn chat rất dài)
-  // - SAU ĐÓ: đánh dấu tất cả đã đọc
+  // - Nếu có tin nhắn chưa đọc: cuộn vạch "- - - - - Chưa đọc - - - -" ra CHÍNH GIỮA màn hình (như Facebook)
+  // - Nếu đã đọc hết: kéo kệch xuống dưới cùng màn hình (tin nhắn mới nhất)
+  // - Đồng thời đánh dấu tất cả đã đọc (mark as read all)
   useEffect(() => {
-    if (!conversation?._id || loadingMessages) return;
-    if (hasScrolledConvRef.current === conversation._id) return;
+    const convId = conversation?._id;
+    if (!convId) return;
+
+    // Đang tải dữ liệu tin nhắn -> CHỜ, không được đánh dấu đã cuộn
+    if (loadingMessages) return;
+
+    // Đã hoàn thành cuộn cho hội thoại này rồi -> không làm lại
+    if (scrolledConvIdRef.current === convId) return;
+
+    // Nếu hội thoại hoàn toàn chưa có tin nhắn nào
     if (messages.length === 0) {
-      hasScrolledConvRef.current = conversation._id;
+      scrolledConvIdRef.current = convId;
+      markAsReadSocket(convId);
+      chatApi.markAsRead(convId).catch(() => {});
+      onMarkConversationAsRead?.(convId);
       return;
     }
 
-    hasScrolledConvRef.current = conversation._id;
+    // Đảm bảo tin nhắn trong state thực sự thuộc về cuộc hội thoại hiện tại
+    const firstMsgConvId = (messages[0]?.conversationId?._id || messages[0]?.conversationId)?.toString();
+    if (firstMsgConvId && firstMsgConvId !== convId.toString()) {
+      return; // Tin nhắn còn lưu của hội thoại cũ, chờ tin nhắn mới tải xong
+    }
 
+    // Đánh dấu đã bắt đầu cuộn cho hội thoại này
+    scrolledConvIdRef.current = convId;
+
+    // Tìm tin nhắn chưa đọc đầu tiên (cũ nhất) của đối phương
     const firstUnread = messages.find((m) => {
       const sId = (m.senderId?._id || m.senderId?.id || m.senderId)?.toString();
       return sId !== currentUserId && !m.isRead && !m.isRecalled;
     });
 
-    const performInitialScroll = () => {
-      const container = scrollContainerRef.current;
-      if (!container) return;
+    if (firstUnread) {
+      // CÓ TIN CHƯA ĐỌC: Đưa dòng tin số 1 và vạch "Chưa đọc" ra CHÍNH GIỮA màn hình
+      const scrollToUnreadCenter = () => {
+        const container = scrollContainerRef.current;
+        if (!container) return;
 
-      if (firstUnread) {
         const targetEl =
           document.getElementById('unread-messages-separator') ||
           document.getElementById(`msg-${firstUnread._id || firstUnread.tempId}`);
+
         if (targetEl) {
-          container.scrollTop = Math.max(0, targetEl.offsetTop - 24);
+          const containerHeight = container.clientHeight;
+          const targetTop = targetEl.offsetTop;
+          const targetHeight = targetEl.offsetHeight || 32;
+          container.scrollTop = Math.max(0, targetTop - (containerHeight / 2) + (targetHeight / 2));
+          targetEl.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'auto' });
           setIsAtBottom(false);
-          return;
         }
-      }
+      };
 
-      // Đã đọc hết rồi -> cuộn xuống dưới cùng
-      container.scrollTop = container.scrollHeight;
-      messagesEndRef.current?.scrollIntoView({ behavior: 'auto' });
-      setIsAtBottom(true);
-    };
+      requestAnimationFrame(scrollToUnreadCenter);
+      setTimeout(scrollToUnreadCenter, 50);
+      setTimeout(scrollToUnreadCenter, 150);
+      setTimeout(scrollToUnreadCenter, 300);
 
-    // Chạy đa nhịp (rAF, 60ms, 180ms, 350ms) để đảm bảo cuộn tới đúng vị trí kể cả khi danh sách rất dài
-    requestAnimationFrame(() => {
-      performInitialScroll();
-      setTimeout(performInitialScroll, 60);
-      setTimeout(performInitialScroll, 180);
-      setTimeout(performInitialScroll, 350);
-    });
-
-    // SAU ĐÓ ĐÁNH DẤU TẤT CẢ ĐÃ ĐỌC:
-    // Đợi sau khi cuộn tới vị trí tin nhắn chưa đọc thành công,
-    // tiến hành gửi socket/API đánh dấu đã đọc và xóa badge sidebar
-    if (firstUnread) {
+      // SAU ĐÓ: Đánh dấu tất cả đã đọc sau 500ms
       markReadTimerRef.current = setTimeout(() => {
-        markAsReadSocket(conversation._id);
-        chatApi.markAsRead(conversation._id).catch(() => {});
-        onMarkConversationAsRead?.(conversation._id);
+        markAsReadSocket(convId);
+        chatApi.markAsRead(convId).catch(() => {});
+        onMarkConversationAsRead?.(convId);
         setIsSessionMarkedRead(true);
-      }, 700);
+      }, 500);
     } else {
-      // Nếu không có tin chưa đọc thì đồng bộ đã đọc ngay
-      markAsReadSocket(conversation._id);
-      chatApi.markAsRead(conversation._id).catch(() => {});
-      onMarkConversationAsRead?.(conversation._id);
+      // ĐÃ ĐỌC HẾT RỒI: Kéo kệch xuống dưới cùng màn hình (tin mới nhất)
+      const scrollToAbsoluteBottom = () => {
+        const container = scrollContainerRef.current;
+        if (!container) return;
+        container.scrollTop = container.scrollHeight;
+        messagesEndRef.current?.scrollIntoView({ behavior: 'auto' });
+        setIsAtBottom(true);
+      };
+
+      requestAnimationFrame(scrollToAbsoluteBottom);
+      setTimeout(scrollToAbsoluteBottom, 50);
+      setTimeout(scrollToAbsoluteBottom, 150);
+      setTimeout(scrollToAbsoluteBottom, 300);
+      setTimeout(scrollToAbsoluteBottom, 500);
+
+      // Đồng bộ đánh dấu đã đọc để dọn dẹp số unread trên sidebar nếu có
+      markAsReadSocket(convId);
+      chatApi.markAsRead(convId).catch(() => {});
+      onMarkConversationAsRead?.(convId);
     }
 
     return () => {
