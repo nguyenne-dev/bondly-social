@@ -91,6 +91,7 @@
 .message-list-container {
   flex: 1;
   overflow-y: auto;
+  position: relative;
   padding: 24px 28px;
   display: flex;
   flex-direction: column;

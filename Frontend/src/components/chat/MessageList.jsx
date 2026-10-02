@@ -51,6 +51,12 @@ export const MessageList = ({
     );
   };
 
+  // Tìm vị trí tin nhắn cũ nhất chưa đọc của đối phương
+  const firstUnreadIndex = messages.findIndex((m) => {
+    const senderId = getSenderId(m);
+    return senderId !== currentUserId && !m.isRead && !m.isRecalled;
+  });
+
   // Build a grouped + date-separated list
   const renderItems = [];
   let prevKey = null;
@@ -58,6 +64,51 @@ export const MessageList = ({
   let prevTime = null;
 
   messages.forEach((msg, index) => {
+    // Hiển thị dải phân cách tin nhắn chưa đọc ngay trước tin chưa đọc đầu tiên
+    if (index === firstUnreadIndex) {
+      renderItems.push(
+        <div
+          id="unread-messages-separator"
+          key="unread-separator"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            margin: '18px 0 12px',
+            position: 'relative',
+          }}
+        >
+          <div
+            style={{
+              position: 'absolute',
+              left: 0,
+              right: 0,
+              top: '50%',
+              height: '2px',
+              borderTop: '2px dashed var(--primary)',
+            }}
+          />
+          <span
+            style={{
+              position: 'relative',
+              zIndex: 1,
+              backgroundColor: 'var(--primary-light)',
+              color: 'var(--primary)',
+              padding: '4px 16px',
+              borderRadius: 'var(--radius-wobbly-pill)',
+              border: '1.5px solid var(--primary)',
+              boxShadow: '1px 1px 0 var(--shadow-color)',
+              fontFamily: 'var(--font-sketch)',
+              fontSize: '0.88rem',
+              fontWeight: 800,
+            }}
+          >
+            📌 Tin nhắn chưa đọc
+          </span>
+        </div>
+      );
+    }
+
     const key = dayKey(msg.createdAt);
     const senderId = getSenderId(msg);
     const msgIsMe = isMe(msg);

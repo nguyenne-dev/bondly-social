@@ -59,6 +59,14 @@ export const ChatArea = ({
   const isOnline = isUserOnline(partnerId);
 
   const scrollToBottom = useCallback((behavior = 'smooth') => {
+    const container = scrollContainerRef.current;
+    if (container) {
+      if (behavior === 'smooth') {
+        container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+      } else {
+        container.scrollTop = container.scrollHeight;
+      }
+    }
     messagesEndRef.current?.scrollIntoView({ behavior });
   }, []);
 
@@ -81,25 +89,113 @@ export const ChatArea = ({
     }
   }, [hasMore, loadingMore, onLoadMoreMessages, conversation?._id]);
 
-  // Auto-scroll to bottom when entering a new conversation or on message updates IF already near bottom
-  useEffect(() => {
-    if (isAtBottom) {
-      scrollToBottom('smooth');
-    }
-  }, [messages, isTyping, isAtBottom, scrollToBottom]);
+  const currentUserId = (user?._id || user?.id)?.toString();
+  const hasScrolledConvRef = useRef(null);
 
-  // Open new conversation: always jump to the very bottom (reset position)
-  const lastConvIdRef = useRef(null);
+  // Reset scroll tracker khi đổi cuộc trò chuyện
   useEffect(() => {
-    if (conversation?._id && conversation._id !== lastConvIdRef.current) {
-      lastConvIdRef.current = conversation._id;
+    hasScrolledConvRef.current = null;
+  }, [conversation?._id]);
+
+  // 1. Cuộn thông minh khi mở cuộc hội thoại:
+  // - Nếu có tin nhắn chưa đọc từ đối phương: cuộn đến vạch/tin cũ nhất chưa đọc
+  // - Nếu đã đọc hết rồi: cuộn trọn vẹn xuống dưới cùng (kể cả đoạn chat rất dài)
+  useEffect(() => {
+    if (!conversation?._id || loadingMessages) return;
+    if (hasScrolledConvRef.current === conversation._id) return;
+    if (messages.length === 0) {
+      hasScrolledConvRef.current = conversation._id;
+      return;
+    }
+
+    hasScrolledConvRef.current = conversation._id;
+
+    const firstUnread = messages.find((m) => {
+      const sId = (m.senderId?._id || m.senderId?.id || m.senderId)?.toString();
+      return sId !== currentUserId && !m.isRead && !m.isRecalled;
+    });
+
+    const performInitialScroll = () => {
+      const container = scrollContainerRef.current;
+      if (!container) return;
+
+      if (firstUnread) {
+        const targetEl =
+          document.getElementById('unread-messages-separator') ||
+          document.getElementById(`msg-${firstUnread._id || firstUnread.tempId}`);
+        if (targetEl) {
+          container.scrollTop = Math.max(0, targetEl.offsetTop - 24);
+          setIsAtBottom(false);
+          return;
+        }
+      }
+
+      // Đã đọc hết rồi -> cuộn xuống dưới cùng
+      container.scrollTop = container.scrollHeight;
+      messagesEndRef.current?.scrollIntoView({ behavior: 'auto' });
       setIsAtBottom(true);
-      // Dùng rAF để đảm bảo scroll sau khi danh sách đã render đủ tin mới
+    };
+
+    // Chạy đa nhịp (rAF, 60ms, 180ms, 350ms) để đảm bảo cuộn tới tận đáy kể cả khi danh sách rất dài
+    requestAnimationFrame(() => {
+      performInitialScroll();
+      setTimeout(performInitialScroll, 60);
+      setTimeout(performInitialScroll, 180);
+      setTimeout(performInitialScroll, 350);
+    });
+  }, [conversation?._id, loadingMessages, messages, currentUserId]);
+
+  // 2. Lắng nghe khi có tin nhắn mới phát sinh (mình gửi hoặc người khác gửi đến)
+  const prevMessagesLengthRef = useRef(messages.length);
+  useEffect(() => {
+    const isNew = messages.length > prevMessagesLengthRef.current;
+    prevMessagesLengthRef.current = messages.length;
+
+    if (!isNew || messages.length === 0) return;
+
+    const latest = messages[messages.length - 1];
+    const latestSenderId = (
+      latest?.senderId?._id ||
+      latest?.senderId?.id ||
+      latest?.senderId
+    )?.toString();
+    const isMine =
+      latest?.status === 'sending' ||
+      latest?.tempId ||
+      latestSenderId === currentUserId;
+
+    // Nếu là tin nhắn của chính mình gửi -> BẮT BUỘC cuộn xuống đáy
+    // Nếu là tin nhắn đối phương gửi tới -> tự động cuộn nếu đang ở gần đáy (isAtBottom)
+    if (isMine || isAtBottom) {
+      setIsAtBottom(true);
       requestAnimationFrame(() => {
-        requestAnimationFrame(() => scrollToBottom('auto'));
+        scrollToBottom('smooth');
+        setTimeout(() => scrollToBottom('smooth'), 60);
       });
     }
-  }, [conversation?._id, scrollToBottom, messages]);
+  }, [messages, currentUserId, isAtBottom, scrollToBottom]);
+
+  // Cuộn khi đối phương đang gõ phím nếu đang ở gần đáy
+  useEffect(() => {
+    if (isTyping && isAtBottom) {
+      scrollToBottom('smooth');
+    }
+  }, [isTyping, isAtBottom, scrollToBottom]);
+
+  // 3. Wrapper gửi tin nhắn: Luôn luôn cuộn xuống đáy ngay khi gửi tin
+  const handleSendMessage = useCallback(
+    (payload) => {
+      onSendMessage?.(payload);
+      setIsAtBottom(true);
+      scrollToBottom('smooth');
+      requestAnimationFrame(() => {
+        scrollToBottom('smooth');
+        setTimeout(() => scrollToBottom('smooth'), 60);
+        setTimeout(() => scrollToBottom('smooth'), 180);
+      });
+    },
+    [onSendMessage, scrollToBottom]
+  );
 
   // Preserve scroll position when prepending older messages
   useEffect(() => {
@@ -231,7 +327,7 @@ export const ChatArea = ({
 
       {/* 3. Input Area */}
       <ChatInput
-        onSendMessage={onSendMessage}
+        onSendMessage={handleSendMessage}
         partnerId={partnerId}
         conversationId={conversation?._id}
         sendTypingSocket={sendTypingSocket}

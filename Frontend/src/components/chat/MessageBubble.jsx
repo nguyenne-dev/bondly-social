@@ -18,6 +18,8 @@ export const MessageBubble = memo(({
 
   return (
     <div
+      id={`msg-${msg._id || msg.clientTempId || msg.tempId}`}
+      data-message-id={msg._id}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       style={{
