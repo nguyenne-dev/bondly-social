@@ -2,28 +2,17 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
-import SoundboardWidget from '../components/common/SoundboardWidget';
 import { useAuth } from '../context/AuthContext';
 import { formatTime } from '../utils/date';
 import { 
-  Sparkles, 
   Zap, 
   ShieldCheck, 
   MessageSquare, 
-  Smile, 
   Volume2, 
   Users, 
-  Flame, 
-  CheckCircle2, 
   ArrowRight, 
   Send, 
-  RotateCcw,
-  Layers,
-  Activity,
-  Heart,
-  CheckCheck,
-  PenTool,
-  Bookmark
+  RotateCcw
 } from 'lucide-react';
 
 export const HomePage = () => {
@@ -99,35 +88,11 @@ export const HomePage = () => {
       <section
         style={{
           position: 'relative',
-          padding: '70px 24px 50px',
+          padding: '80px 24px 70px',
           overflow: 'hidden',
         }}
       >
         <div style={{ maxWidth: '1160px', margin: '0 auto', textAlign: 'center', position: 'relative', zIndex: 1 }}>
-          {/* Sketch Pill Badge */}
-          <div
-            className="animate-fade-in"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '6px 18px',
-              borderRadius: 'var(--radius-wobbly-pill)',
-              backgroundColor: 'var(--sketch-yellow)',
-              border: '2px solid var(--border-color)',
-              boxShadow: '2px 2px 0px var(--shadow-color)',
-              color: 'var(--sketch-yellow-text)',
-              fontSize: '0.95rem',
-              fontWeight: 800,
-              fontFamily: 'var(--font-sketch)',
-              marginBottom: '24px',
-              transform: 'rotate(-1.5deg)',
-            }}
-          >
-            <PenTool size={16} strokeWidth={2.5} />
-            <span>Bondly Social • Sketch Edition v2.0</span>
-          </div>
-
           {/* Heading */}
           <h1
             style={{
@@ -166,7 +131,7 @@ export const HomePage = () => {
               alignItems: 'center',
               justifyContent: 'center',
               gap: '18px',
-              marginBottom: '48px',
+              marginBottom: '10px',
             }}
           >
             <Link
@@ -197,74 +162,6 @@ export const HomePage = () => {
               <Users size={20} strokeWidth={2.5} />
               <span>Khám Phá Kênh Bạn Bè</span>
             </Link>
-          </div>
-
-          {/* Metrics Bar: Tilted Paper Sticky Notes */}
-          <div
-            style={{
-              maxWidth: '960px',
-              margin: '0 auto',
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-              gap: '20px',
-              textAlign: 'center',
-            }}
-          >
-            <div
-              className="sketch-card"
-              style={{
-                padding: '18px 20px',
-                backgroundColor: 'var(--bg-surface)',
-                transform: 'rotate(-1.5deg)',
-                position: 'relative',
-              }}
-            >
-              <div className="sketch-tape"></div>
-              <div style={{ fontSize: '2.1rem', fontWeight: 900, color: 'var(--primary)', fontFamily: 'var(--font-heading)' }}>&lt; 15ms</div>
-              <div style={{ fontSize: '0.95rem', color: 'var(--text-muted)', fontFamily: 'var(--font-sketch)', fontWeight: 700, marginTop: '2px' }}>Độ Trễ WebSocket</div>
-            </div>
-
-            <div
-              className="sketch-card"
-              style={{
-                padding: '18px 20px',
-                backgroundColor: 'var(--bg-surface)',
-                transform: 'rotate(1.5deg)',
-                position: 'relative',
-              }}
-            >
-              <div className="sketch-tape"></div>
-              <div style={{ fontSize: '2.1rem', fontWeight: 900, color: 'var(--online)', fontFamily: 'var(--font-heading)' }}>100%</div>
-              <div style={{ fontSize: '0.95rem', color: 'var(--text-muted)', fontFamily: 'var(--font-sketch)', fontWeight: 700, marginTop: '2px' }}>Realtime Hai Chiều</div>
-            </div>
-
-            <div
-              className="sketch-card"
-              style={{
-                padding: '18px 20px',
-                backgroundColor: 'var(--bg-surface)',
-                transform: 'rotate(-1deg)',
-                position: 'relative',
-              }}
-            >
-              <div className="sketch-tape"></div>
-              <div style={{ fontSize: '2.1rem', fontWeight: 900, color: 'var(--sketch-blue)', fontFamily: 'var(--font-heading)' }}>99.98%</div>
-              <div style={{ fontSize: '0.95rem', color: 'var(--text-muted)', fontFamily: 'var(--font-sketch)', fontWeight: 700, marginTop: '2px' }}>Uptime Máy Chủ</div>
-            </div>
-
-            <div
-              className="sketch-card"
-              style={{
-                padding: '18px 20px',
-                backgroundColor: 'var(--bg-surface)',
-                transform: 'rotate(2deg)',
-                position: 'relative',
-              }}
-            >
-              <div className="sketch-tape"></div>
-              <div style={{ fontSize: '2.1rem', fontWeight: 900, color: 'var(--primary)', fontFamily: 'var(--font-heading)' }}>0ms</div>
-              <div style={{ fontSize: '0.95rem', color: 'var(--text-muted)', fontFamily: 'var(--font-sketch)', fontWeight: 700, marginTop: '2px' }}>Tải Lại Trang (SPA)</div>
-            </div>
           </div>
         </div>
       </section>
@@ -500,9 +397,6 @@ export const HomePage = () => {
               </button>
             </form>
           </div>
-
-          {/* Soundboard Widget */}
-          <SoundboardWidget />
         </div>
       </section>
 

@@ -260,7 +260,6 @@
 .sidebar-conversation-item:hover {
   background-color: var(--bg-hover);
   border: 2px dashed var(--border-color);
-  transform: translate(-1px, -1px);
 }
 
 .sidebar-conversation-item.active {
@@ -378,12 +377,12 @@
 }
 
 .chat-scroll-bottom-fab:hover {
-  transform: translate(-1px, -1px);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-md);
   background-color: var(--bg-hover);
 }
 
 .chat-scroll-bottom-fab:active {
-  transform: translate(2px, 2px);
+  transform: translateY(1px);
   box-shadow: var(--shadow-pressed);
 }

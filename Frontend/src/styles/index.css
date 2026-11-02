@@ -218,7 +218,6 @@ h1, h2, h3, h4, h5, h6 {
 
 .sketch-card:hover,
 .glass-card:hover {
-  transform: translate(-2px, -2px);
   box-shadow: var(--shadow-lg);
 }
 
@@ -316,12 +315,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn:hover {
-  transform: translate(-1px, -1px);
   box-shadow: var(--shadow-md);
 }
 
 .btn:active {
-  transform: translate(2px, 2px);
   box-shadow: var(--shadow-pressed);
 }
 
@@ -381,13 +378,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-icon:hover {
-  transform: translate(-1px, -1px);
   box-shadow: var(--shadow-md);
   background-color: var(--bg-hover);
 }
 
 .btn-icon:active {
-  transform: translate(2px, 2px);
   box-shadow: var(--shadow-pressed);
 }
 
