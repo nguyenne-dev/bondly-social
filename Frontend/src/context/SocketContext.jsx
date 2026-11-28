@@ -4,12 +4,12 @@ import { useAuth } from './AuthContext';
 
 const SocketContext = createContext(null);
 
-// Ưu tiên VITE_SOCKET_URL; nếu chưa khai báo thì suy ra từ VITE_API_URL
-// (trỏ cùng host với backend, tránh hardcode domain production khi demo local)
+// Ưu tiên VITE_SOCKET_URL; nếu chưa khai báo thì suy ra từ VITE_API_URL,
+// hoặc để undefined khi dev local để đi qua proxy /socket.io của Vite (cùng origin)
 const apiUrl = import.meta.env.VITE_API_URL || '';
 const SOCKET_URL =
   import.meta.env.VITE_SOCKET_URL ||
-  (apiUrl ? apiUrl.replace(/\/api\/?$/, '') : 'http://localhost:3002');
+  (apiUrl ? apiUrl.replace(/\/api\/?$/, '') : undefined);
 
 // Sound effect for new messages using Web Audio API (zero external assets needed)
 const playNotificationSound = () => {
@@ -144,6 +144,11 @@ export const SocketProvider = ({ children }) => {
   const sendMessageSocket = (payload, callback) => {
     if (socket && isConnected) {
       socket.emit('send_message', payload, callback);
+    } else {
+      callback?.({
+        success: false,
+        message: 'Mất kết nối máy chủ realtime, vui lòng thử lại!',
+      });
     }
   };
 
@@ -168,12 +173,16 @@ export const SocketProvider = ({ children }) => {
   const recallMessageSocket = (payload, callback) => {
     if (socket && isConnected) {
       socket.emit('recall_message', payload, callback);
+    } else {
+      callback?.({ success: false, message: 'Mất kết nối máy chủ realtime!' });
     }
   };
 
   const reactMessageSocket = (payload, callback) => {
     if (socket && isConnected) {
       socket.emit('react_message', payload, callback);
+    } else {
+      callback?.({ success: false, message: 'Mất kết nối máy chủ realtime!' });
     }
   };
 

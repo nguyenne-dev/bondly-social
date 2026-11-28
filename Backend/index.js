@@ -13,7 +13,7 @@ app.use(express.urlencoded({ limit: '10mb', extended: true }));
 
 const allowedOrigins = (process.env.URL_FE || '')
   .split(',')
-  .map((s) => s.trim())
+  .map((s) => s.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
 app.use(
@@ -21,7 +21,8 @@ app.use(
     origin: (origin, callback) => {
       // Cho phép requests không có origin (curl, mobile) hoặc thuộc whitelist,
       // từ chối mọi origin không được khai báo trong URL_FE
-      if (!origin || allowedOrigins.includes(origin)) {
+      const cleanOrigin = origin?.replace(/\/+$/, '');
+      if (!origin || allowedOrigins.includes(cleanOrigin)) {
         return callback(null, true);
       }
       return callback(new Error('Origin không được phép bởi CORS'));
