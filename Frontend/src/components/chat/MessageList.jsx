@@ -22,8 +22,10 @@ export const MessageList = ({
   messagesEndRef,
   scrollContainerRef,
   handleScroll,
+  onUserScrollIntent,
   isAtBottom = true,
   onScrollToBottom,
+  onMediaLoad,
   onImageClick,
   onReactMessage,
   onDeleteMessageForMe,
@@ -64,7 +66,7 @@ export const MessageList = ({
   // Tìm vị trí tin nhắn cũ nhất chưa đọc của đối phương
   const currentFirstUnread = messages.find((m) => {
     const senderId = getSenderId(m);
-    return senderId !== currentUserId && !m.isRead && !m.isRecalled;
+    return senderId !== currentUserId && !m.isRead && !m.isRecalled && !m.deletedAll;
   });
 
   if (!initialUnreadIdRef.current && currentFirstUnread) {
@@ -170,11 +172,12 @@ export const MessageList = ({
 
     renderItems.push(
       <MessageBubble
-        key={msg._id || `${index}-${senderId}`}
+        key={msg.clientKey || msg._id || msg.tempId || `${index}-${senderId}`}
         msg={msg}
         isMe={msgIsMe}
         grouped={Boolean(group)}
         onImageClick={onImageClick}
+        onMediaLoad={onMediaLoad}
         onReactMessage={(emoji) =>
           onReactMessage &&
           onReactMessage({
@@ -230,6 +233,16 @@ export const MessageList = ({
         className="message-list-container"
         ref={scrollContainerRef}
         onScroll={handleScroll}
+        onWheel={onUserScrollIntent}
+        onTouchStart={onUserScrollIntent}
+        onMouseDown={(e) => {
+          const el = scrollContainerRef.current;
+          if (!el || !onUserScrollIntent) return;
+          const rect = el.getBoundingClientRect();
+          if (e.clientX >= rect.right - 22) {
+            onUserScrollIntent();
+          }
+        }}
       >
         {loadingMessages ? (
           <LoadingSpinner message="Đang tải lịch sử trò chuyện..." />
@@ -269,13 +282,13 @@ export const MessageList = ({
                 padding: '8px 16px',
                 borderRadius: 'var(--radius-full)',
                 backgroundColor: 'var(--bg-surface)',
-                border: '1px solid var(--border)',
-                fontSize: '0.85rem',
-                color: 'var(--primary)',
+                border: '1px solid var(--border-color)',
+                fontSize: '0.86rem',
+                color: 'var(--text-muted)',
                 fontWeight: 600,
               }}
             >
-              <span>👋 Hãy gửi tin nhắn đầu tiên để bắt đầu trò chuyện!</span>
+              <span>Hãy gửi tin nhắn đầu tiên để bắt đầu trò chuyện</span>
             </div>
           </div>
         ) : (

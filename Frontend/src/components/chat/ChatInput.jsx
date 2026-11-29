@@ -67,6 +67,7 @@ export const ChatInput = ({
   // Image upload handler directly to Cloudinary
   const handleImageSelect = async (e) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (file) {
       try {
         setUploadingImage(true);
@@ -186,7 +187,7 @@ export const ChatInput = ({
           ref={textareaRef}
           rows={1}
           className="form-input"
-          placeholder="Viết tin nhắn vào sổ tay... (Shift + Enter để xuống dòng)"
+          placeholder="Nhập tin nhắn... (Shift + Enter để xuống dòng)"
           value={inputText}
           onChange={(e) => {
             handleInputChange(e);
@@ -215,7 +216,7 @@ export const ChatInput = ({
         <button
           type="submit"
           className="btn btn-primary"
-          style={{ height: '44px', padding: '0 20px', fontSize: '1.05rem' }}
+          style={{ height: '42px', padding: '0 18px', fontSize: '0.94rem' }}
           disabled={(!inputText.trim() && !selectedImage) || uploadingImage}
           aria-label="Gửi tin nhắn"
         >

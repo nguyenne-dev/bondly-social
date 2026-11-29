@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { chatApi } from '../api/chat.api';
 import { useToast } from '../components/common/Toast';
 import { extractPartner } from '../utils/partner';
@@ -14,11 +14,13 @@ export const useChat = ({
 }) => {
   const { addToast } = useToast();
   const [messages, setMessages] = useState([]);
+  const [messagesConvId, setMessagesConvId] = useState(null);
   const [loadingMessages, setLoadingMessages] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [nextCursor, setNextCursor] = useState(null);
   const [hasMore, setHasMore] = useState(false);
   const [typingPartnerId, setTypingPartnerId] = useState(null);
+  const skipNextFetchConvIdRef = useRef(null);
 
   const MESSAGE_LIMIT = 100;
 
@@ -34,6 +36,7 @@ export const useChat = ({
     if (!convId) return;
     try {
       setLoadingMessages(true);
+      setMessagesConvId(null);
       setNextCursor(null);
       const res = await chatApi.getMessages(convId, MESSAGE_LIMIT, null);
       const rawList = res?.data?.messages || [];
@@ -42,6 +45,7 @@ export const useChat = ({
         status: m.status || (m.isRead ? 'read' : 'sent'),
       }));
       setMessages(msgList);
+      setMessagesConvId(convId);
       setHasMore(Boolean(res?.data?.hasMore));
       setNextCursor(res?.data?.nextCursor || null);
     } catch (err) {
@@ -76,19 +80,31 @@ export const useChat = ({
 
   // When active conversation changes, fetch its messages
   useEffect(() => {
-    if (activeConversation?._id) {
+    const convId = activeConversation?._id;
+    const isDraft =
+      activeConversation?.isDraft ||
+      (typeof convId === 'string' && convId.startsWith('draft_'));
+
+    if (convId && skipNextFetchConvIdRef.current === convId) {
+      skipNextFetchConvIdRef.current = null;
+      return;
+    }
+
+    if (convId && !isDraft) {
       setMessages([]);
+      setMessagesConvId(null);
       setLoadingMessages(true);
       setHasMore(false);
       setNextCursor(null);
-      fetchMessages(activeConversation._id);
+      fetchMessages(convId);
     } else {
       setMessages([]);
+      setMessagesConvId(convId || null);
       setLoadingMessages(false);
       setHasMore(false);
       setNextCursor(null);
     }
-  }, [activeConversation?._id, fetchMessages]);
+  }, [activeConversation?._id, activeConversation?.isDraft, fetchMessages]);
 
   // Send Message handler with 4 distribution states: sending -> sent -> read / failed
   const handleSendMessage = useCallback(({ receiverId, text, media, tempIdToRetry = null }) => {
@@ -103,6 +119,7 @@ export const useChat = ({
       const optimisticMsg = {
         _id: tempId,
         tempId,
+        clientKey: tempId,
         conversationId: convIdToSend,
         senderId: currentUserId,
         sender: user,
@@ -153,6 +170,7 @@ export const useChat = ({
         if (res?.success && res.data?.message) {
           const serverMsg = {
             ...res.data.message,
+            clientKey: tempId,
             status: res.data.message.isRead ? 'read' : 'sent',
           };
 
@@ -163,6 +181,8 @@ export const useChat = ({
 
           // Nâng cấp từ draft conversation lên real conversation sau khi gửi tin nhắn đầu tiên
           if (isDraft && res.data.conversationId) {
+            skipNextFetchConvIdRef.current = res.data.conversationId;
+            setMessagesConvId(res.data.conversationId);
             setActiveConversation((prev) => ({
               ...prev,
               _id: res.data.conversationId,
@@ -187,8 +207,13 @@ export const useChat = ({
 
   // Retry send message handler
   const handleRetryMessage = useCallback((failedMsg) => {
+    if (!failedMsg) return;
     const partner = extractPartner(activeConversation, user);
-    const receiverId = failedMsg.receiverId || partner?._id || partner?.id;
+    const rawReceiverId =
+      typeof failedMsg === 'object'
+        ? failedMsg.receiverId?._id || failedMsg.receiverId?.id || failedMsg.receiverId
+        : null;
+    const receiverId = rawReceiverId || partner?._id || partner?.id;
 
     handleSendMessage({
       receiverId,
@@ -224,10 +249,18 @@ export const useChat = ({
     }
   }, [addToast]);
 
+  const activeConvId = activeConversation?._id;
+  const activeIsDraft =
+    activeConversation?.isDraft ||
+    (typeof activeConvId === 'string' && activeConvId.startsWith('draft_'));
+  const effectiveLoadingMessages = Boolean(
+    activeConvId && !activeIsDraft && (loadingMessages || messagesConvId !== activeConvId)
+  );
+
   return {
     messages,
     setMessages,
-    loadingMessages,
+    loadingMessages: effectiveLoadingMessages,
     loadingMore,
     hasMore,
     typingPartnerId,
