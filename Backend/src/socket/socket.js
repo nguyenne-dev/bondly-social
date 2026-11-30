@@ -60,10 +60,21 @@ const broadcastOnlineToFriends = async (userId) => {
 
 let io = null;
 
+const allowedOrigins = (process.env.URL_FE || '')
+  .split(',')
+  .map((s) => s.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 const initSocket = (server) => {
   io = new Server(server, {
     cors: {
-      origin: process.env.URL_FE,
+      origin: (origin, callback) => {
+        const cleanOrigin = origin?.replace(/\/+$/, '');
+        if (!origin || allowedOrigins.includes(cleanOrigin)) {
+          return callback(null, true);
+        }
+        return callback(new Error('Origin không được phép bởi CORS'));
+      },
       credentials: true,
       methods: ['GET', 'POST'],
     },
@@ -203,18 +214,9 @@ const initSocket = (server) => {
     // ==========================================
     socket.on('mark_as_read', async ({ conversationId }) => {
       try {
+        if (!conversationId) return;
         const result = await chatService.markMessagesAsRead(conversationId, userId);
-
-        // Báo cho các participant còn lại biết tin nhắn đã được xem
-        (result.participantIds || []).forEach((participantId) => {
-          getReceiverSocketIds(participantId).forEach((sockId) => {
-            io.to(sockId).emit('messages_read_receipt', {
-              conversationId,
-              readerId: userId,
-              readAt: result.readAt,
-            });
-          });
-        });
+        emitReadReceiptToParticipants(conversationId, userId, result, socket.id);
       } catch (err) {
         console.error('Socket mark_as_read error:', err);
       }
@@ -332,9 +334,31 @@ const getIO = () => {
   return io;
 };
 
+// Phát sự kiện đã đọc tới đối phương và đồng bộ các tab khác của người đọc
+const emitReadReceiptToParticipants = (conversationId, readerId, result, sourceSocketId = null) => {
+  if (!io || !conversationId || !readerId || !result) return;
+
+  (result.participantIds || []).forEach((participantId) => {
+    getReceiverSocketIds(participantId).forEach((sockId) => {
+      io.to(sockId).emit('messages_read_receipt', {
+        conversationId,
+        readerId,
+        readAt: result.readAt,
+      });
+    });
+  });
+
+  getReceiverSocketIds(readerId).forEach((sockId) => {
+    if (sockId !== sourceSocketId) {
+      io.to(sockId).emit('conversation_updated', { conversationId });
+    }
+  });
+};
+
 module.exports = {
   initSocket,
   getIO,
   getReceiverSocketIds,
   getOnlineUserIds,
+  emitReadReceiptToParticipants,
 };

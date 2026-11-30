@@ -1,5 +1,6 @@
 const chatService = require('../services/chat.service');
 const { responseOK, responseNG } = require('../utils/respone.util');
+const { emitReadReceiptToParticipants } = require('../socket/socket');
 
 const User = require('../models/users.model');
 
@@ -112,6 +113,7 @@ exports.markAsRead = async (req, res) => {
     }
 
     const result = await chatService.markMessagesAsRead(conversationId, userId);
+    emitReadReceiptToParticipants(conversationId, userId, result);
     return responseOK(res, 'Đã cập nhật trạng thái đã đọc', result);
   } catch (err) {
     console.error('Lỗi khi cập nhật trạng thái đã đọc:', err);

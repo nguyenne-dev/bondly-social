@@ -139,22 +139,28 @@ export const ChatPage = () => {
   // Socket Event Listeners Registry
   useEffect(() => {
     // 1. Nhận tin nhắn mới realtime
-    setOnReceiveMessage(({ message, conversationId }) => {
-      if (activeConversation?._id === conversationId) {
+    setOnReceiveMessage(async ({ message, conversationId }) => {
+      const convIdStr = conversationId?.toString();
+      const activeIdStr = activeConversation?._id?.toString();
+
+      if (activeIdStr && convIdStr === activeIdStr) {
         setMessages((prev) => {
           if (prev.some((m) => m._id === message._id)) return prev;
           return [...prev, message];
         });
-        markAsReadSocket(conversationId);
-        chatApi.markAsRead(conversationId).catch(() => {});
         handleMarkConversationAsRead(conversationId);
+        markAsReadSocket(conversationId);
+        await chatApi.markAsRead(conversationId).catch(() => {});
       }
       fetchConversations();
     });
 
     // 2. Cập nhật sidebar conversation
-    setOnConversationUpdated(() => {
-      fetchConversations();
+    setOnConversationUpdated(async () => {
+      await fetchConversations();
+      if (activeConversation?._id) {
+        handleMarkConversationAsRead(activeConversation._id);
+      }
     });
 
     // 3. Typing indicator
@@ -172,9 +178,16 @@ export const ChatPage = () => {
 
     // 4. Read receipt
     setOnReadReceipt(({ conversationId }) => {
-      if (activeConversation?._id === conversationId) {
+      if (
+        activeConversation?._id &&
+        conversationId?.toString() === activeConversation._id.toString()
+      ) {
         setMessages((prev) =>
-          prev.map((m) => ({ ...m, isRead: true, status: 'read' }))
+          prev.map((m) =>
+            m.status === 'sending' || m.status === 'failed'
+              ? m
+              : { ...m, isRead: true, status: 'read' }
+          )
         );
       }
       fetchConversations();
@@ -183,7 +196,11 @@ export const ChatPage = () => {
     // 5. Message recalled
     setOnMessageRecalled(({ messageId, recalledMessage }) => {
       setMessages((prev) =>
-        prev.map((m) => (m._id === messageId ? recalledMessage : m))
+        prev.map((m) =>
+          m._id === messageId
+            ? { ...m, ...recalledMessage, status: m.status }
+            : m
+        )
       );
       fetchConversations();
     });
@@ -191,7 +208,9 @@ export const ChatPage = () => {
     // 6. Reaction updated
     setOnReactionUpdated(({ messageId, message }) => {
       setMessages((prev) =>
-        prev.map((m) => (m._id === messageId ? message : m))
+        prev.map((m) =>
+          m._id === messageId ? { ...m, ...message, status: m.status } : m
+        )
       );
     });
 
@@ -264,8 +283,8 @@ export const ChatPage = () => {
     <div
       style={{
         display: 'flex',
-        height: '100vh',
-        width: '100vw',
+        height: '100dvh',
+        width: '100%',
         overflow: 'hidden',
         backgroundColor: 'var(--bg-app)',
       }}

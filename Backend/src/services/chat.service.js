@@ -7,7 +7,7 @@ class ChatService {
   // Kiểm tra user có phải thành viên của cuộc trò chuyện hay không
   // (ngăn chặn IDOR: truy cập trực tiếp bằng conversationId/messageId của người khác)
   async assertParticipant(userId, conversationId) {
-    const conversation = await Conversation.findById(conversationId).select('participants');
+    const conversation = await Conversation.findById(conversationId).select('participants unreadCounts');
     if (!conversation) {
       throw new Error('Cuộc trò chuyện không tồn tại');
     }
@@ -177,11 +177,11 @@ class ChatService {
       }
     );
 
-    // Reset unread count cho user trong conversation
-    if (conversation && conversation.unreadCounts) {
-      conversation.unreadCounts.set(userId.toString(), 0);
-      await conversation.save();
-    }
+    // Reset unread count cho user trong conversation (atomic update để tránh miss field/race condition)
+    await Conversation.updateOne(
+      { _id: conversationId },
+      { $set: { [`unreadCounts.${userId.toString()}`]: 0 } }
+    );
 
     return {
       readCount: updateResult.modifiedCount,
