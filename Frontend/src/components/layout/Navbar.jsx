@@ -92,9 +92,9 @@ export const Navbar = () => {
   }, [searchQuery]);
 
   const navLinks = [
-    { name: 'Trang Chủ', path: '/', icon: Home },
-    { name: 'Khám Phá', path: '/explore', icon: Compass },
-    { name: 'Kiến Trúc & Tính Năng', path: '/features', icon: Cpu },
+    { name: 'Trang chủ', path: '/', icon: Home },
+    { name: 'Khám phá', path: '/explore', icon: Compass },
+    { name: 'Tính năng', path: '/features', icon: Cpu },
   ];
 
   const handleStartChatWithPartner = (partnerId) => {
@@ -121,27 +121,14 @@ export const Navbar = () => {
                 <Link2 size={22} color="#fff" strokeWidth={2.5} />
               </div>
               <div className="navbar-brand-text">
-                <span style={{ fontSize: '1.35rem', fontWeight: 800, letterSpacing: '-0.5px', lineHeight: 1.1, display: 'block', fontFamily: 'var(--font-heading)' }}>
-                  Bond<span className="gradient-text">ly</span>
-                </span>
-                <span
-                  style={{
-                    display: 'block',
-                    fontSize: '0.68rem',
-                    fontWeight: 700,
-                    color: 'var(--primary)',
-                    letterSpacing: '1.2px',
-                    textTransform: 'uppercase',
-                    fontFamily: 'var(--font-sketch)',
-                  }}
-                >
-                  Social Network
+                <span style={{ fontSize: '1.2rem', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.1, display: 'block', fontFamily: 'var(--font-heading)' }}>
+                  Bondly
                 </span>
               </div>
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="navbar-nav-links" style={{ gap: '10px' }}>
+            <nav className="navbar-nav-links">
               {navLinks.map((link) => {
                 const Icon = link.icon;
                 const isActive = location.pathname === link.path;
@@ -220,7 +207,7 @@ export const Navbar = () => {
                       right: 0,
                       backgroundColor: 'var(--bg-surface)',
                       borderRadius: 'var(--radius-md)',
-                      border: '1px solid var(--border)',
+                      border: 'var(--border)',
                       boxShadow: 'var(--shadow-lg)',
                       maxHeight: '320px',
                       overflowY: 'auto',
@@ -415,7 +402,7 @@ export const Navbar = () => {
                       marginTop: '8px',
                       backgroundColor: 'var(--bg-surface)',
                       borderRadius: 'var(--radius-md)',
-                      border: '1px solid var(--border)',
+                      border: 'var(--border)',
                       padding: '8px',
                       maxHeight: '220px',
                       overflowY: 'auto',
@@ -530,7 +517,7 @@ export const Navbar = () => {
                       fontWeight: 600,
                       color: 'var(--text-main)',
                       backgroundColor: 'var(--bg-surface)',
-                      border: '1px solid var(--border)',
+                      border: 'var(--border)',
                     }}
                   >
                     <Avatar user={user} size={36} borderRadius="10px" />

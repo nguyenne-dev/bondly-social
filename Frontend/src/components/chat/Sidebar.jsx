@@ -54,7 +54,10 @@ export const Sidebar = ({
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '10px',
+            gap: '9px',
+            flex: 1,
+            minWidth: 0,
+            overflow: 'hidden',
             textDecoration: 'none',
             color: 'inherit',
           }}
@@ -62,20 +65,18 @@ export const Sidebar = ({
         >
           <Avatar
             user={user}
-            size={40}
+            size={38}
             isOnline={true}
           />
-          <div>
-            <h2 style={{ fontSize: '1.2rem', fontWeight: 800, fontFamily: 'var(--font-heading)', margin: 0, lineHeight: 1.1 }}>
+          <div style={{ minWidth: 0, flex: 1 }}>
+            <h2 style={{ fontSize: '1.15rem', fontWeight: 700, fontFamily: 'var(--font-body)', margin: 0, lineHeight: 1.15 }}>
               Bond<span className="gradient-text">ly</span>
             </h2>
             <span
               style={{
-                fontSize: '0.85rem',
+                fontSize: '0.8rem',
                 color: 'var(--text-muted)',
-                fontFamily: 'var(--font-sketch)',
-                fontWeight: 700,
-                maxWidth: '96px',
+                fontWeight: 500,
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
                 whiteSpace: 'nowrap',
@@ -88,35 +89,35 @@ export const Sidebar = ({
         </Link>
 
         {/* Action Controls */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '5px', flexShrink: 0 }}>
           <button
             onClick={toggleTheme}
             className="btn-icon"
-            style={{ width: '34px', height: '34px' }}
+            style={{ width: '32px', height: '32px' }}
             title="Đổi giao diện Sáng / Tối"
             aria-label="Chuyển đổi giao diện sáng tối"
           >
-            {isDark ? <Sun size={16} strokeWidth={2.2} /> : <Moon size={16} strokeWidth={2.2} />}
+            {isDark ? <Sun size={15} strokeWidth={2.1} /> : <Moon size={15} strokeWidth={2.1} />}
           </button>
 
           <button
             onClick={onOpenRequestsModal}
             className="btn-icon"
-            style={{ width: '34px', height: '34px', position: 'relative' }}
+            style={{ width: '32px', height: '32px', position: 'relative' }}
             title="Lời mời kết bạn"
             aria-label="Xem lời mời kết bạn"
           >
-            <Users size={16} strokeWidth={2.2} />
+            <Users size={15} strokeWidth={2.1} />
             {pendingRequestsCount > 0 && (
               <span
                 className="badge-unread"
                 style={{
                   position: 'absolute',
-                  top: '-4px',
-                  right: '-4px',
-                  width: '20px',
-                  height: '20px',
-                  fontSize: '0.75rem',
+                  top: '-5px',
+                  right: '-5px',
+                  minWidth: '18px',
+                  height: '18px',
+                  fontSize: '0.7rem',
                 }}
               >
                 {pendingRequestsCount}
@@ -127,31 +128,31 @@ export const Sidebar = ({
           <button
             onClick={onOpenSearchModal}
             className="btn-icon"
-            style={{ width: '34px', height: '34px' }}
+            style={{ width: '32px', height: '32px' }}
             title="Tìm kiếm bạn bè mới"
             aria-label="Tìm kiếm người dùng mới"
           >
-            <UserPlus size={16} strokeWidth={2.2} />
+            <UserPlus size={15} strokeWidth={2.1} />
           </button>
 
           <Link
             to="/settings"
             className="btn-icon"
-            style={{ width: '34px', height: '34px', textDecoration: 'none' }}
+            style={{ width: '32px', height: '32px', textDecoration: 'none' }}
             title="Cài đặt & Cập nhật ảnh đại diện"
             aria-label="Cài đặt tài khoản"
           >
-            <Settings size={16} strokeWidth={2.2} />
+            <Settings size={15} strokeWidth={2.1} />
           </Link>
 
           <button
             onClick={logout}
             className="btn-icon"
-            style={{ width: '34px', height: '34px', color: 'var(--danger)' }}
+            style={{ width: '32px', height: '32px', color: 'var(--danger)' }}
             title="Đăng xuất"
             aria-label="Đăng xuất tài khoản"
           >
-            <LogOut size={16} strokeWidth={2.2} />
+            <LogOut size={15} strokeWidth={2.1} />
           </button>
         </div>
       </div>
@@ -178,7 +179,7 @@ export const Sidebar = ({
             type="text"
             className="form-input"
             style={{ paddingLeft: '36px', height: '40px', fontSize: '0.95rem' }}
-            placeholder="Tìm kiếm danh bạ sổ tay..."
+            placeholder="Tìm kiếm cuộc trò chuyện..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -221,7 +222,7 @@ export const Sidebar = ({
             const isRecalled = lastMsg?.isRecalled;
             const lastMsgText = isRecalled
               ? 'Tin nhắn đã thu hồi'
-              : lastMsg?.text || (lastMsg?.media?.url ? '📷 [Hình ảnh]' : 'Bắt đầu cuộc trò chuyện');
+              : lastMsg?.text || (lastMsg?.media?.url ? 'Đã gửi một hình ảnh' : 'Bắt đầu cuộc trò chuyện');
 
             const isMyMessage =
               lastMsg?.senderId?._id === (user?._id || user?.id) ||

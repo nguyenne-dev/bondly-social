@@ -8,6 +8,7 @@ export const MessageBubble = memo(({
   isMe,
   grouped = false,
   onImageClick,
+  onMediaLoad,
   onReactMessage,
   onDeleteForMe,
   onRecallMessage,
@@ -37,17 +38,17 @@ export const MessageBubble = memo(({
           width: 'fit-content',
         }}
       >
-        {/* Message Bubble: Hand-drawn Paper Note */}
+        {/* Message Bubble */}
         <div
           style={{
-            padding: msg.media?.url ? '10px' : '12px 18px',
+            padding: msg.media?.url ? '8px' : '10px 14px',
             borderRadius: isMe
               ? grouped
-                ? '16px 4px 4px 16px'
-                : '18px 18px 4px 18px'
+                ? '14px 4px 4px 14px'
+                : '16px 16px 4px 16px'
               : grouped
-              ? '4px 16px 16px 4px'
-              : '18px 18px 18px 4px',
+              ? '4px 14px 14px 4px'
+              : '16px 16px 16px 4px',
             backgroundColor: isRecalled
               ? 'var(--bg-subtle)'
               : isMe
@@ -59,28 +60,22 @@ export const MessageBubble = memo(({
               ? 'var(--msg-sent-color)'
               : 'var(--msg-received-color)',
             border: isRecalled
-              ? '2px dashed var(--border-color)'
+              ? '1px dashed var(--border-color)'
               : isMe
               ? 'var(--msg-sent-border)'
               : 'var(--msg-received-border)',
-            boxShadow: 'var(--shadow-sm)',
-            fontSize: '1rem',
-            fontFamily: 'var(--font-sketch)',
-            fontWeight: 600,
-            lineHeight: 1.45,
+            boxShadow: isRecalled ? 'none' : 'var(--shadow-sm)',
+            fontSize: '0.94rem',
+            fontFamily: 'var(--font-body)',
+            fontWeight: 400,
+            lineHeight: 1.48,
             wordBreak: 'break-word',
             position: 'relative',
-            transform: isRecalled
-              ? 'none'
-              : isMe
-              ? 'rotate(-0.6deg)'
-              : 'rotate(0.6deg)',
-            transition: 'transform 0.1s ease',
           }}
         >
           {isRecalled ? (
-            <span style={{ fontStyle: 'italic', opacity: 0.85, fontWeight: 500 }}>
-              ✏️ Tin nhắn đã được thu hồi
+            <span style={{ fontStyle: 'italic', opacity: 0.85, fontSize: '0.88rem' }}>
+              Tin nhắn đã được thu hồi
             </span>
           ) : (
             <>
@@ -88,19 +83,19 @@ export const MessageBubble = memo(({
                 <img
                   src={msg.media.url}
                   alt="Attachment"
+                  onLoad={onMediaLoad}
                   onClick={() => onImageClick && onImageClick(msg.media.url)}
                   style={{
                     maxWidth: '100%',
                     maxHeight: '320px',
-                    borderRadius: 'var(--radius-wobbly-sm)',
-                    border: '2px solid var(--border-color)',
+                    borderRadius: '10px',
                     display: 'block',
-                    marginBottom: msg.text ? '10px' : '0',
+                    marginBottom: msg.text ? '8px' : '0',
                     objectFit: 'cover',
                     cursor: 'pointer',
-                    transition: 'opacity 0.2s ease',
+                    transition: 'opacity 0.15s ease',
                   }}
-                  title="Bấm để xem ảnh phóng to toàn màn hình"
+                  title="Xem ảnh phóng to"
                 />
               )}
               {msg.text && <p style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{msg.text}</p>}
@@ -116,21 +111,21 @@ export const MessageBubble = memo(({
                 right: isMe ? '8px' : 'auto',
                 left: isMe ? 'auto' : '8px',
                 backgroundColor: 'var(--bg-surface)',
-                borderRadius: 'var(--radius-wobbly-pill)',
-                padding: '2px 8px',
+                borderRadius: '9999px',
+                padding: '2px 7px',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '3px',
-                border: '1.5px solid var(--border-color)',
-                boxShadow: '1.5px 1.5px 0px var(--shadow-color)',
-                fontSize: '0.85rem',
+                border: '1px solid var(--border-color)',
+                boxShadow: 'var(--shadow-sm)',
+                fontSize: '0.8rem',
               }}
             >
               {Array.from(new Set(msg.reactions.map((r) => r.emoji))).map((emoji, idx) => (
                 <span key={idx}>{emoji}</span>
               ))}
               {msg.reactions.length > 1 && (
-                <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-main)', fontFamily: 'var(--font-sketch)' }}>
+                <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-main)' }}>
                   {msg.reactions.length}
                 </span>
               )}
@@ -165,11 +160,11 @@ export const MessageBubble = memo(({
           display: 'flex',
           alignItems: 'center',
           gap: '4px',
-          fontSize: '0.75rem',
+          fontSize: '0.72rem',
           color: 'var(--text-subtle)',
-          marginTop: '4px',
-          fontFamily: 'var(--font-sketch)',
-          fontWeight: 700,
+          marginTop: msg.reactions?.length > 0 && !isRecalled ? '12px' : '4px',
+          fontVariantNumeric: 'tabular-nums',
+          fontWeight: 500,
           opacity: grouped && !isHovered ? 0 : 1,
           height: grouped && !isHovered ? 0 : 'auto',
           overflow: 'hidden',
@@ -181,7 +176,7 @@ export const MessageBubble = memo(({
           <MessageStatus
             status={msg.status}
             isRead={msg.isRead}
-            onRetry={() => onRetryMessage && onRetryMessage(msg._id || msg.clientTempId)}
+            onRetry={() => onRetryMessage && onRetryMessage(msg)}
           />
         )}
       </div>

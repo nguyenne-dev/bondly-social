@@ -35,53 +35,45 @@ export const LoginPage = () => {
   return (
     <div
       style={{
-        minHeight: '100vh',
+        minHeight: '100dvh',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '30px 20px',
+        padding: '32px 20px',
         backgroundColor: 'var(--bg-app)',
-        backgroundImage: 'radial-gradient(rgba(0, 0, 0, 0.1) 1.5px, transparent 1.5px)',
-        backgroundSize: '24px 24px',
       }}
     >
       <div
-        className="sketch-card animate-bubble-pop"
+        className="sketch-card"
         style={{
           width: '100%',
-          maxWidth: '440px',
-          padding: '40px 32px 36px',
+          maxWidth: '420px',
+          padding: '36px 32px',
           backgroundColor: 'var(--bg-surface)',
-          border: '2.5px solid var(--border-color)',
-          boxShadow: 'var(--shadow-xl)',
-          position: 'relative',
+          boxShadow: 'var(--shadow-lg)',
         }}
       >
-        <div className="sketch-tape"></div>
-
         {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '30px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '28px' }}>
           <div
             style={{
-              width: '54px',
-              height: '54px',
-              borderRadius: 'var(--radius-wobbly-sm)',
+              width: '48px',
+              height: '48px',
+              borderRadius: 'var(--radius-md)',
               background: 'var(--primary)',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
               marginBottom: '14px',
-              border: '2px solid var(--border-color)',
-              boxShadow: '3px 3px 0 var(--shadow-color)',
             }}
           >
-            <Link2 size={28} color="#fff" strokeWidth={2.5} />
+            <Link2 size={24} color="#fff" strokeWidth={2.4} />
           </div>
-          <h1 style={{ fontSize: '2rem', fontWeight: 900, fontFamily: 'var(--font-heading)', margin: '0 0 6px' }}>
-            Đăng Nhập <span className="sketch-highlight">Bondly</span>
+          <h1 style={{ fontSize: '1.65rem', fontWeight: 800, margin: '0 0 6px' }}>
+            Đăng nhập vào Bondly
           </h1>
-          <p style={{ color: 'var(--text-muted)', fontSize: '1rem', fontFamily: 'var(--font-sketch)', margin: 0 }}>
-            Kết nối và trò chuyện thời gian thực trong sổ tay vẽ tay
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', margin: 0 }}>
+            Tiếp tục các cuộc trò chuyện với bạn bè của bạn
           </p>
         </div>
 

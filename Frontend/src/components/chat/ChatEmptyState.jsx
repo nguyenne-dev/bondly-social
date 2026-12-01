@@ -1,17 +1,17 @@
 import React from 'react';
-import { PenTool } from 'lucide-react';
+import { MessageSquare } from 'lucide-react';
 
 export const ChatEmptyState = () => {
   return (
     <div className="chat-empty-state-wrapper">
       <div className="chat-empty-state-icon-box">
-        <PenTool size={36} strokeWidth={2.5} />
+        <MessageSquare size={28} strokeWidth={2} />
       </div>
-      <h3 style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--text-main)', marginBottom: '8px', fontFamily: 'var(--font-heading)' }}>
-        Chào mừng đến với <span className="sketch-highlight">Bondly Sketchbook</span>
+      <h3 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '8px' }}>
+        Chọn một cuộc trò chuyện
       </h3>
-      <p style={{ maxWidth: '440px', fontSize: '1.05rem', lineHeight: 1.6, fontFamily: 'var(--font-sketch)', color: 'var(--text-muted)' }}>
-        Chọn một trang sổ từ danh bạ bên trái hoặc tìm kiếm bạn bè mới để bắt đầu cuộc trò chuyện vẽ tay tức thì.
+      <p style={{ maxWidth: '380px', fontSize: '0.94rem', lineHeight: 1.6, color: 'var(--text-muted)' }}>
+        Chọn bạn bè từ danh sách bên trái hoặc tìm kiếm người dùng mới để bắt đầu nhắn tin.
       </p>
     </div>
   );
