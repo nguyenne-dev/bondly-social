@@ -29,36 +29,34 @@
 
 /* Sketch Badges & Pills */
 .badge-count {
-  min-width: 22px;
-  height: 22px;
+  min-width: 20px;
+  height: 20px;
   padding: 0 6px;
-  border-radius: 50%;
+  border-radius: 9999px;
   background: var(--primary);
   color: #fff;
-  font-family: var(--font-sketch);
-  font-size: 0.8rem;
-  font-weight: 800;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid var(--border-color);
-  box-shadow: 1px 1px 0px var(--shadow-color);
 }
 
 .badge-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: var(--radius-wobbly-pill);
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
   background-color: var(--bg-surface);
-  border: 2px solid var(--border-color);
-  box-shadow: 2px 2px 0px var(--shadow-color);
-  font-family: var(--font-sketch);
-  font-size: 0.95rem;
-  color: var(--text-main);
-  font-weight: 700;
-  transition: transform 0.1s ease;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  transition: transform var(--transition-fast);
 }
 
 .badge-pill:hover {
@@ -93,12 +91,11 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-  height: 72px;
-  min-height: 72px;
-  max-height: 72px;
+  height: 64px;
+  min-height: 64px;
+  max-height: 64px;
   background-color: var(--bg-surface);
-  border-bottom: 2.5px solid var(--border-color);
-  box-shadow: 0 4px 0px 0px var(--shadow-color);
+  border-bottom: 1px solid var(--border-color);
   box-sizing: border-box;
   transition: background-color 0.2s, border-color 0.2s;
 }
@@ -137,15 +134,13 @@
 }
 
 .navbar-logo-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-wobbly-sm);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
   background: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--border-color);
-  box-shadow: 3px 3px 0px 0px var(--shadow-color);
   color: #ffffff;
   flex-shrink: 0;
 }
@@ -153,51 +148,47 @@
 .navbar-nav-links {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 }
 
 .navbar-nav-link {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: var(--radius-wobbly-sm);
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
   text-decoration: none;
-  font-family: var(--font-sketch);
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
   color: var(--text-muted);
   background: transparent;
-  border: 2px solid transparent;
-  transition: all 0.15s ease;
+  border: 1px solid transparent;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
   white-space: nowrap;
 }
 
 .navbar-nav-link:hover {
   color: var(--text-main);
-  background-color: var(--bg-hover);
-  border: 2px dashed var(--border-color);
-  transform: translateY(-1px);
+  background-color: var(--bg-subtle);
 }
 
 .navbar-nav-link.active {
-  color: var(--sketch-yellow-text);
-  background-color: var(--sketch-yellow);
-  border: 2px solid var(--border-color);
-  box-shadow: 2px 2px 0px var(--shadow-color);
-  transform: rotate(-1deg);
+  color: var(--text-main);
+  background-color: var(--bg-subtle);
+  border-color: var(--border-color);
 }
 
 .navbar-right-area {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
 .navbar-search-wrapper {
   position: relative;
-  width: 210px;
+  width: 220px;
   flex-shrink: 0;
 }
 
@@ -205,72 +196,63 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background-color: var(--bg-surface);
-  border-radius: var(--radius-wobbly-sm);
-  border: 2px solid var(--border-color);
-  box-shadow: 2px 2px 0px var(--shadow-color);
-  padding: 0 12px;
-  height: 42px;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  background-color: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  padding: 0 11px;
+  height: 38px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
   box-sizing: border-box;
 }
 
 .navbar-search-input-box:focus-within {
+  background-color: var(--bg-surface);
   border-color: var(--primary);
-  box-shadow: 0 0 0 2px var(--primary-light), 2px 2px 0px var(--shadow-color);
+  box-shadow: 0 0 0 3px var(--primary-light);
 }
 
 .navbar-mobile-toggle {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radius-wobbly-sm);
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
   background-color: var(--bg-surface);
-  border: 2px solid var(--border-color);
-  box-shadow: 2px 2px 0px var(--shadow-color);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
   color: var(--text-main);
   cursor: pointer;
-  transition: all 0.12s ease;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .navbar-mobile-toggle:hover {
-  background-color: var(--bg-hover);
-  transform: translateY(-1px);
-  box-shadow: 2px 3px 0px var(--shadow-color);
+  background-color: var(--bg-subtle);
 }
 
 .navbar-mobile-toggle:active {
-  transform: translateY(1px);
-  box-shadow: 1px 1px 0px var(--shadow-color);
+  transform: scale(0.98);
 }
 
-/* Standalone Mobile Drawer: Notebook Paper Sheet */
+/* Standalone Mobile Drawer */
 .navbar-mobile-portal-drawer {
   position: fixed;
-  top: 74px;
+  top: 64px;
   left: 0;
   right: 0;
   bottom: 0;
-  height: calc(100vh - 74px);
-  width: 100vw;
+  height: calc(100dvh - 64px);
+  width: 100%;
   background-color: var(--bg-app);
-  background-image: radial-gradient(rgba(0, 0, 0, 0.12) 1.5px, transparent 1.5px);
-  background-size: 24px 24px;
-  border-top: 2.5px solid var(--border-color);
+  border-top: 1px solid var(--border-color);
   z-index: 99999;
-  padding: 24px 20px 48px;
+  padding: 20px 20px 48px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
   overflow-y: auto;
   box-sizing: border-box;
   box-shadow: var(--shadow-xl);
-}
-
-[data-theme="dark"] .navbar-mobile-portal-drawer {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1.5px, transparent 1.5px);
 }
 
 /* Responsive Breakpoints & Brand / User Text Control */
