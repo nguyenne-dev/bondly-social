@@ -81,7 +81,7 @@ const sendVerifyMail = async (req, res) => {
 
     return responseOK(
       res,
-      "Đã gửi mã OTP xác thực tới địa chỉ email: " + req.body.email + ". Vui lòng kiểm tra thư.",
+      data.message || `Đã gửi mã OTP xác thực tới địa chỉ email: ${req.body.email}. Vui lòng kiểm tra thư.`,
       data
     );
   } catch (err) {

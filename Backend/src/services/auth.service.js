@@ -98,22 +98,42 @@ const sendSignupVerificationEmail = async (dataBody) => {
 
   console.log(`🔑 [OTP VERIFICATION] Email: ${email} | Mã OTP kích hoạt: ${otpCode}`);
 
-  try {
-    await sendMail(
+  const mailSent = await sendMail(
+    email,
+    "Mã xác thực tài khoản - Bondly",
+    `
+      <h3>Xin chào ${fullName},</h3>
+      <p>Mã OTP xác thực tài khoản Bondly của bạn là:</p>
+      <h2 style="color: #e14942; letter-spacing: 4px; font-size: 28px;">${otpCode}</h2>
+      <p>Mã có hiệu lực trong 10 phút. Không chia sẻ mã này cho bất kỳ ai.</p>
+    `
+  );
+
+  if (mailSent) {
+    return {
       email,
-      "Mã xác thực tài khoản - Bondly Social",
-      `
-        <h3>Xin chào ${fullName},</h3>
-        <p>Mã OTP xác thực tài khoản Bondly của bạn là:</p>
-        <h2 style="color: #06b6d4; letter-spacing: 4px; font-size: 28px;">${otpCode}</h2>
-        <p>Mã có hiệu lực trong 10 phút. Không chia sẻ mã này cho bất kỳ ai.</p>
-      `
-    );
-  } catch (mailErr) {
-    console.warn("⚠️ Gửi mail OTP thất bại (SMTP chưa cấu hình), sử dụng OTP hiển thị trong console:", mailErr.message);
+      emailSent: true,
+      autoActivated: false,
+      message: "Đã gửi mã OTP xác thực tới email của bạn.",
+    };
   }
 
-  return { email, message: "Đã gửi mã OTP xác thực tới email của bạn." };
+  // Fallback: nếu không gửi được email (SMTP bị chặn/lỗi), kích hoạt tài khoản đăng ký thành công luôn
+  await User.updateOne(
+    { email },
+    {
+      $set: { status: 'active' },
+      $unset: { otp: '', otpAt: '' },
+    }
+  );
+  console.warn("⚠️ Gửi mail OTP thất bại, tự động kích hoạt tài khoản:", email);
+
+  return {
+    email,
+    emailSent: false,
+    autoActivated: true,
+    message: "Đăng ký thành công! Tài khoản đã được kích hoạt để bạn có thể đăng nhập ngay.",
+  };
 };
 
 const verifyOtpCodeService = async (email, otp) => {
@@ -242,12 +262,12 @@ const sendResetPasswordEmailService = async (username, email) => {
   const token = jwt.sign(payload, JWT_SECRET, { expiresIn: "15m" });
 
   // Ưu tiên CLIENT_URL, nếu chưa khai báo thì dùng origin đầu tiên trong URL_FE
-  const feOrigin = (process.env.URL_FE || '').split(',')[0]?.trim() || 'http://localhost:5173';
-  const resetLink = `${process.env.CLIENT_URL || feOrigin}/reset-password?token=${token}`;
+  const feOrigin = (process.env.URL_FE || '').split(',')[0]?.trim().replace(/\/+$/, '') || 'http://localhost:5173';
+  const resetLink = `${(process.env.CLIENT_URL || feOrigin).replace(/\/+$/, '')}/reset-password?token=${token}`;
 
-  await sendMail(
+  const mailSent = await sendMail(
     email,
-    "Reset your password - Social Media",
+    "Đặt lại mật khẩu - Bondly",
     `
         <h3>Xin chào</h3>
         <p>Nhấn vào link bên dưới đặt lại mật khẩu của bạn</p>
@@ -255,6 +275,14 @@ const sendResetPasswordEmailService = async (username, email) => {
         <p>Link có hiệu lực trong 15 phút.</p>
       `
   );
+
+  if (!mailSent) {
+    throw {
+      message: "Không thể gửi email đặt lại mật khẩu lúc này. Vui lòng thử lại sau.",
+      statusCode: 500,
+    };
+  }
+
   existing.otp = token;
   existing.otpAt = now;
   await existing.save();
